@@ -19,6 +19,7 @@ data class TeamStanding(
     val teamCode: String,
     val squadSize: Int,
     val overseasCount: Int,
+    val rtmLeft: Int,
     val purseLeft: Int,
     val totalSpent: Int,
     val xiRatingSum: Int,
@@ -56,36 +57,88 @@ class Engine(val players: JSONArray) {
         "LSG" to TeamMetadata("LSG", "Lucknow Super Giants", 0xFF0057E2.toInt(), 0xFFFF7A00.toInt(), 2295, 455)
     )
 
+    companion object {
+        const val MODE_MEGA_RTM = "Mega Auction (With RTM)"
+        const val MODE_MEGA_NO_RTM = "Mega Auction (No RTM)"
+        const val MODE_MINI = "Mini Auction (2026 Purse)"
+        const val MODE_CLASSIC_11 = "Classic (11 Players)"
+        const val MODE_LEGENDS_11 = "Legends (11 Players)"
+        const val MODE_CUSTOM = "Custom"
+
+        val ALL_MODES = listOf(
+            MODE_MEGA_RTM,
+            MODE_MEGA_NO_RTM,
+            MODE_MINI,
+            MODE_CLASSIC_11,
+            MODE_LEGENDS_11,
+            MODE_CUSTOM
+        )
+    }
+
     var state = JSONObject()
 
-    private fun buildTieredQueue(quickOnly: Boolean): JSONArray {
+    private fun buildTieredQueue(mode: String): JSONArray {
         val allIndices = (0 until players.length()).toList()
-        val tier1 = allIndices.filter { players.getJSONObject(it).optInt("rating", 75) >= 89 }.shuffled()
-        val tier2 = allIndices.filter { players.getJSONObject(it).optInt("rating", 75) in 82..88 }.shuffled()
-        val tier3 = allIndices.filter { players.getJSONObject(it).optInt("rating", 75) < 82 }.shuffled()
-        val ordered = if (quickOnly) {
-            val picked = mutableListOf<Int>()
-            val roles = listOf("WK", "BAT", "AR", "BOWL")
-            for (r in roles) {
-                picked += (tier1 + tier2).filter {
-                    players.getJSONObject(it).optString("role") == r && it !in picked
-                }.take(6)
+        val eligible = when (mode) {
+            MODE_LEGENDS_11 -> allIndices.filter {
+                val p = players.getJSONObject(it)
+                p.optBoolean("legend", false) || p.optString("category") == "LEGEND"
             }
-            val remaining = (tier1 + tier2 + tier3).filter { it !in picked }
-            (picked + remaining).take(minOf(30, players.length()))
-        } else {
-            tier1 + tier2 + tier3
+            else -> allIndices.filter {
+                players.getJSONObject(it).optString("category", "CURRENT") == "CURRENT"
+            }
+        }
+
+        val tier1 = eligible.filter { players.getJSONObject(it).optInt("rating", 75) >= 89 }.shuffled()
+        val tier2 = eligible.filter { players.getJSONObject(it).optInt("rating", 75) in 82..88 }.shuffled()
+        val tier3 = eligible.filter { players.getJSONObject(it).optInt("rating", 75) < 82 }.shuffled()
+
+        val ordered = when (mode) {
+            MODE_CLASSIC_11 -> {
+                // Curated high-quality pool balanced across WK, BAT, AR, BOWL for crisp 11-player auctions
+                val picked = mutableListOf<Int>()
+                val roles = listOf("WK", "BAT", "AR", "BOWL")
+                for (r in roles) {
+                    picked += (tier1 + tier2).filter {
+                        players.getJSONObject(it).optString("role") == r && it !in picked
+                    }.take(16)
+                }
+                val rem = (tier1 + tier2 + tier3).filter { it !in picked }
+                (picked + rem).take(minOf(90, eligible.size))
+            }
+            else -> tier1 + tier2 + tier3
         }
         return JSONArray(ordered)
     }
 
-    fun reset(budget: Int, seconds: Int, mode: String, code: String) {
-        val quick = mode.startsWith("Quick")
+    fun reset(
+        budget: Int,
+        seconds: Int,
+        mode: String,
+        code: String,
+        customMaxSquad: Int = 25,
+        customMaxOverseas: Int = 8,
+        customRtm: Boolean = false
+    ) {
+        val (maxSquad, maxOvs, rtmOn) = when (mode) {
+            MODE_MEGA_RTM -> Triple(25, 8, true)
+            MODE_MEGA_NO_RTM -> Triple(25, 8, false)
+            MODE_MINI -> Triple(25, 8, false)
+            MODE_CLASSIC_11 -> Triple(11, 4, false)
+            MODE_LEGENDS_11 -> Triple(11, 4, false)
+            else -> Triple(customMaxSquad, customMaxOverseas, customRtm)
+        }
+        val rtmCount = if (rtmOn) 3 else 0
+
         state = JSONObject()
             .put("code", code)
             .put("budget", budget)
             .put("seconds", seconds)
             .put("mode", mode)
+            .put("maxSquad", maxSquad)
+            .put("maxOverseas", maxOvs)
+            .put("rtmEnabled", rtmOn)
+            .put("rtmPerTeam", rtmCount)
             .put("phase", "LOBBY")
             .put("index", 0)
             .put("price", 0)
@@ -96,9 +149,12 @@ class Engine(val players: JSONArray) {
             .put("sales", JSONArray())
             .put("passed", JSONArray())
             .put("paused", false)
-            .put("queue", buildTieredQueue(quick))
+            .put("queue", buildTieredQueue(mode))
     }
 
+    fun maxSquad(): Int = state.optInt("maxSquad", 25)
+    fun maxOverseas(): Int = state.optInt("maxOverseas", 8)
+    fun rtmEnabled(): Boolean = state.optBoolean("rtmEnabled", false)
     fun members(): JSONObject = state.optJSONObject("members") ?: JSONObject()
 
     fun player(): JSONObject? {
@@ -107,7 +163,7 @@ class Engine(val players: JSONArray) {
     }
 
     private fun initialPurseForTeam(team: String): Int {
-        return if (state.optString("mode") == "IPL 2026 Purse") {
+        return if (state.optString("mode") == MODE_MINI) {
             teamMeta[team]?.preAuctionPurseLakhs ?: state.optInt("budget", 12500)
         } else {
             state.optInt("budget", 12500)
@@ -126,6 +182,7 @@ class Engine(val players: JSONArray) {
                 .put("name", name.take(30))
                 .put("team", team)
                 .put("purse", initialPurseForTeam(team))
+                .put("rtmLeft", state.optInt("rtmPerTeam", 0))
                 .put("squad", JSONArray())
         )
         return null
@@ -146,6 +203,7 @@ class Engine(val players: JSONArray) {
             .put("leader", "")
             .put("left", state.getInt("seconds"))
             .put("passed", JSONArray())
+            .remove("rtmTeamId")
     }
 
     fun nextIncrement(currentPrice: Int, hasLeader: Boolean): Int {
@@ -167,6 +225,17 @@ class Engine(val players: JSONArray) {
         return count
     }
 
+    private fun canSignPlayer(memberObj: JSONObject, p: JSONObject, price: Int): String? {
+        val squad = memberObj.getJSONArray("squad")
+        val sqLimit = maxSquad()
+        val ovsLimit = maxOverseas()
+        if (squad.length() >= sqLimit) return "Squad full ($sqLimit/$sqLimit)"
+        val isOverseas = p.optString("country", "India") != "India"
+        if (isOverseas && overseasCount(squad) >= ovsLimit) return "Max $ovsLimit overseas players reached"
+        if (memberObj.getInt("purse") < price) return "Insufficient purse"
+        return null
+    }
+
     fun bid(id: String, expected: Int, index: Int): String? {
         if (state.optString("phase") != "LIVE" || state.optBoolean("paused")) return "Auction not active"
         if (index != state.getInt("index") || expected != state.getInt("price")) return "Bid changed; try again"
@@ -176,13 +245,10 @@ class Engine(val players: JSONArray) {
             return "You passed on this player"
         }
         val p = player() ?: return "No active player"
-        val squad = m.getJSONArray("squad")
-        if (squad.length() >= 25) return "Squad full (25/25)"
-        val isOverseas = p.optString("country", "India") != "India"
-        if (isOverseas && overseasCount(squad) >= 8) return "Max 8 overseas players reached"
         val hasLeader = state.optString("leader").isNotEmpty()
         val price = expected + nextIncrement(expected, hasLeader)
-        if (m.getInt("purse") < price) return "Insufficient purse"
+        val signErr = canSignPlayer(m, p, price)
+        if (signErr != null) return signErr
         state.put("price", price).put("leader", id).put("left", state.getInt("seconds"))
         return null
     }
@@ -197,14 +263,114 @@ class Engine(val players: JSONArray) {
 
     fun sell() {
         if (state.optString("phase") != "LIVE") return
-        val id = state.optString("leader")
+        val leaderId = state.optString("leader")
         val p = player() ?: return
         val price = state.getInt("price")
+
+        // Check if RTM applies before finalizing sale
+        if (rtmEnabled() && leaderId.isNotEmpty()) {
+            val prevTeam = p.optString("iplTeam", "")
+            val rtmCandidate = members().keys().asSequence().firstOrNull { mid ->
+                val mo = members().getJSONObject(mid)
+                mid != leaderId &&
+                    mo.optString("team") == prevTeam &&
+                    mo.optInt("rtmLeft", 0) > 0 &&
+                    canSignPlayer(mo, p, price) == null
+            }
+            if (rtmCandidate != null) {
+                val winnerTeam = members().getJSONObject(leaderId).optString("team")
+                state.put("phase", "RTM_ASK")
+                    .put("rtmTeamId", rtmCandidate)
+                    .put("rtmTeamCode", prevTeam)
+                    .put("rtmWinnerId", leaderId)
+                    .put("rtmWinnerTeam", winnerTeam)
+                    .put("rtmPrice", price)
+                    .put("left", 10)
+                return
+            }
+        }
+
+        finalizeSale(leaderId, price, usedRtm = false)
+    }
+
+    fun rtmRespond(callerId: String, acceptOrUse: Boolean, raisedPrice: Int = 0): String? {
+        val phase = state.optString("phase")
+        if (state.optBoolean("paused")) return "Auction is paused"
+        val p = player() ?: return "No active player"
+        val rtmTeamId = state.optString("rtmTeamId")
+        val winnerId = state.optString("rtmWinnerId")
+        val curPrice = state.optInt("rtmPrice")
+
+        when (phase) {
+            "RTM_ASK" -> {
+                if (callerId != rtmTeamId) return "Only ${state.optString("rtmTeamCode")} can decide RTM"
+                if (!acceptOrUse) {
+                    finalizeSale(winnerId, curPrice, usedRtm = false)
+                    return null
+                }
+                // RTM requested! Check if original winner can afford at least one step raise
+                val winnerObj = members().optJSONObject(winnerId)
+                val minRaise = curPrice + nextIncrement(curPrice, true)
+                if (winnerObj != null && canSignPlayer(winnerObj, p, minRaise) == null) {
+                    state.put("phase", "RTM_COUNTER").put("left", 10)
+                } else {
+                    useRtmCard(rtmTeamId)
+                    finalizeSale(rtmTeamId, curPrice, usedRtm = true)
+                }
+                return null
+            }
+            "RTM_COUNTER" -> {
+                if (callerId != winnerId) return "Only ${state.optString("rtmWinnerTeam")} can counter-raise"
+                if (!acceptOrUse) {
+                    useRtmCard(rtmTeamId)
+                    finalizeSale(rtmTeamId, curPrice, usedRtm = true)
+                    return null
+                }
+                val minRaise = curPrice + nextIncrement(curPrice, true)
+                val newPrice = if (raisedPrice >= minRaise) raisedPrice else minRaise
+                val winnerObj = members().optJSONObject(winnerId) ?: return "Team missing"
+                val err = canSignPlayer(winnerObj, p, newPrice)
+                if (err != null) return err
+
+                val rtmObj = members().optJSONObject(rtmTeamId)
+                if (rtmObj != null && canSignPlayer(rtmObj, p, newPrice) == null) {
+                    state.put("rtmPrice", newPrice).put("phase", "RTM_FINAL").put("left", 10)
+                } else {
+                    // RTM team cannot afford raised price -> winner wins immediately
+                    finalizeSale(winnerId, newPrice, usedRtm = false)
+                }
+                return null
+            }
+            "RTM_FINAL" -> {
+                if (callerId != rtmTeamId) return "Only ${state.optString("rtmTeamCode")} can match final price"
+                if (acceptOrUse) {
+                    val rtmObj = members().optJSONObject(rtmTeamId) ?: return "Team missing"
+                    val err = canSignPlayer(rtmObj, p, curPrice)
+                    if (err != null) return err
+                    useRtmCard(rtmTeamId)
+                    finalizeSale(rtmTeamId, curPrice, usedRtm = true)
+                } else {
+                    finalizeSale(winnerId, curPrice, usedRtm = false)
+                }
+                return null
+            }
+            else -> return "Not in RTM phase"
+        }
+    }
+
+    private fun useRtmCard(memberId: String) {
+        val m = members().optJSONObject(memberId) ?: return
+        val left = m.optInt("rtmLeft", 0)
+        if (left > 0) m.put("rtmLeft", left - 1)
+    }
+
+    private fun finalizeSale(buyerId: String, price: Int, usedRtm: Boolean) {
+        val p = player() ?: return
         val rating = p.optInt("rating", 75)
         val country = p.optString("country", "India")
         val iplTeam = p.optString("iplTeam", "")
-        if (id.isNotEmpty()) {
-            val m = members().getJSONObject(id)
+        if (buyerId.isNotEmpty() && members().has(buyerId)) {
+            val m = members().getJSONObject(buyerId)
             m.put("purse", m.getInt("purse") - price)
             m.getJSONArray("squad").put(
                 JSONObject()
@@ -214,24 +380,29 @@ class Engine(val players: JSONArray) {
                     .put("rating", rating)
                     .put("country", country)
                     .put("iplTeam", iplTeam)
+                    .put("rtm", usedRtm)
             )
         }
         state.getJSONArray("sales").put(
             JSONObject()
                 .put("player", p.getString("name"))
-                .put("team", members().optJSONObject(id)?.optString("team") ?: "UNSOLD")
-                .put("price", if (id.isEmpty()) 0 else price)
+                .put("team", members().optJSONObject(buyerId)?.optString("team") ?: "UNSOLD")
+                .put("price", if (buyerId.isEmpty()) 0 else price)
                 .put("rating", rating)
                 .put("role", p.getString("role"))
                 .put("country", country)
+                .put("rtm", usedRtm)
                 .put("playerId", state.getJSONArray("queue").getInt(state.getInt("index")))
         )
         state.put("phase", "RESULT").put("left", 3)
     }
 
     fun finishAuction() {
-        if (state.optString("phase") == "LIVE" && state.optString("leader").isNotEmpty()) {
-            sell()
+        val phase = state.optString("phase")
+        if (phase == "LIVE" && state.optString("leader").isNotEmpty()) {
+            finalizeSale(state.optString("leader"), state.optInt("price"), usedRtm = false)
+        } else if (phase == "RTM_ASK" || phase == "RTM_COUNTER" || phase == "RTM_FINAL") {
+            finalizeSale(state.optString("rtmWinnerId"), state.optInt("rtmPrice"), usedRtm = false)
         }
         state.put("phase", "DONE").put("paused", false)
     }
@@ -239,10 +410,20 @@ class Engine(val players: JSONArray) {
     fun tick(): Boolean {
         if (state.optBoolean("paused")) return false
         val phase = state.optString("phase")
-        if (phase !in listOf("LIVE", "RESULT")) return false
+        if (phase !in listOf("LIVE", "RESULT", "RTM_ASK", "RTM_COUNTER", "RTM_FINAL")) return false
         state.put("left", state.getInt("left") - 1)
         if (state.getInt("left") <= 0) {
-            if (phase == "LIVE") sell() else next()
+            when (phase) {
+                "LIVE" -> sell()
+                "RTM_ASK" -> finalizeSale(state.optString("rtmWinnerId"), state.optInt("rtmPrice"), usedRtm = false)
+                "RTM_COUNTER" -> {
+                    val rtmId = state.optString("rtmTeamId")
+                    useRtmCard(rtmId)
+                    finalizeSale(rtmId, state.optInt("rtmPrice"), usedRtm = true)
+                }
+                "RTM_FINAL" -> finalizeSale(state.optString("rtmWinnerId"), state.optInt("rtmPrice"), usedRtm = false)
+                else -> next()
+            }
         }
         return true
     }
@@ -283,7 +464,7 @@ class Engine(val players: JSONArray) {
                 xi.add(p)
                 if (isOvs) xiOverseas++
             }
-            // If fewer than 11 due to overseas cap, fill with remaining players? No, real IPL XI max 4 overseas!
+
             val xiSum = xi.sumOf { it.optInt("rating", 75) }
             val xiAvg = if (xi.isNotEmpty()) xiSum.toDouble() / xi.size else 0.0
             val squadAvg = if (items.isNotEmpty()) items.sumOf { it.optInt("rating", 75) }.toDouble() / items.size else 0.0
@@ -318,6 +499,7 @@ class Engine(val players: JSONArray) {
                     teamCode = m.optString("team"),
                     squadSize = items.size,
                     overseasCount = ovsTotal,
+                    rtmLeft = m.optInt("rtmLeft", 0),
                     purseLeft = m.optInt("purse", 0),
                     totalSpent = totalSpent,
                     xiRatingSum = xiSum,

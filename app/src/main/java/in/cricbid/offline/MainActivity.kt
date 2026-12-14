@@ -40,7 +40,7 @@ class MainActivity : Activity() {
     private lateinit var myId: String
     private val prefs by lazy { getSharedPreferences("cricbid", MODE_PRIVATE) }
 
-    // Screen tracking to avoid rebuilding Live Auction UI every 1s tick
+    // Screen tracking to avoid rebuilding Live / RTM UI every 1s tick
     private var currentScreenTag = ""
     private var lastLivePlayerIdx = -1
     private var lastLivePrice = -1
@@ -64,6 +64,7 @@ class MainActivity : Activity() {
         }
     }
 
+    @Suppress("DEPRECATION")
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -256,10 +257,26 @@ class MainActivity : Activity() {
         "₹$lakhs L"
     }
 
-    private fun moneyCr(lakhs: Int): String = "₹%.2f Cr".format(Locale.US, lakhs / 100.0)
-
     private fun space(heightDp: Int): View = View(this).apply {
         layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(heightDp))
+    }
+
+    private fun avatarFor(p: JSONObject, shimmer: Boolean): PlayerAvatarView {
+        val iplTeam = p.optString("iplTeam", "CSK")
+        val meta = engine.teamMeta[iplTeam]
+        return PlayerAvatarView(
+            context = this,
+            playerName = p.optString("name"),
+            role = p.optString("role"),
+            country = p.optString("country"),
+            rating = p.optInt("rating", 75),
+            teamPrimary = meta?.primaryColor ?: UiTheme.CYAN,
+            teamAccent = meta?.accentColor ?: UiTheme.GOLD,
+            animateShimmer = shimmer,
+            jerseyNum = p.optInt("jersey", 7),
+            look = p.optString("look", "CLASSIC_CAP"),
+            isLegend = p.optBoolean("legend", false)
+        )
     }
 
     // ==================== HOME SCREEN ====================
@@ -270,7 +287,9 @@ class MainActivity : Activity() {
         transport = null
         val (root, _) = newStage("HOME")
 
-        // Hero Banner
+        val totalPlayers = engine.players.length()
+        val legendCount = (0 until totalPlayers).count { engine.players.getJSONObject(it).optBoolean("legend", false) }
+
         val hero = card(UiTheme.BG_CARD, UiTheme.GOLD, 20).apply {
             background = UiTheme.gradientCard(
                 intArrayOf(0xFF1A294B.toInt(), 0xFF0E1629.toInt(), 0xFF1A1432.toInt()),
@@ -278,20 +297,20 @@ class MainActivity : Activity() {
             )
             setPadding(dp(18), dp(20), dp(18), dp(20))
         }
-        hero.addView(pill("IPL 2026 EDITION • OFFLINE BLUETOOTH", 0x33F5B700, UiTheme.GOLD_LIGHT).apply {
+        hero.addView(pill("IPL 2026 • MEGA RTM • CLASSIC • LEGENDS", 0x33F5B700, UiTheme.GOLD_LIGHT).apply {
             layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT)
                 .apply { bottomMargin = dp(10) }
         })
         hero.addView(label("CRICBID ARENA", 30f, UiTheme.TEXT_PRIMARY, bold = true))
-        hero.addView(label("Real-time Bluetooth IPL Auction • 210 Players • Live Ratings & Winner Engine", 13.5f, UiTheme.TEXT_SECONDARY).apply {
+        hero.addView(label("Offline Bluetooth Auction • Full IPL & International Stats • Custom Portraits & Winner Engine", 13f, UiTheme.TEXT_SECONDARY).apply {
             setPadding(0, dp(4), 0, dp(12))
         })
 
         val statsRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         listOf(
-            "210" to "IPL 2026 Players",
-            "10" to "Franchises",
-            "0 MB" to "Data Needed"
+            totalPlayers.toString() to "Total Players",
+            legendCount.toString() to "Legends & Icons",
+            "5 Modes" to "RTM / Classic"
         ).forEachIndexed { idx, (big, sub) ->
             val box = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
@@ -310,10 +329,7 @@ class MainActivity : Activity() {
         UiTheme.animateEnter(hero, 0)
         root.addView(hero)
 
-        // Primary Auction Controls
-        val playCard = card().apply {
-            UiTheme.animateEnter(this, 60)
-        }
+        val playCard = card().apply { UiTheme.animateEnter(this, 60) }
         playCard.addView(label("MULTIPLAYER AUCTION", 12f, UiTheme.GOLD, bold = true).apply {
             setPadding(0, 0, 0, dp(10))
         })
@@ -339,14 +355,11 @@ class MainActivity : Activity() {
         }
         root.addView(playCard)
 
-        // Explore IPL 2026 Database & Purses
-        val exploreCard = card().apply {
-            UiTheme.animateEnter(this, 120)
-        }
-        exploreCard.addView(label("IPL 2026 SCOUTING & PURSES", 12f, UiTheme.CYAN, bold = true).apply {
+        val exploreCard = card().apply { UiTheme.animateEnter(this, 120) }
+        exploreCard.addView(label("SCOUTING, LEGENDS & IPL 2026 PURSES", 12f, UiTheme.CYAN, bold = true).apply {
             setPadding(0, 0, 0, dp(10))
         })
-        exploreCard.addView(actionButton("Player Database (210 Players • Stats & Ratings)", UiTheme.BG_CARD_ALT, UiTheme.TEXT_PRIMARY, UiTheme.CYAN) {
+        exploreCard.addView(actionButton("Player Database ($totalPlayers Players • IPL & Intl Stats)", UiTheme.BG_CARD_ALT, UiTheme.TEXT_PRIMARY, UiTheme.CYAN) {
             showPlayerDatabase()
         })
         exploreCard.addView(actionButton("IPL 2026 Squads & Current Purses", UiTheme.BG_CARD_ALT, UiTheme.TEXT_PRIMARY, UiTheme.PURPLE) {
@@ -376,7 +389,6 @@ class MainActivity : Activity() {
 
         val focusTeam = selectedTeam ?: "CSK"
 
-        // Franchise Grid Strip (2 per row)
         engine.teams.chunked(2).forEachIndexed { rowIdx, pair ->
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
@@ -387,7 +399,7 @@ class MainActivity : Activity() {
                 val meta = engine.teamMeta[tCode]!!
                 val isSel = tCode == focusTeam
                 val teamPlayers = (0 until engine.players.length()).map { engine.players.getJSONObject(it) }
-                    .filter { it.optString("iplTeam") == tCode }
+                    .filter { it.optString("iplTeam") == tCode && it.optString("category", "CURRENT") == "CURRENT" }
                 val avgR = if (teamPlayers.isNotEmpty()) teamPlayers.sumOf { it.optInt("rating") } / teamPlayers.size else 0
 
                 val tile = LinearLayout(this).apply {
@@ -424,7 +436,6 @@ class MainActivity : Activity() {
             root.addView(row)
         }
 
-        // Selected Franchise Roster
         val meta = engine.teamMeta[focusTeam]!!
         val roster = (0 until engine.players.length()).map { engine.players.getJSONObject(it) }
             .filter { it.optString("iplTeam") == focusTeam }
@@ -442,7 +453,7 @@ class MainActivity : Activity() {
         root.addView(rosterHeader)
 
         roster.forEachIndexed { idx, p ->
-            root.addView(buildPlayerListCard(p, showIplPrice = true, animDelay = minOf(idx * 25L, 250L)))
+            root.addView(buildPlayerListCard(p, showIplPrice = true, animDelay = minOf(idx * 20L, 220L)))
         }
     }
 
@@ -455,16 +466,16 @@ class MainActivity : Activity() {
         })
 
         val header = card(UiTheme.BG_CARD, UiTheme.CYAN, 16)
-        header.addView(label("IPL 2026 PLAYER DATABASE", 20f, UiTheme.TEXT_PRIMARY, bold = true))
-        header.addView(label("Tap any player card for full career stats, rating tier & auction value.", 12.5f, UiTheme.TEXT_MUTED).apply {
+        header.addView(label("PLAYER DATABASE & LEGENDS", 20f, UiTheme.TEXT_PRIMARY, bold = true))
+        header.addView(label("Tap any player card for complete IPL + International career stats & rating tier.", 12.5f, UiTheme.TEXT_MUTED).apply {
             setPadding(0, dp(4), 0, dp(10))
         })
 
         val searchBox = field("Search player name, team (CSK, RCB...) or country...")
         header.addView(searchBox)
 
-        var activeRole = "ALL"
-        val roleRow = LinearLayout(this).apply {
+        var activeFilter = "ALL"
+        val filterRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
         }
@@ -476,7 +487,11 @@ class MainActivity : Activity() {
             val matched = mutableListOf<JSONObject>()
             for (i in 0 until engine.players.length()) {
                 val p = engine.players.getJSONObject(i)
-                if (activeRole != "ALL" && p.optString("role") != activeRole) continue
+                when (activeFilter) {
+                    "LEGENDS" -> if (!p.optBoolean("legend", false)) continue
+                    "ALL" -> {}
+                    else -> if (p.optString("role") != activeFilter) continue
+                }
                 if (q.isNotEmpty()) {
                     val hay = "${p.optString("name")} ${p.optString("iplTeam")} ${p.optString("country")} ${p.optString("style")}".lowercase(Locale.US)
                     if (!hay.contains(q)) continue
@@ -486,39 +501,46 @@ class MainActivity : Activity() {
             listContainer.addView(label("Showing ${matched.size} players (sorted by Rating)", 12f, UiTheme.TEXT_MUTED).apply {
                 setPadding(dp(4), 0, 0, dp(8))
             })
-            matched.take(80).forEachIndexed { idx, p ->
-                listContainer.addView(buildPlayerListCard(p, showIplPrice = true, animDelay = minOf(idx * 15L, 180L)))
+            matched.take(90).forEachIndexed { idx, p ->
+                listContainer.addView(buildPlayerListCard(p, showIplPrice = true, animDelay = minOf(idx * 12L, 160L)))
             }
-            if (matched.size > 80) {
-                listContainer.addView(label("Refine search to view remaining ${matched.size - 80} players.", 12.5f, UiTheme.GOLD_LIGHT, center = true).apply {
+            if (matched.size > 90) {
+                listContainer.addView(label("Refine search to view remaining ${matched.size - 90} players.", 12.5f, UiTheme.GOLD_LIGHT, center = true).apply {
                     setPadding(0, dp(10), 0, dp(10))
                 })
             }
         }
 
-        val roleButtons = mutableMapOf<String, TextView>()
-        listOf("ALL", "BAT", "BOWL", "AR", "WK").forEachIndexed { idx, r ->
-            val chip = pill(r, if (r == activeRole) UiTheme.CYAN else UiTheme.BG_SURFACE, if (r == activeRole) Color.BLACK else UiTheme.TEXT_SECONDARY).apply {
+        val chips = mutableMapOf<String, TextView>()
+        val filters = listOf("ALL", "BAT", "BOWL", "AR", "WK", "LEGENDS")
+        filters.forEachIndexed { idx, f ->
+            val chip = pill(
+                if (f == "LEGENDS") "LEG" else f,
+                if (f == activeFilter) UiTheme.CYAN else UiTheme.BG_SURFACE,
+                if (f == activeFilter) Color.BLACK else UiTheme.TEXT_SECONDARY
+            ).apply {
                 gravity = Gravity.CENTER
-                setPadding(dp(8), dp(8), dp(8), dp(8))
+                textSize = 10.5f
+                setPadding(dp(4), dp(8), dp(4), dp(8))
                 layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
-                    if (idx < 4) rightMargin = dp(6)
+                    if (idx < filters.size - 1) rightMargin = dp(4)
                 }
                 UiTheme.attachHoverAndPress(this)
                 setOnClickListener {
-                    activeRole = r
-                    roleButtons.forEach { (k, v) ->
-                        val sel = k == activeRole
-                        v.background = UiTheme.roundedCard(if (sel) UiTheme.CYAN else UiTheme.BG_SURFACE, UiTheme.BORDER_SUBTLE, 1, 18, this@MainActivity)
+                    activeFilter = f
+                    chips.forEach { (k, v) ->
+                        val sel = k == activeFilter
+                        val col = if (k == "LEGENDS") UiTheme.GOLD else UiTheme.CYAN
+                        v.background = UiTheme.roundedCard(if (sel) col else UiTheme.BG_SURFACE, UiTheme.BORDER_SUBTLE, 1, 18, this@MainActivity)
                         v.setTextColor(if (sel) Color.BLACK else UiTheme.TEXT_SECONDARY)
                     }
                     refreshList()
                 }
             }
-            roleButtons[r] = chip
-            roleRow.addView(chip)
+            chips[f] = chip
+            filterRow.addView(chip)
         }
-        header.addView(roleRow)
+        header.addView(filterRow)
         root.addView(header)
         root.addView(listContainer)
 
@@ -547,17 +569,8 @@ class MainActivity : Activity() {
             setOnClickListener { showPlayerDetail(p) }
         }
 
-        val avatar = PlayerAvatarView(
-            this,
-            p.optString("name"),
-            p.optString("role"),
-            p.optString("country"),
-            rating,
-            meta?.primaryColor ?: UiTheme.CYAN,
-            meta?.accentColor ?: UiTheme.GOLD,
-            animateShimmer = false
-        ).apply {
-            layoutParams = LinearLayout.LayoutParams(dp(64), dp(80)).apply { rightMargin = dp(12) }
+        val avatar = avatarFor(p, shimmer = false).apply {
+            layoutParams = LinearLayout.LayoutParams(dp(64), dp(82)).apply { rightMargin = dp(12) }
         }
         row.addView(avatar)
 
@@ -586,15 +599,21 @@ class MainActivity : Activity() {
         if (iplTeam.isNotEmpty() && meta != null) {
             metaRow.addView(pill(iplTeam, meta.primaryColor, if (iplTeam == "CSK") Color.BLACK else Color.WHITE).apply {
                 layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-                    .apply { rightMargin = dp(8) }
+                    .apply { rightMargin = dp(6) }
+            })
+        }
+        if (p.optString("category") == "LEGEND") {
+            metaRow.addView(pill("LEGEND", 0x44F5B700, UiTheme.GOLD_LIGHT).apply {
+                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+                    .apply { rightMargin = dp(6) }
             })
         }
         val priceText = if (showIplPrice && p.optInt("price", 0) > 0) {
-            "2026: ${money(p.optInt("price"))}  •  Base: ${money(p.optInt("base"))}"
+            "${money(p.optInt("price"))} • Base ${money(p.optInt("base"))}"
         } else {
-            "Base: ${money(p.optInt("base"))}"
+            "Base ${money(p.optInt("base"))}"
         }
-        metaRow.addView(label(priceText, 12f, UiTheme.EMERALD, bold = true))
+        metaRow.addView(label(priceText, 11.5f, UiTheme.EMERALD, bold = true))
         info.addView(metaRow)
 
         row.addView(info)
@@ -602,35 +621,30 @@ class MainActivity : Activity() {
         return row
     }
 
+    // ==================== COMPLETE IPL + INTERNATIONAL STATS DIALOG ====================
+
     private fun showPlayerDetail(p: JSONObject) {
         val rating = p.optInt("rating", 75)
         val iplTeam = p.optString("iplTeam", "CSK")
         val meta = engine.teamMeta[iplTeam]
         val (tierCol, tierLight) = UiTheme.tierColors(rating)
 
+        val outerScroll = ScrollView(this)
         val container = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(18), dp(18), dp(18), dp(18))
+            setPadding(dp(16), dp(16), dp(16), dp(16))
             setBackgroundColor(UiTheme.BG_SURFACE)
         }
+        outerScroll.addView(container)
 
         val top = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(0, 0, 0, dp(14))
+            setPadding(0, 0, 0, dp(12))
         }
         top.addView(
-            PlayerAvatarView(
-                this,
-                p.optString("name"),
-                p.optString("role"),
-                p.optString("country"),
-                rating,
-                meta?.primaryColor ?: UiTheme.CYAN,
-                meta?.accentColor ?: UiTheme.GOLD,
-                animateShimmer = true
-            ).apply {
-                layoutParams = LinearLayout.LayoutParams(dp(96), dp(122)).apply { rightMargin = dp(14) }
+            avatarFor(p, shimmer = true).apply {
+                layoutParams = LinearLayout.LayoutParams(dp(96), dp(124)).apply { rightMargin = dp(14) }
             }
         )
         val right = LinearLayout(this).apply {
@@ -638,14 +652,15 @@ class MainActivity : Activity() {
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         }
         right.addView(label(p.optString("name"), 20f, UiTheme.TEXT_PRIMARY, bold = true))
-        right.addView(label(p.optString("style", p.optString("role")), 13f, UiTheme.TEXT_SECONDARY).apply {
+        right.addView(label(p.optString("style", p.optString("role")), 12.5f, UiTheme.TEXT_SECONDARY).apply {
             setPadding(0, dp(3), 0, dp(6))
         })
-        right.addView(label("Country: ${p.optString("country")}", 12.5f, UiTheme.TEXT_MUTED))
-        right.addView(label("IPL 2026 Team: ${meta?.fullName ?: iplTeam}", 12.5f, UiTheme.CYAN, bold = true).apply {
+        right.addView(label("Country: ${p.optString("country")} • Jersey #${p.optInt("jersey", 7)}", 12f, UiTheme.TEXT_MUTED))
+        right.addView(label("Franchise: ${meta?.fullName ?: iplTeam}", 12f, UiTheme.CYAN, bold = true).apply {
             setPadding(0, dp(2), 0, dp(6))
         })
         val tierLabel = when {
+            p.optString("category") == "LEGEND" -> "ALL-TIME LEGEND ($rating OVR)"
             rating >= 92 -> "ICONIC ($rating OVR)"
             rating >= 85 -> "MARQUEE ($rating OVR)"
             rating >= 78 -> "PRO ($rating OVR)"
@@ -657,12 +672,11 @@ class MainActivity : Activity() {
         top.addView(right)
         container.addView(top)
 
-        // Price Summary
         val purseBox = card(UiTheme.BG_CARD, tierCol, 12)
         purseBox.addView(
             label(
-                "IPL 2026 Salary: ${money(p.optInt("price", p.optInt("base")))}   •   Auction Base: ${money(p.optInt("base"))}",
-                13.5f,
+                "Auction Value: ${money(p.optInt("price", p.optInt("base")))}   •   Base Price: ${money(p.optInt("base"))}",
+                13f,
                 UiTheme.EMERALD,
                 bold = true,
                 center = true
@@ -670,42 +684,63 @@ class MainActivity : Activity() {
         )
         container.addView(purseBox)
 
-        // 2x3 Stats Grid
-        val stats = listOf(
-            "MATCHES" to p.optInt("matches", 0).toString(),
-            "RUNS" to p.optInt("runs", 0).toString(),
-            "BAT AVG" to "%.1f".format(Locale.US, p.optDouble("avg", 0.0)),
-            "STRIKE RATE" to "%.1f".format(Locale.US, p.optDouble("sr", 0.0)),
-            "WICKETS" to p.optInt("wickets", 0).toString(),
-            "ECONOMY" to "%.1f".format(Locale.US, p.optDouble("econ", 0.0))
+        // IPL Career Section
+        val iplObj = p.optJSONObject("ipl")
+        container.addView(buildStatsSection("IPL CAREER STATS", UiTheme.GOLD, iplObj, "No IPL appearances yet"))
+
+        // International Career Section
+        val intlObj = p.optJSONObject("intl")
+        container.addView(buildStatsSection("INTERNATIONAL CAREER (ALL FORMATS)", UiTheme.CYAN, intlObj, "Uncapped in International cricket"))
+
+        AlertDialog.Builder(this)
+            .setView(outerScroll)
+            .setPositiveButton("Close", null)
+            .show()
+    }
+
+    private fun buildStatsSection(title: String, accent: Int, statsObj: JSONObject?, emptyMsg: String): View {
+        val box = card(UiTheme.BG_CARD, accent, 14)
+        box.addView(label(title, 11.5f, accent, bold = true).apply { setPadding(0, 0, 0, dp(8)) })
+        if (statsObj == null || statsObj.optInt("m", 0) == 0) {
+            box.addView(label(emptyMsg, 12.5f, UiTheme.TEXT_MUTED, center = true))
+            return box
+        }
+
+        val items = listOf(
+            "MATCHES" to statsObj.optInt("m", 0).toString(),
+            "RUNS" to statsObj.optInt("r", 0).toString(),
+            "BAT AVG" to "%.1f".format(Locale.US, statsObj.optDouble("avg", 0.0)),
+            "STRIKE RATE" to "%.1f".format(Locale.US, statsObj.optDouble("sr", 0.0)),
+            "HIGH SCORE" to statsObj.optString("hs", "-"),
+            "100s / 50s" to statsObj.optString("f50", "0/0"),
+            "WICKETS" to statsObj.optInt("w", 0).toString(),
+            "ECONOMY" to if (statsObj.optInt("w", 0) > 0) "%.1f".format(Locale.US, statsObj.optDouble("econ", 0.0)) else "-",
+            "BEST BOWL" to statsObj.optString("best", "-")
         )
-        stats.chunked(3).forEach { rowItems ->
+        items.chunked(3).forEachIndexed { rIdx, rowItems ->
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
-                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-                    .apply { bottomMargin = dp(8) }
+                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                    if (rIdx < 2) bottomMargin = dp(6)
+                }
             }
             rowItems.forEachIndexed { idx, (k, v) ->
                 val cell = LinearLayout(this).apply {
                     orientation = LinearLayout.VERTICAL
                     gravity = Gravity.CENTER
-                    setPadding(dp(8), dp(10), dp(8), dp(10))
-                    background = UiTheme.roundedCard(UiTheme.BG_CARD, UiTheme.BORDER_SUBTLE, 1, 10, this@MainActivity)
+                    setPadding(dp(6), dp(8), dp(6), dp(8))
+                    background = UiTheme.roundedCard(UiTheme.BG_SURFACE, UiTheme.BORDER_SUBTLE, 1, 10, this@MainActivity)
                     layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
                         if (idx < 2) rightMargin = dp(6)
                     }
                 }
-                cell.addView(label(v, 16f, UiTheme.TEXT_PRIMARY, bold = true, center = true))
-                cell.addView(label(k, 10f, UiTheme.TEXT_MUTED, bold = true, center = true))
+                cell.addView(label(v, 14.5f, UiTheme.TEXT_PRIMARY, bold = true, center = true))
+                cell.addView(label(k, 9.5f, UiTheme.TEXT_MUTED, bold = true, center = true))
                 row.addView(cell)
             }
-            container.addView(row)
+            box.addView(row)
         }
-
-        AlertDialog.Builder(this)
-            .setView(container)
-            .setPositiveButton("Close", null)
-            .show()
+        return box
     }
 
     // ==================== AUCTION SETUP & CONNECTION ====================
@@ -718,7 +753,7 @@ class MainActivity : Activity() {
 
         val form = card(UiTheme.BG_CARD, if (create) UiTheme.EMERALD else UiTheme.CYAN, 18)
         form.addView(label(if (create) "CREATE AUCTION ROOM" else "JOIN AUCTION ROOM", 21f, UiTheme.TEXT_PRIMARY, bold = true))
-        form.addView(label(if (create) "Configure rules, purse mode, and open Bluetooth room." else "Select your franchise and connect to a paired host phone.", 12.5f, UiTheme.TEXT_MUTED).apply {
+        form.addView(label(if (create) "Choose Mega (RTM / No RTM), Mini, Classic (11), or Legends (11)." else "Select your franchise and connect to a paired host phone.", 12.5f, UiTheme.TEXT_MUTED).apply {
             setPadding(0, dp(4), 0, dp(12))
         })
 
@@ -741,20 +776,88 @@ class MainActivity : Activity() {
         var modeSpin: Spinner? = null
         var budgetInput: EditText? = null
         var secondsInput: EditText? = null
+        var customSquadSpin: Spinner? = null
+        var customOvsSpin: Spinner? = null
+        var customRtmCheck: CheckBox? = null
+        var customBox: LinearLayout? = null
 
         if (create) {
-            form.addView(label("Auction Mode & Purse Rule", 12f, UiTheme.TEXT_SECONDARY, bold = true))
-            val modes = listOf("Mega (125 Cr)", "Quick (30)", "IPL 2026 Purse", "Custom")
-            modeSpin = spinner(modes, 0)
+            form.addView(label("Auction Format & Rules", 12f, UiTheme.TEXT_SECONDARY, bold = true))
+            modeSpin = spinner(Engine.ALL_MODES, 0)
             form.addView(modeSpin)
 
-            form.addView(label("Purse in Crore (for Mega / Quick / Custom)", 12f, UiTheme.TEXT_SECONDARY, bold = true))
+            val ruleSummary = label("", 12f, UiTheme.GOLD_LIGHT).apply {
+                setPadding(dp(4), 0, dp(4), dp(10))
+            }
+            form.addView(ruleSummary)
+
+            form.addView(label("Starting Purse in Crore", 12f, UiTheme.TEXT_SECONDARY, bold = true))
             budgetInput = field("Purse in crore", "125")
             form.addView(budgetInput)
 
             form.addView(label("Bid Countdown (seconds)", 12f, UiTheme.TEXT_SECONDARY, bold = true))
             secondsInput = field("Seconds (5–120)", "15")
             form.addView(secondsInput)
+
+            customBox = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                visibility = View.GONE
+            }
+            customBox.addView(label("Custom Max Squad Size", 12f, UiTheme.TEXT_SECONDARY, bold = true))
+            customSquadSpin = spinner(listOf("25 Players", "11 Players"), 0)
+            customBox.addView(customSquadSpin)
+
+            customBox.addView(label("Custom Max Overseas Limit", 12f, UiTheme.TEXT_SECONDARY, bold = true))
+            customOvsSpin = spinner(listOf("8 Overseas", "4 Overseas"), 0)
+            customBox.addView(customOvsSpin)
+
+            customRtmCheck = CheckBox(this).apply {
+                text = "Enable RTM (3 Cards per Team)"
+                setTextColor(UiTheme.TEXT_PRIMARY)
+                setPadding(dp(4), dp(6), dp(4), dp(10))
+            }
+            customBox.addView(customRtmCheck)
+            form.addView(customBox)
+
+            modeSpin.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+                override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                    val m = Engine.ALL_MODES[position]
+                    customBox.visibility = if (m == Engine.MODE_CUSTOM) View.VISIBLE else View.GONE
+                    when (m) {
+                        Engine.MODE_MEGA_RTM -> {
+                            budgetInput.setText("125")
+                            budgetInput.isEnabled = true
+                            ruleSummary.text = "Rules: Max 25 Players • Max 8 Overseas • 3 RTM Cards/Team • Current Pool (234)"
+                        }
+                        Engine.MODE_MEGA_NO_RTM -> {
+                            budgetInput.setText("125")
+                            budgetInput.isEnabled = true
+                            ruleSummary.text = "Rules: Max 25 Players • Max 8 Overseas • No RTM • Current Pool (234)"
+                        }
+                        Engine.MODE_MINI -> {
+                            budgetInput.setText("64")
+                            budgetInput.isEnabled = false
+                            ruleSummary.text = "Rules: Real IPL 2026 Pre-Auction Team Purses (KKR ₹64.3Cr .. MI ₹2.75Cr) • Max 25 • 8 Overseas"
+                        }
+                        Engine.MODE_CLASSIC_11 -> {
+                            budgetInput.setText("100")
+                            budgetInput.isEnabled = true
+                            ruleSummary.text = "Rules: Playing XI Battle • Max 11 Players • Max 4 Overseas • Curated 90 Current Stars"
+                        }
+                        Engine.MODE_LEGENDS_11 -> {
+                            budgetInput.setText("100")
+                            budgetInput.isEnabled = true
+                            ruleSummary.text = "Rules: All-Time Legends XI • Max 11 Players • Max 4 Overseas • 79 Icons & Legends"
+                        }
+                        else -> {
+                            budgetInput.isEnabled = true
+                            ruleSummary.text = "Rules: Configure custom squad size, overseas cap, purse & RTM below."
+                        }
+                    }
+                }
+
+                override fun onNothingSelected(parent: AdapterView<*>?) {}
+            }
         }
 
         form.addView(space(6))
@@ -780,7 +883,11 @@ class MainActivity : Activity() {
                         return@actionButton
                     }
                     val chosenMode = modeSpin!!.selectedItem.toString()
-                    engine.reset(b * 100, s, chosenMode, code)
+                    val cSquad = if (customSquadSpin?.selectedItemPosition == 1) 11 else 25
+                    val cOvs = if (customOvsSpin?.selectedItemPosition == 1) 4 else 8
+                    val cRtm = customRtmCheck?.isChecked == true
+
+                    engine.reset(b * 100, s, chosenMode, code, cSquad, cOvs, cRtm)
                     engine.join(myId, name, team)
                     host = true
                     active = true
@@ -889,6 +996,10 @@ class MainActivity : Activity() {
                         engine.pass(peer.id)
                         publish()
                     }
+                    "rtm" -> {
+                        val err = engine.rtmRespond(peer.id, msg.optBoolean("accept"), msg.optInt("raisePrice", 0))
+                        if (err != null) sendError(peer, err) else publish()
+                    }
                 }
             }
         } else {
@@ -934,6 +1045,21 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun sendRtm(acceptOrUse: Boolean, raisedPrice: Int = 0) {
+        if (host) {
+            val err = engine.rtmRespond(myId, acceptOrUse, raisedPrice)
+            if (err != null) toast(err) else publish()
+        } else {
+            transport?.peers?.firstOrNull()?.send(
+                JSONObject()
+                    .put("type", "rtm")
+                    .put("accept", acceptOrUse)
+                    .put("raisePrice", raisedPrice)
+                    .toString()
+            )
+        }
+    }
+
     // ==================== MAIN AUCTION RENDER ROUTER ====================
 
     private fun render() {
@@ -953,6 +1079,14 @@ class MainActivity : Activity() {
                     updateLiveStageInPlace()
                 } else {
                     renderLiveStage()
+                }
+            }
+            "RTM_ASK", "RTM_COUNTER", "RTM_FINAL" -> {
+                val rtmTag = "AUCTION_$phase"
+                if (currentScreenTag == rtmTag && lastLivePlayerIdx == idx && liveRing != null) {
+                    liveRing?.update(s.optInt("left", 0), 10, s.optBoolean("paused"))
+                } else {
+                    renderRtmStage(phase)
                 }
             }
             "RESULT" -> renderSaleResult()
@@ -991,10 +1125,17 @@ class MainActivity : Activity() {
         topRow.addView(pill("${members.length()}/10 TEAMS", 0x3338BDF8, UiTheme.CYAN))
         header.addView(topRow)
 
-        header.addView(label("AUCTION ROOM READY", 22f, UiTheme.TEXT_PRIMARY, bold = true).apply {
+        header.addView(label(s.optString("mode"), 21f, UiTheme.TEXT_PRIMARY, bold = true).apply {
             setPadding(0, dp(10), 0, dp(2))
         })
-        header.addView(label("Mode: ${s.optString("mode")}  •  Timer: ${s.optInt("seconds")}s  •  Pool: ${s.optJSONArray("queue")?.length() ?: 0} Players", 13f, UiTheme.TEXT_SECONDARY))
+        val rtmText = if (engine.rtmEnabled()) "RTM: 3 Cards/Team" else "No RTM"
+        header.addView(
+            label(
+                "Squad ${engine.maxSquad()} • Max ${engine.maxOverseas()} Overseas • $rtmText • Pool: ${s.optJSONArray("queue")?.length() ?: 0}",
+                12.5f,
+                UiTheme.TEXT_SECONDARY
+            )
+        )
         if (status.isNotEmpty()) {
             header.addView(label(status, 12f, UiTheme.TEXT_MUTED).apply { setPadding(0, dp(6), 0, 0) })
         }
@@ -1045,7 +1186,6 @@ class MainActivity : Activity() {
         val members = engine.members()
         val me = members.optJSONObject(myId)
 
-        // Top Broadcast Strip
         val topBar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -1058,10 +1198,10 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         }
-        topLeft.addView(label("ROOM ${s.optString("code", code)} • PLAYER ${idx + 1}/$queueLen", 12f, UiTheme.GOLD, bold = true))
+        topLeft.addView(label("${s.optString("mode")} • ${idx + 1}/$queueLen", 11.5f, UiTheme.GOLD, bold = true))
         topLeft.addView(
             label(
-                if (me != null) "${me.optString("team")} Purse: ${money(me.optInt("purse"))} • ${me.optJSONArray("squad")?.length() ?: 0}/25" else "",
+                formatMySummary(me),
                 12.5f,
                 UiTheme.EMERALD,
                 bold = true
@@ -1077,7 +1217,6 @@ class MainActivity : Activity() {
         topBar.addView(ring)
         root.addView(topBar)
 
-        // Showcase Player Card (Tap for Full Stats)
         val rating = p.optInt("rating", 75)
         val iplTeam = p.optString("iplTeam", "CSK")
         val tMeta = engine.teamMeta[iplTeam]
@@ -1097,16 +1236,7 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER_VERTICAL
         }
         heroRow.addView(
-            PlayerAvatarView(
-                this,
-                p.optString("name"),
-                p.optString("role"),
-                p.optString("country"),
-                rating,
-                tMeta?.primaryColor ?: UiTheme.CYAN,
-                tMeta?.accentColor ?: UiTheme.GOLD,
-                animateShimmer = true
-            ).apply {
+            avatarFor(p, shimmer = true).apply {
                 layoutParams = LinearLayout.LayoutParams(dp(112), dp(144)).apply { rightMargin = dp(14) }
             }
         )
@@ -1130,17 +1260,24 @@ class MainActivity : Activity() {
                     .apply { rightMargin = dp(6) }
             })
         }
-        badgeRow.addView(pill("${p.optString("country")}", UiTheme.BG_SURFACE, UiTheme.TEXT_SECONDARY))
+        badgeRow.addView(pill(p.optString("country"), UiTheme.BG_SURFACE, UiTheme.TEXT_SECONDARY))
         pInfo.addView(badgeRow)
 
-        pInfo.addView(label("Base: ${money(p.optInt("base"))}  •  2026: ${money(p.optInt("price", p.optInt("base")))}", 11.5f, UiTheme.TEXT_MUTED).apply {
+        pInfo.addView(label("Base: ${money(p.optInt("base"))}  •  Prev/2026: ${money(p.optInt("price", p.optInt("base")))}", 11.5f, UiTheme.TEXT_MUTED).apply {
             setPadding(0, dp(6), 0, dp(4))
         })
-        pInfo.addView(label("Tap card for full career stats ▸", 11f, UiTheme.CYAN, bold = true))
+        if (engine.rtmEnabled() && tMeta != null) {
+            pInfo.addView(label("RTM Eligible Team: $iplTeam", 11f, UiTheme.GOLD_LIGHT, bold = true))
+        }
+        pInfo.addView(label("Tap card for IPL + Intl career stats ▸", 11f, UiTheme.CYAN, bold = true))
         heroRow.addView(pInfo)
         stageCard.addView(heroRow)
 
-        // Mini Live Stats Strip
+        // Mini Dual Stats Strip (IPL + INTL)
+        val iplObj = p.optJSONObject("ipl")
+        val intlObj = p.optJSONObject("intl")
+        val iplM = iplObj?.optInt("m", 0) ?: 0
+        val intlM = intlObj?.optInt("m", 0) ?: 0
         val miniStats = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
@@ -1148,10 +1285,10 @@ class MainActivity : Activity() {
         }
         val statItems = listOf(
             "OVR" to rating.toString(),
-            "MAT" to p.optInt("matches", 0).toString(),
-            "RUNS" to p.optInt("runs", 0).toString(),
-            "SR" to "%.0f".format(Locale.US, p.optDouble("sr", 0.0)),
-            "WKTS" to p.optInt("wickets", 0).toString()
+            "IPL M" to iplM.toString(),
+            "IPL R" to (iplObj?.optInt("r", 0) ?: 0).toString(),
+            "INTL M" to intlM.toString(),
+            "INTL R" to (intlObj?.optInt("r", 0) ?: 0).toString()
         )
         statItems.forEachIndexed { idxStat, (k, v) ->
             val cell = LinearLayout(this).apply {
@@ -1171,7 +1308,6 @@ class MainActivity : Activity() {
         UiTheme.animateEnter(stageCard, 0)
         root.addView(stageCard)
 
-        // Live Bid Box
         val bidBox = card(UiTheme.BG_CARD_ALT, UiTheme.GOLD, 16)
         bidBox.addView(label("CURRENT BID", 11f, UiTheme.TEXT_MUTED, bold = true, center = true))
         bidBox.addView(label(money(s.optInt("price")), 32f, UiTheme.GOLD, bold = true, center = true).also {
@@ -1196,7 +1332,6 @@ class MainActivity : Activity() {
         bidBox.addView(btnRow)
         root.addView(bidBox)
 
-        // Host Controls
         if (host) {
             val hostBar = card(UiTheme.BG_CARD, UiTheme.BORDER_SUBTLE, 14)
             hostBar.addView(label("HOST CONTROLS", 11f, UiTheme.GOLD, bold = true).apply { setPadding(0, 0, 0, dp(8)) })
@@ -1234,7 +1369,6 @@ class MainActivity : Activity() {
             root.addView(actionButton("Reconnect to Host", UiTheme.BG_SURFACE, UiTheme.CYAN, UiTheme.CYAN) { connect() })
         }
 
-        // Participating Teams Strip
         root.addView(label("FRANCHISE STANDINGS (TAP TEAM FOR SQUAD)", 12f, UiTheme.CYAN, bold = true).apply {
             setPadding(dp(4), dp(4), 0, dp(8))
         })
@@ -1247,6 +1381,19 @@ class MainActivity : Activity() {
         updateLiveStageInPlace()
     }
 
+    private fun formatMySummary(me: JSONObject?): String {
+        if (me == null) return ""
+        val sq = me.optJSONArray("squad")
+        var ovs = 0
+        if (sq != null) {
+            for (i in 0 until sq.length()) {
+                if (sq.getJSONObject(i).optString("country", "India") != "India") ovs++
+            }
+        }
+        val rtmSuffix = if (engine.rtmEnabled()) " • RTM:${me.optInt("rtmLeft", 0)}" else ""
+        return "${me.optString("team")} ${money(me.optInt("purse"))} • ${sq?.length() ?: 0}/${engine.maxSquad()} ($ovs/${engine.maxOverseas()} OVS)$rtmSuffix"
+    }
+
     private fun updateLiveStageInPlace() {
         val s = engine.state
         val price = s.optInt("price", 0)
@@ -1257,9 +1404,7 @@ class MainActivity : Activity() {
 
         liveRing?.update(s.optInt("left", 0), s.optInt("seconds", 15), paused)
         liveStatusView?.text = status
-        if (me != null) {
-            liveMyPurseView?.text = "${me.optString("team")} Purse: ${money(me.optInt("purse"))} • ${me.optJSONArray("squad")?.length() ?: 0}/25"
-        }
+        liveMyPurseView?.text = formatMySummary(me)
 
         livePriceView?.let { tv ->
             tv.text = money(price)
@@ -1326,6 +1471,113 @@ class MainActivity : Activity() {
         liveTeamsContainer?.let { populateTeamCards(it) }
     }
 
+    // ==================== RTM (RIGHT TO MATCH) STAGE ====================
+
+    private fun renderRtmStage(phase: String) {
+        val s = engine.state
+        val p = engine.player() ?: return
+        lastLivePlayerIdx = s.optInt("index", 0)
+
+        val (root, _) = newStage("AUCTION_$phase")
+        val rtmTeamId = s.optString("rtmTeamId")
+        val rtmTeamCode = s.optString("rtmTeamCode")
+        val winnerId = s.optString("rtmWinnerId")
+        val winnerTeam = s.optString("rtmWinnerTeam")
+        val rtmPrice = s.optInt("rtmPrice")
+
+        val topBar = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(12), dp(10), dp(12), dp(10))
+            background = UiTheme.roundedCard(UiTheme.BG_CARD, UiTheme.GOLD, 1, 14, this@MainActivity)
+            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+                .apply { bottomMargin = dp(12) }
+        }
+        val tLeft = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+        }
+        tLeft.addView(pill("RIGHT TO MATCH (RTM) SHOWDOWN", 0x44F5B700, UiTheme.GOLD_LIGHT))
+        tLeft.addView(label(p.optString("name"), 20f, UiTheme.TEXT_PRIMARY, bold = true).apply {
+            setPadding(0, dp(6), 0, dp(2))
+        })
+        tLeft.addView(label("Highest Bid: $winnerTeam @ ${money(rtmPrice)}", 13f, UiTheme.CYAN, bold = true))
+        topBar.addView(tLeft)
+
+        val ring = CountdownRingView(this).apply {
+            layoutParams = LinearLayout.LayoutParams(dp(64), dp(64))
+            update(s.optInt("left", 10), 10, s.optBoolean("paused"))
+        }.also { liveRing = it }
+        topBar.addView(ring)
+        root.addView(topBar)
+
+        val rtmCard = card(UiTheme.BG_CARD_ALT, UiTheme.GOLD, 18)
+        rtmCard.addView(
+            avatarFor(p, shimmer = true).apply {
+                layoutParams = LinearLayout.LayoutParams(dp(116), dp(148)).apply {
+                    gravity = Gravity.CENTER_HORIZONTAL
+                    bottomMargin = dp(12)
+                }
+            }
+        )
+
+        when (phase) {
+            "RTM_ASK" -> {
+                rtmCard.addView(label("$rtmTeamCode can match ${money(rtmPrice)} using an RTM card!", 16f, UiTheme.GOLD_LIGHT, bold = true, center = true))
+                rtmCard.addView(space(12))
+                if (myId == rtmTeamId) {
+                    rtmCard.addView(actionButton("USE RTM CARD (${money(rtmPrice)})", UiTheme.GOLD, Color.BLACK) {
+                        sendRtm(true)
+                    })
+                    rtmCard.addView(actionButton("DECLINE RTM (Let $winnerTeam Keep)", UiTheme.BG_SURFACE, UiTheme.CRIMSON, UiTheme.CRIMSON) {
+                        sendRtm(false)
+                    })
+                } else {
+                    rtmCard.addView(label("Waiting for $rtmTeamCode to decide...", 14f, UiTheme.TEXT_SECONDARY, center = true))
+                }
+            }
+            "RTM_COUNTER" -> {
+                rtmCard.addView(label("$rtmTeamCode triggered RTM!", 17f, UiTheme.GOLD, bold = true, center = true))
+                rtmCard.addView(label("$winnerTeam gets ONE final counter-raise above ${money(rtmPrice)}", 13.5f, UiTheme.TEXT_SECONDARY, center = true).apply {
+                    setPadding(0, dp(4), 0, dp(12))
+                })
+                if (myId == winnerId) {
+                    val step = engine.nextIncrement(rtmPrice, true)
+                    val p1 = rtmPrice + step
+                    val p2 = rtmPrice + maxOf(100, step * 2)
+                    val p3 = rtmPrice + maxOf(200, step * 4)
+                    rtmCard.addView(actionButton("RAISE TO ${money(p1)}", UiTheme.EMERALD, Color.BLACK) { sendRtm(true, p1) })
+                    rtmCard.addView(actionButton("RAISE TO ${money(p2)}", UiTheme.CYAN, Color.BLACK) { sendRtm(true, p2) })
+                    rtmCard.addView(actionButton("RAISE TO ${money(p3)}", UiTheme.GOLD, Color.BLACK) { sendRtm(true, p3) })
+                    rtmCard.addView(actionButton("NO RAISE (Let $rtmTeamCode Take)", UiTheme.BG_SURFACE, UiTheme.CRIMSON, UiTheme.CRIMSON) {
+                        sendRtm(false)
+                    })
+                } else {
+                    rtmCard.addView(label("Waiting for $winnerTeam's counter-raise...", 14f, UiTheme.TEXT_SECONDARY, center = true))
+                }
+            }
+            "RTM_FINAL" -> {
+                rtmCard.addView(label("$winnerTeam counter-raised to ${money(rtmPrice)}!", 17f, UiTheme.CYAN, bold = true, center = true))
+                rtmCard.addView(label("$rtmTeamCode: match ${money(rtmPrice)} or let go?", 13.5f, UiTheme.TEXT_SECONDARY, center = true).apply {
+                    setPadding(0, dp(4), 0, dp(12))
+                })
+                if (myId == rtmTeamId) {
+                    rtmCard.addView(actionButton("MATCH ${money(rtmPrice)} (USE RTM)", UiTheme.GOLD, Color.BLACK) {
+                        sendRtm(true)
+                    })
+                    rtmCard.addView(actionButton("LET GO TO $winnerTeam", UiTheme.BG_SURFACE, UiTheme.CRIMSON, UiTheme.CRIMSON) {
+                        sendRtm(false)
+                    })
+                } else {
+                    rtmCard.addView(label("Waiting for $rtmTeamCode's final call...", 14f, UiTheme.TEXT_SECONDARY, center = true))
+                }
+            }
+        }
+
+        UiTheme.animateEnter(rtmCard, 0)
+        root.addView(rtmCard)
+    }
+
     private fun populateTeamCards(container: LinearLayout) {
         container.removeAllViews()
         val standings = engine.evaluateTeams()
@@ -1361,10 +1613,11 @@ class MainActivity : Activity() {
                 layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
             }
             mid.addView(label("${st.ownerName}${if (!connected) " (offline)" else ""}", 14f, UiTheme.TEXT_PRIMARY, bold = true))
+            val rtmInfo = if (engine.rtmEnabled()) " • RTM:${st.rtmLeft}" else ""
             mid.addView(
                 label(
-                    "Squad ${st.squadSize}/25 (${st.overseasCount}/8 OVS)  •  Power ${st.powerScore}",
-                    11.5f,
+                    "Sq ${st.squadSize}/${engine.maxSquad()} (${st.overseasCount}/${engine.maxOverseas()} OVS)$rtmInfo • ${st.powerScore} pts",
+                    11f,
                     UiTheme.TEXT_MUTED
                 )
             )
@@ -1388,7 +1641,7 @@ class MainActivity : Activity() {
         box.addView(label("${meta?.fullName ?: st.teamCode} (${st.ownerName})", 18f, UiTheme.TEXT_PRIMARY, bold = true))
         box.addView(
             label(
-                "Purse Left: ${money(st.purseLeft)}  •  Power Score: ${st.powerScore}  •  XI Avg Rating: ${"%.1f".format(Locale.US, st.xiAvgRating)}",
+                "Purse Left: ${money(st.purseLeft)}  •  Power Score: ${st.powerScore}  •  XI Avg: ${"%.1f".format(Locale.US, st.xiAvgRating)}",
                 12.5f,
                 UiTheme.GOLD_LIGHT
             ).apply { setPadding(0, dp(4), 0, dp(10)) }
@@ -1416,10 +1669,11 @@ class MainActivity : Activity() {
                 itemRow.addView(label(if (inXi) "XI" else "BN", 10.5f, if (inXi) UiTheme.EMERALD else UiTheme.TEXT_MUTED, bold = true).apply {
                     setPadding(0, 0, dp(8), 0)
                 })
-                itemRow.addView(label("${p.optString("name")} (${p.optString("role")})", 13.5f, UiTheme.TEXT_PRIMARY, bold = true).apply {
+                val rtmTag = if (p.optBoolean("rtm", false)) " [RTM]" else ""
+                itemRow.addView(label("${p.optString("name")} (${p.optString("role")})$rtmTag", 13f, UiTheme.TEXT_PRIMARY, bold = true).apply {
                     layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
                 })
-                itemRow.addView(label("★${p.optInt("rating", 75)}  •  ${money(p.optInt("price"))}", 12.5f, UiTheme.GOLD, bold = true))
+                itemRow.addView(label("★${p.optInt("rating", 75)} • ${money(p.optInt("price"))}", 12f, UiTheme.GOLD, bold = true))
                 list.addView(itemRow)
             }
         }
@@ -1440,6 +1694,7 @@ class MainActivity : Activity() {
         val last = sales.getJSONObject(sales.length() - 1)
         val soldTeam = last.optString("team", "UNSOLD")
         val isSold = soldTeam != "UNSOLD"
+        val usedRtm = last.optBoolean("rtm", false)
         val tMeta = engine.teamMeta[soldTeam]
 
         val (root, celebration) = newStage("AUCTION_RESULT", withCelebration = isSold)
@@ -1452,10 +1707,15 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER_HORIZONTAL
         }
 
+        val stampText = when {
+            !isSold -> "UNSOLD"
+            usedRtm -> "SOLD VIA RTM!"
+            else -> "HAMMER DOWN • SOLD!"
+        }
         val stamp = pill(
-            if (isSold) "HAMMER DOWN • SOLD!" else "UNSOLD",
-            if (isSold) UiTheme.EMERALD else UiTheme.CRIMSON,
-            if (isSold) Color.BLACK else Color.WHITE
+            stampText,
+            if (!isSold) UiTheme.CRIMSON else if (usedRtm) UiTheme.GOLD else UiTheme.EMERALD,
+            if (!isSold) Color.WHITE else Color.BLACK
         ).apply {
             textSize = 16f
             setPadding(dp(18), dp(8), dp(18), dp(8))
@@ -1500,7 +1760,6 @@ class MainActivity : Activity() {
             celebration?.burst(intArrayOf(champMeta.primaryColor, champMeta.accentColor, UiTheme.GOLD, UiTheme.EMERALD, Color.WHITE))
         }
 
-        // Champion Trophy Card
         val hero = card(UiTheme.BG_CARD, UiTheme.GOLD, 20).apply {
             background = UiTheme.gradientCard(
                 intArrayOf(0xFF2B2108.toInt(), 0xFF131C31.toInt(), 0xFF0A1020.toInt()),
@@ -1509,7 +1768,7 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER_HORIZONTAL
             setPadding(dp(18), dp(22), dp(18), dp(22))
         }
-        hero.addView(pill("AUCTION CHAMPION • RATING WINNER", 0x44F5B700, UiTheme.GOLD_LIGHT))
+        hero.addView(pill("${engine.state.optString("mode").uppercase(Locale.US)} CHAMPION", 0x44F5B700, UiTheme.GOLD_LIGHT))
         hero.addView(space(10))
         if (champ != null) {
             hero.addView(label("🏆 ${champMeta?.fullName ?: champ.teamCode}", 24f, UiTheme.GOLD, bold = true, center = true))
@@ -1551,7 +1810,6 @@ class MainActivity : Activity() {
         UiTheme.animateEnter(hero, 0)
         root.addView(hero)
 
-        // Tournament Awards
         if (awards.mvpBuy != null || awards.mostExpensive != null || awards.bestValue != null) {
             val awardsCard = card(UiTheme.BG_CARD, UiTheme.CYAN, 16).apply {
                 UiTheme.animateEnter(this, 80)
@@ -1571,7 +1829,6 @@ class MainActivity : Activity() {
             root.addView(awardsCard)
         }
 
-        // Ranked Standings
         root.addView(label("FINAL CHAMPIONSHIP STANDINGS (TAP TEAM FOR PLAYING XI)", 12f, UiTheme.GOLD, bold = true).apply {
             setPadding(dp(4), dp(4), 0, dp(8))
         })

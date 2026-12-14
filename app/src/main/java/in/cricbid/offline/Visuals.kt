@@ -120,6 +120,8 @@ object UiTheme {
         "Afghanistan" -> "AFG" to intArrayOf(0xFF111111.toInt(), 0xFFBF0000.toInt(), 0xFF009900.toInt())
         "Sri Lanka" -> "SL" to intArrayOf(0xFF8D153A.toInt(), 0xFFFFBE29.toInt(), 0xFF00534E.toInt())
         "Bangladesh" -> "BAN" to intArrayOf(0xFF006A4E.toInt(), 0xFFF42A41.toInt(), 0xFF006A4E.toInt())
+        "Pakistan" -> "PAK" to intArrayOf(0xFFFFFFFF.toInt(), 0xFF01411C.toInt(), 0xFF01411C.toInt())
+        "Zimbabwe" -> "ZIM" to intArrayOf(0xFF006400.toInt(), 0xFFFFD200.toInt(), 0xFFD40000.toInt())
         else -> country.take(3).uppercase() to intArrayOf(0xFF38BDF8.toInt(), 0xFF1E293B.toInt(), 0xFF38BDF8.toInt())
     }
 
@@ -139,7 +141,10 @@ class PlayerAvatarView(
     private val rating: Int,
     private val teamPrimary: Int,
     private val teamAccent: Int,
-    private val animateShimmer: Boolean = false
+    private val animateShimmer: Boolean = false,
+    private val jerseyNum: Int = 7,
+    private val look: String = "CLASSIC_CAP",
+    private val isLegend: Boolean = false
 ) : View(context) {
 
     private var shimmerPhase = 0f
@@ -149,7 +154,7 @@ class PlayerAvatarView(
     private val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
     private val silhouettePaint = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val collarPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
     private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.WHITE
         typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
@@ -165,9 +170,9 @@ class PlayerAvatarView(
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
-        if (animateShimmer && rating >= 86) {
+        if (animateShimmer && (rating >= 85 || isLegend)) {
             shimmerAnimator = ValueAnimator.ofFloat(-0.4f, 1.4f).apply {
-                duration = 2400L
+                duration = 2300L
                 repeatCount = ValueAnimator.INFINITE
                 interpolator = LinearInterpolator()
                 addUpdateListener {
@@ -185,6 +190,14 @@ class PlayerAvatarView(
         super.onDetachedFromWindow()
     }
 
+    private fun skinToneForCountry(): Int = when (country) {
+        "Australia", "England", "New Zealand" -> 0xFFF2C8A8.toInt()
+        "West Indies" -> 0xFF8D5524.toInt()
+        "South Africa" -> if (playerName.contains("Rabada") || playerName.contains("Ngidi") || playerName.contains("Maphaka") || playerName.contains("Hope")) 0xFF8D5524.toInt() else 0xFFF0C4A0.toInt()
+        "Sri Lanka", "Bangladesh" -> 0xFFC68B59.toInt()
+        else -> 0xFFD99E73.toInt()
+    }
+
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         val w = width.toFloat()
@@ -193,7 +206,7 @@ class PlayerAvatarView(
 
         val radius = min(w, h) * 0.14f
         val (tierColor, tierLight) = UiTheme.tierColors(rating)
-        val strokeW = min(w, h) * 0.035f
+        val strokeW = min(w, h) * 0.036f
         cardRect.set(strokeW, strokeW, w - strokeW, h - strokeW)
 
         clipPath.reset()
@@ -201,98 +214,215 @@ class PlayerAvatarView(
         canvas.save()
         canvas.clipPath(clipPath)
 
-        // Deep stadium backdrop gradient tinted by player's IPL team color
+        // Backdrop gradient tinted by team + legend gold hue
         val darkTeam = Color.rgb(
-            (Color.red(teamPrimary) * 0.42f).toInt(),
-            (Color.green(teamPrimary) * 0.42f).toInt(),
-            (Color.blue(teamPrimary) * 0.42f).toInt()
+            (Color.red(teamPrimary) * 0.45f).toInt(),
+            (Color.green(teamPrimary) * 0.45f).toInt(),
+            (Color.blue(teamPrimary) * 0.45f).toInt()
         )
         bgPaint.shader = LinearGradient(
             0f, 0f, w, h,
-            intArrayOf(darkTeam, 0xFF0A1020.toInt(), 0xFF070B14.toInt()),
-            floatArrayOf(0f, 0.58f, 1f),
+            intArrayOf(darkTeam, if (isLegend) 0xFF1D1708.toInt() else 0xFF0A1020.toInt(), 0xFF070B14.toInt()),
+            floatArrayOf(0f, 0.56f, 1f),
             Shader.TileMode.CLAMP
         )
         canvas.drawRect(cardRect, bgPaint)
 
-        // Spotlight radial glow behind cricketer silhouette
+        // Stadium spotlight halo behind player
         glowPaint.shader = RadialGradient(
-            w * 0.5f, h * 0.48f, min(w, h) * 0.65f,
+            w * 0.5f, h * 0.46f, min(w, h) * 0.68f,
             intArrayOf(
-                Color.argb(115, Color.red(teamPrimary), Color.green(teamPrimary), Color.blue(teamPrimary)),
+                Color.argb(130, Color.red(teamPrimary), Color.green(teamPrimary), Color.blue(teamPrimary)),
                 Color.TRANSPARENT
             ),
             null,
             Shader.TileMode.CLAMP
         )
-        canvas.drawCircle(w * 0.5f, h * 0.48f, min(w, h) * 0.65f, glowPaint)
-
-        // Subtle diagonal stadium light rays
+        canvas.drawCircle(w * 0.5f, h * 0.46f, min(w, h) * 0.68f, glowPaint)
         glowPaint.shader = null
-        glowPaint.color = Color.argb(26, Color.red(tierLight), Color.green(tierLight), Color.blue(tierLight))
-        canvas.drawCircle(w * 0.85f, h * 0.16f, min(w, h) * 0.25f, glowPaint)
 
-        // Stylized Jersey & Player Silhouette
+        // Subtle role watermark in top-right (Bat / Ball / Stumps)
+        strokePaint.color = Color.argb(42, 255, 255, 255)
+        strokePaint.strokeWidth = min(w, h) * 0.025f
+        when (role) {
+            "BOWL" -> {
+                canvas.drawCircle(w * 0.80f, h * 0.22f, min(w, h) * 0.09f, strokePaint)
+                canvas.drawLine(w * 0.74f, h * 0.16f, w * 0.86f, h * 0.28f, strokePaint)
+            }
+            "WK" -> {
+                for (s in -1..1) {
+                    val sx = w * 0.80f + s * min(w, h) * 0.035f
+                    canvas.drawLine(sx, h * 0.13f, sx, h * 0.30f, strokePaint)
+                }
+                canvas.drawLine(w * 0.75f, h * 0.13f, w * 0.85f, h * 0.13f, strokePaint)
+            }
+            else -> {
+                canvas.drawLine(w * 0.74f, h * 0.30f, w * 0.85f, h * 0.14f, strokePaint)
+                if (role == "AR") {
+                    canvas.drawCircle(w * 0.84f, h * 0.27f, min(w, h) * 0.055f, strokePaint)
+                }
+            }
+        }
+
         val cx = w * 0.5f
-        val headR = min(w, h) * 0.16f
-        val headCy = h * 0.41f
+        val headR = min(w, h) * 0.165f
+        val headCy = h * 0.42f
 
-        // Jersey torso
+        // Jersey Torso
         torsoPath.reset()
-        torsoPath.moveTo(cx - w * 0.38f, h * 1.02f)
-        torsoPath.lineTo(cx - w * 0.30f, h * 0.67f)
-        torsoPath.quadTo(cx - w * 0.15f, h * 0.58f, cx, h * 0.60f)
-        torsoPath.quadTo(cx + w * 0.15f, h * 0.58f, cx + w * 0.30f, h * 0.67f)
-        torsoPath.lineTo(cx + w * 0.38f, h * 1.02f)
+        torsoPath.moveTo(cx - w * 0.39f, h * 1.02f)
+        torsoPath.lineTo(cx - w * 0.31f, h * 0.67f)
+        torsoPath.quadTo(cx - w * 0.15f, h * 0.57f, cx, h * 0.59f)
+        torsoPath.quadTo(cx + w * 0.15f, h * 0.57f, cx + w * 0.31f, h * 0.67f)
+        torsoPath.lineTo(cx + w * 0.39f, h * 1.02f)
         torsoPath.close()
 
         silhouettePaint.shader = LinearGradient(
             cx, h * 0.58f, cx, h,
             teamPrimary,
             Color.rgb(
-                (Color.red(teamPrimary) * 0.45f).toInt(),
-                (Color.green(teamPrimary) * 0.45f).toInt(),
-                (Color.blue(teamPrimary) * 0.45f).toInt()
+                (Color.red(teamPrimary) * 0.42f).toInt(),
+                (Color.green(teamPrimary) * 0.42f).toInt(),
+                (Color.blue(teamPrimary) * 0.42f).toInt()
             ),
             Shader.TileMode.CLAMP
         )
         canvas.drawPath(torsoPath, silhouettePaint)
         silhouettePaint.shader = null
 
-        // Jersey accent V-collar & shoulder stripe
-        collarPaint.color = teamAccent
-        collarPaint.style = Paint.Style.STROKE
-        collarPaint.strokeWidth = min(w, h) * 0.032f
+        // Shoulder diagonal stripes in team accent
+        strokePaint.color = teamAccent
+        strokePaint.strokeWidth = min(w, h) * 0.03f
         val collar = Path().apply {
-            moveTo(cx - w * 0.12f, h * 0.61f)
+            moveTo(cx - w * 0.13f, h * 0.60f)
             lineTo(cx, h * 0.72f)
-            lineTo(cx + w * 0.12f, h * 0.61f)
+            lineTo(cx + w * 0.13f, h * 0.60f)
         }
-        canvas.drawPath(collar, collarPaint)
+        canvas.drawPath(collar, strokePaint)
+        canvas.drawLine(cx - w * 0.29f, h * 0.68f, cx - w * 0.19f, h * 0.82f, strokePaint)
+        canvas.drawLine(cx + w * 0.29f, h * 0.68f, cx + w * 0.19f, h * 0.82f, strokePaint)
 
-        // Head / Helmet silhouette
-        val skinTone = 0xFFE2B18D.toInt()
-        silhouettePaint.color = skinTone
-        headRect.set(cx - headR, headCy - headR, cx + headR, headCy + headR)
+        // Neck + Face
+        val skin = skinToneForCountry()
+        silhouettePaint.color = Color.rgb(
+            (Color.red(skin) * 0.88f).toInt(),
+            (Color.green(skin) * 0.88f).toInt(),
+            (Color.blue(skin) * 0.88f).toInt()
+        )
+        canvas.drawRect(cx - headR * 0.32f, headCy + headR * 0.7f, cx + headR * 0.32f, headCy + headR * 1.28f, silhouettePaint)
+
+        silhouettePaint.color = skin
+        headRect.set(cx - headR * 0.92f, headCy - headR, cx + headR * 0.92f, headCy + headR)
         canvas.drawOval(headRect, silhouettePaint)
 
-        // Cricket Cap / Helmet visor in team color
-        silhouettePaint.color = teamPrimary
-        val capRect = RectF(cx - headR * 1.06f, headCy - headR * 1.12f, cx + headR * 1.06f, headCy + headR * 0.35f)
-        canvas.drawArc(capRect, 185f, 170f, true, silhouettePaint)
-        silhouettePaint.color = teamAccent
-        canvas.drawRoundRect(
-            RectF(cx - headR * 0.95f, headCy - headR * 0.34f, cx + headR * 1.15f, headCy - headR * 0.14f),
-            headR * 0.2f, headR * 0.2f, silhouettePaint
-        )
+        // Facial Details: Eyes / Shades / Beard / Hair / Turban / Helmet
+        val hairColor = 0xFF1A1A22.toInt()
 
-        // Player Initials on Jersey Chest
+        // Beard for BEARD_* looks
+        if (look.startsWith("BEARD")) {
+            silhouettePaint.color = hairColor
+            val beardRect = RectF(cx - headR * 0.88f, headCy - headR * 0.10f, cx + headR * 0.88f, headCy + headR * 1.03f)
+            canvas.drawArc(beardRect, 15f, 150f, false, silhouettePaint)
+            // Mustache line
+            canvas.drawRoundRect(
+                RectF(cx - headR * 0.36f, headCy + headR * 0.24f, cx + headR * 0.36f, headCy + headR * 0.38f),
+                headR * 0.1f, headR * 0.1f, silhouettePaint
+            )
+        }
+
+        // Eyes or Cricket Shades
+        if (look.startsWith("SHADES")) {
+            silhouettePaint.color = 0xFF0B0F1A.toInt()
+            canvas.drawRoundRect(
+                RectF(cx - headR * 0.72f, headCy - headR * 0.22f, cx - headR * 0.08f, headCy + headR * 0.10f),
+                headR * 0.12f, headR * 0.12f, silhouettePaint
+            )
+            canvas.drawRoundRect(
+                RectF(cx + headR * 0.08f, headCy - headR * 0.22f, cx + headR * 0.72f, headCy + headR * 0.10f),
+                headR * 0.12f, headR * 0.12f, silhouettePaint
+            )
+            strokePaint.color = teamAccent
+            strokePaint.strokeWidth = min(w, h) * 0.015f
+            canvas.drawLine(cx - headR * 0.08f, headCy - headR * 0.08f, cx + headR * 0.08f, headCy - headR * 0.08f, strokePaint)
+        } else {
+            silhouettePaint.color = 0xFF1E293B.toInt()
+            canvas.drawCircle(cx - headR * 0.34f, headCy - headR * 0.08f, headR * 0.09f, silhouettePaint)
+            canvas.drawCircle(cx + headR * 0.34f, headCy - headR * 0.08f, headR * 0.09f, silhouettePaint)
+        }
+
+        // Headgear / Hairstyles
+        when {
+            look == "TURBAN" -> {
+                silhouettePaint.color = teamPrimary
+                canvas.drawOval(RectF(cx - headR * 1.08f, headCy - headR * 1.24f, cx + headR * 1.08f, headCy - headR * 0.16f), silhouettePaint)
+                strokePaint.color = teamAccent
+                strokePaint.strokeWidth = min(w, h) * 0.022f
+                canvas.drawLine(cx - headR * 0.9f, headCy - headR * 0.55f, cx + headR * 0.9f, headCy - headR * 0.75f, strokePaint)
+            }
+            look == "CURLY_PACE" -> {
+                silhouettePaint.color = hairColor
+                for (dx in listOf(-0.85f, -0.55f, -0.2f, 0.2f, 0.55f, 0.85f)) {
+                    canvas.drawCircle(cx + headR * dx, headCy - headR * 0.78f, headR * 0.34f, silhouettePaint)
+                }
+                silhouettePaint.color = 0xFFD4AF37.toInt()
+                canvas.drawCircle(cx - headR * 0.65f, headCy - headR * 0.88f, headR * 0.16f, silhouettePaint)
+                canvas.drawCircle(cx + headR * 0.65f, headCy - headR * 0.88f, headR * 0.16f, silhouettePaint)
+            }
+            look.startsWith("HELMET") -> {
+                silhouettePaint.color = teamPrimary
+                val hRect = RectF(cx - headR * 1.08f, headCy - headR * 1.15f, cx + headR * 1.08f, headCy + headR * 0.42f)
+                canvas.drawArc(hRect, 180f, 180f, true, silhouettePaint)
+                silhouettePaint.color = teamAccent
+                canvas.drawRoundRect(
+                    RectF(cx - headR * 1.05f, headCy - headR * 0.32f, cx + headR * 1.12f, headCy - headR * 0.14f),
+                    headR * 0.18f, headR * 0.18f, silhouettePaint
+                )
+                // Helmet face grill
+                strokePaint.color = 0xFFCBD5E1.toInt()
+                strokePaint.strokeWidth = min(w, h) * 0.015f
+                canvas.drawArc(
+                    RectF(cx - headR * 0.88f, headCy - headR * 0.05f, cx + headR * 0.88f, headCy + headR * 0.98f),
+                    20f, 140f, false, strokePaint
+                )
+                canvas.drawLine(cx - headR * 0.65f, headCy + headR * 0.52f, cx + headR * 0.65f, headCy + headR * 0.52f, strokePaint)
+            }
+            look.endsWith("BAND") -> {
+                silhouettePaint.color = hairColor
+                canvas.drawArc(
+                    RectF(cx - headR * 0.98f, headCy - headR * 1.15f, cx + headR * 0.98f, headCy + headR * 0.25f),
+                    180f, 180f, true, silhouettePaint
+                )
+                silhouettePaint.color = teamAccent
+                canvas.drawRoundRect(
+                    RectF(cx - headR * 0.98f, headCy - headR * 0.52f, cx + headR * 0.98f, headCy - headR * 0.28f),
+                    headR * 0.1f, headR * 0.1f, silhouettePaint
+                )
+            }
+            else -> {
+                // Franchise Cap
+                silhouettePaint.color = teamPrimary
+                val capRect = RectF(cx - headR * 1.04f, headCy - headR * 1.14f, cx + headR * 1.04f, headCy + headR * 0.34f)
+                canvas.drawArc(capRect, 185f, 170f, true, silhouettePaint)
+                silhouettePaint.color = teamAccent
+                canvas.drawRoundRect(
+                    RectF(cx - headR * 0.95f, headCy - headR * 0.34f, cx + headR * 1.18f, headCy - headR * 0.14f),
+                    headR * 0.2f, headR * 0.2f, silhouettePaint
+                )
+            }
+        }
+
+        // Jersey Number + Initials on Chest
         val initials = playerName.split(" ").filter { it.isNotBlank() }.take(2)
             .joinToString("") { it.first().uppercaseChar().toString() }
         textPaint.textAlign = Paint.Align.CENTER
-        textPaint.textSize = min(w, h) * 0.16f
-        textPaint.color = Color.argb(235, 255, 255, 255)
-        canvas.drawText(initials, cx, h * 0.87f, textPaint)
+        textPaint.textSize = min(w, h) * 0.15f
+        textPaint.color = Color.argb(245, 255, 255, 255)
+        canvas.drawText("#$jerseyNum", cx, h * 0.85f, textPaint)
+
+        subPaint.textAlign = Paint.Align.CENTER
+        subPaint.textSize = min(w, h) * 0.085f
+        subPaint.color = teamAccent
+        canvas.drawText(initials, cx, h * 0.95f, subPaint)
 
         // Top-left Rating Shield Pill
         val pillW = w * 0.31f
@@ -311,6 +441,18 @@ class PlayerAvatarView(
         subPaint.color = 0xFFE2E8F0.toInt()
         canvas.drawText(role, pad + pillW * 0.5f, pad + pillH * 0.88f, subPaint)
 
+        // Legend Crown Star Badge (top-right)
+        if (isLegend) {
+            silhouettePaint.color = 0xCC1E1504.toInt()
+            val lw = w * 0.28f
+            val lh = h * 0.12f
+            canvas.drawRoundRect(RectF(w - pad - lw, pad, w - pad, pad + lh), lh * 0.4f, lh * 0.4f, silhouettePaint)
+            subPaint.textAlign = Paint.Align.CENTER
+            subPaint.textSize = lh * 0.60f
+            subPaint.color = UiTheme.GOLD_LIGHT
+            canvas.drawText("ICON", w - pad - lw * 0.5f, pad + lh * 0.74f, subPaint)
+        }
+
         // Bottom-right Country Flag Pill
         val (flagCode, flagCols) = UiTheme.countryBadge(country)
         val fW = w * 0.30f
@@ -319,7 +461,6 @@ class PlayerAvatarView(
         val fTop = h - pad - fH
         silhouettePaint.color = 0xCC090E1A.toInt()
         canvas.drawRoundRect(RectF(fLeft, fTop, fLeft + fW, fTop + fH), fH * 0.35f, fH * 0.35f, silhouettePaint)
-        // Mini 3-stripe flag dot
         val dotW = fH * 0.6f
         val stripeH = dotW / 3f
         val dotLeft = fLeft + fH * 0.22f
@@ -333,12 +474,12 @@ class PlayerAvatarView(
         subPaint.color = Color.WHITE
         canvas.drawText(flagCode, dotLeft + dotW + fH * 0.18f, fTop + fH * 0.72f, subPaint)
 
-        // Animated Shimmer Sweep for marquee stars
-        if (animateShimmer && rating >= 86) {
+        // Animated Shimmer Sweep
+        if (animateShimmer && (rating >= 85 || isLegend)) {
             val sx = w * shimmerPhase
             glowPaint.shader = LinearGradient(
                 sx - w * 0.22f, 0f, sx + w * 0.22f, h,
-                intArrayOf(Color.TRANSPARENT, Color.argb(58, 255, 255, 255), Color.TRANSPARENT),
+                intArrayOf(Color.TRANSPARENT, Color.argb(64, 255, 255, 255), Color.TRANSPARENT),
                 null,
                 Shader.TileMode.CLAMP
             )

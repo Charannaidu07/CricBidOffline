@@ -1,5 +1,89 @@
 [
   {
+    "name": "Sachin Tendulkar",
+    "role": "BAT",
+    "country": "India",
+    "iplTeam": "MI",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 2500,
+    "rating": 99,
+    "jersey": 10,
+    "look": "HELMET_BAT",
+    "style": "RHB • God of Cricket (MI Icon)",
+    "matches": 78,
+    "runs": 2334,
+    "avg": 34.8,
+    "sr": 119.8,
+    "wickets": 0,
+    "econ": 6.1,
+    "ipl": {
+      "m": 78,
+      "r": 2334,
+      "avg": 34.8,
+      "sr": 119.8,
+      "hs": "100*",
+      "f50": "1/13",
+      "w": 0,
+      "econ": 6.1,
+      "best": "-"
+    },
+    "intl": {
+      "m": 664,
+      "r": 34357,
+      "avg": 48.5,
+      "sr": 86.2,
+      "hs": "248*",
+      "f50": "100/164",
+      "w": 201,
+      "econ": 4.9,
+      "best": "5/32"
+    }
+  },
+  {
+    "name": "AB de Villiers",
+    "role": "BAT",
+    "country": "South Africa",
+    "iplTeam": "RCB",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 2400,
+    "rating": 98,
+    "jersey": 17,
+    "look": "SHADES_CAP",
+    "style": "RHB • Mr. 360 Alien",
+    "matches": 184,
+    "runs": 5162,
+    "avg": 39.7,
+    "sr": 151.7,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 184,
+      "r": 5162,
+      "avg": 39.7,
+      "sr": 151.7,
+      "hs": "133*",
+      "f50": "3/40",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 420,
+      "r": 20014,
+      "avg": 48.1,
+      "sr": 99.8,
+      "hs": "278*",
+      "f50": "47/109",
+      "w": 9,
+      "econ": 5.2,
+      "best": "2/15"
+    }
+  },
+  {
     "name": "Jasprit Bumrah",
     "role": "BOWL",
     "country": "India",
@@ -13,7 +97,75 @@
     "avg": 9.8,
     "sr": 92.0,
     "wickets": 165,
-    "econ": 7.3
+    "econ": 7.3,
+    "jersey": 93,
+    "look": "PACE_BAND",
+    "legend": true,
+    "ipl": {
+      "m": 133,
+      "r": 69,
+      "avg": 9.8,
+      "sr": 92.0,
+      "hs": "16*",
+      "f50": "0/0",
+      "w": 165,
+      "econ": 7.3,
+      "best": "5/10"
+    },
+    "intl": {
+      "m": 203,
+      "r": 360,
+      "avg": 6.9,
+      "sr": 66.0,
+      "hs": "34*",
+      "f50": "0/0",
+      "w": 438,
+      "econ": 4.2,
+      "best": "6/19"
+    },
+    "category": "CURRENT"
+  },
+  {
+    "name": "Chris Gayle",
+    "role": "BAT",
+    "country": "West Indies",
+    "iplTeam": "RCB",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 2200,
+    "rating": 97,
+    "jersey": 333,
+    "look": "SHADES_BAND",
+    "style": "LHB • Universe Boss (175*)",
+    "matches": 142,
+    "runs": 4965,
+    "avg": 39.7,
+    "sr": 148.9,
+    "wickets": 18,
+    "econ": 7.9,
+    "ipl": {
+      "m": 142,
+      "r": 4965,
+      "avg": 39.7,
+      "sr": 148.9,
+      "hs": "175*",
+      "f50": "6/31",
+      "w": 18,
+      "econ": 7.9,
+      "best": "2/5"
+    },
+    "intl": {
+      "m": 483,
+      "r": 19593,
+      "avg": 37.8,
+      "sr": 91.2,
+      "hs": "333",
+      "f50": "42/105",
+      "w": 260,
+      "econ": 4.7,
+      "best": "5/34"
+    }
   },
   {
     "name": "Virat Kohli",
@@ -29,7 +181,33 @@
     "avg": 38.7,
     "sr": 131.9,
     "wickets": 4,
-    "econ": 8.8
+    "econ": 8.8,
+    "jersey": 18,
+    "look": "BEARD_CAP",
+    "legend": true,
+    "ipl": {
+      "m": 252,
+      "r": 8004,
+      "avg": 38.7,
+      "sr": 131.9,
+      "hs": "113*",
+      "f50": "8/55",
+      "w": 4,
+      "econ": 8.8,
+      "best": "1/13"
+    },
+    "intl": {
+      "m": 540,
+      "r": 27225,
+      "avg": 52.6,
+      "sr": 93.5,
+      "hs": "254*",
+      "f50": "81/141",
+      "w": 9,
+      "econ": 6.2,
+      "best": "1/13"
+    },
+    "category": "CURRENT"
   },
   {
     "name": "Rishabh Pant",
@@ -45,7 +223,117 @@
     "avg": 35.3,
     "sr": 148.9,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 17,
+    "look": "HELMET_KEEP",
+    "legend": true,
+    "ipl": {
+      "m": 111,
+      "r": 3284,
+      "avg": 35.3,
+      "sr": 148.9,
+      "hs": "128*",
+      "f50": "1/18",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 148,
+      "r": 4950,
+      "avg": 38.2,
+      "sr": 96.8,
+      "hs": "159*",
+      "f50": "7/23",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "category": "CURRENT"
+  },
+  {
+    "name": "David Warner",
+    "role": "BAT",
+    "country": "Australia",
+    "iplTeam": "SRH",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 1900,
+    "rating": 96,
+    "jersey": 31,
+    "look": "HELMET_BAT",
+    "style": "LHB • 3x Orange Cap Icon",
+    "matches": 184,
+    "runs": 6565,
+    "avg": 40.5,
+    "sr": 139.8,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 184,
+      "r": 6565,
+      "avg": 40.5,
+      "sr": 139.8,
+      "hs": "126",
+      "f50": "4/62",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 383,
+      "r": 18995,
+      "avg": 42.4,
+      "sr": 97.6,
+      "hs": "335*",
+      "f50": "49/98",
+      "w": 4,
+      "econ": 5.5,
+      "best": "1/8"
+    }
+  },
+  {
+    "name": "Lasith Malinga",
+    "role": "BOWL",
+    "country": "Sri Lanka",
+    "iplTeam": "MI",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 1900,
+    "rating": 96,
+    "jersey": 99,
+    "look": "CURLY_PACE",
+    "style": "RHB • Slinga Yorker Legend",
+    "matches": 122,
+    "runs": 88,
+    "avg": 5.9,
+    "sr": 88.9,
+    "wickets": 170,
+    "econ": 7.1,
+    "ipl": {
+      "m": 122,
+      "r": 88,
+      "avg": 5.9,
+      "sr": 88.9,
+      "hs": "17*",
+      "f50": "0/0",
+      "w": 170,
+      "econ": 7.1,
+      "best": "5/13"
+    },
+    "intl": {
+      "m": 340,
+      "r": 865,
+      "avg": 8.4,
+      "sr": 74.0,
+      "hs": "56",
+      "f50": "0/1",
+      "w": 546,
+      "econ": 5.4,
+      "best": "6/38"
+    }
   },
   {
     "name": "Rashid Khan",
@@ -61,7 +349,117 @@
     "avg": 14.3,
     "sr": 166.7,
     "wickets": 149,
-    "econ": 6.8
+    "econ": 6.8,
+    "jersey": 19,
+    "look": "CLASSIC_CAP",
+    "legend": true,
+    "ipl": {
+      "m": 121,
+      "r": 545,
+      "avg": 14.3,
+      "sr": 166.7,
+      "hs": "79*",
+      "f50": "0/1",
+      "w": 149,
+      "econ": 6.8,
+      "best": "4/24"
+    },
+    "intl": {
+      "m": 212,
+      "r": 2010,
+      "avg": 18.2,
+      "sr": 114.5,
+      "hs": "60*",
+      "f50": "0/5",
+      "w": 378,
+      "econ": 4.9,
+      "best": "7/18"
+    },
+    "category": "CURRENT"
+  },
+  {
+    "name": "Shane Warne",
+    "role": "BOWL",
+    "country": "Australia",
+    "iplTeam": "RR",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 1800,
+    "rating": 96,
+    "jersey": 23,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • Spin King (2008 Champ)",
+    "matches": 55,
+    "runs": 198,
+    "avg": 9.9,
+    "sr": 92.5,
+    "wickets": 57,
+    "econ": 7.3,
+    "ipl": {
+      "m": 55,
+      "r": 198,
+      "avg": 9.9,
+      "sr": 92.5,
+      "hs": "34*",
+      "f50": "0/0",
+      "w": 57,
+      "econ": 7.3,
+      "best": "4/21"
+    },
+    "intl": {
+      "m": 339,
+      "r": 4172,
+      "avg": 15.8,
+      "sr": 73.0,
+      "hs": "99",
+      "f50": "0/13",
+      "w": 1001,
+      "econ": 3.1,
+      "best": "8/71"
+    }
+  },
+  {
+    "name": "Jacques Kallis",
+    "role": "AR",
+    "country": "South Africa",
+    "iplTeam": "KKR",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 1750,
+    "rating": 96,
+    "jersey": 3,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • Greatest All-Rounder",
+    "matches": 98,
+    "runs": 2427,
+    "avg": 28.6,
+    "sr": 109.2,
+    "wickets": 65,
+    "econ": 7.9,
+    "ipl": {
+      "m": 98,
+      "r": 2427,
+      "avg": 28.6,
+      "sr": 109.2,
+      "hs": "89*",
+      "f50": "0/17",
+      "w": 65,
+      "econ": 7.9,
+      "best": "3/13"
+    },
+    "intl": {
+      "m": 519,
+      "r": 25534,
+      "avg": 49.1,
+      "sr": 72.8,
+      "hs": "224",
+      "f50": "62/149",
+      "w": 577,
+      "econ": 4.1,
+      "best": "6/54"
+    }
   },
   {
     "name": "Heinrich Klaasen",
@@ -77,7 +475,159 @@
     "avg": 38.2,
     "sr": 168.3,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 45,
+    "look": "BEARD_KEEP",
+    "legend": false,
+    "ipl": {
+      "m": 35,
+      "r": 993,
+      "avg": 38.2,
+      "sr": 168.3,
+      "hs": "104",
+      "f50": "1/6",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 118,
+      "r": 3180,
+      "avg": 38.8,
+      "sr": 128.4,
+      "hs": "174",
+      "f50": "4/15",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "category": "CURRENT"
+  },
+  {
+    "name": "Suresh Raina",
+    "role": "BAT",
+    "country": "India",
+    "iplTeam": "CSK",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 1800,
+    "rating": 95,
+    "jersey": 3,
+    "look": "CLASSIC_CAP",
+    "style": "LHB • Mr. IPL (Chinna Thala)",
+    "matches": 205,
+    "runs": 5528,
+    "avg": 32.5,
+    "sr": 136.7,
+    "wickets": 25,
+    "econ": 7.4,
+    "ipl": {
+      "m": 205,
+      "r": 5528,
+      "avg": 32.5,
+      "sr": 136.7,
+      "hs": "100*",
+      "f50": "1/39",
+      "w": 25,
+      "econ": 7.4,
+      "best": "2/0"
+    },
+    "intl": {
+      "m": 322,
+      "r": 7988,
+      "avg": 34.4,
+      "sr": 95.8,
+      "hs": "120",
+      "f50": "7/48",
+      "w": 62,
+      "econ": 5.2,
+      "best": "3/34"
+    }
+  },
+  {
+    "name": "Shane Watson",
+    "role": "AR",
+    "country": "Australia",
+    "iplTeam": "RR",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 1700,
+    "rating": 95,
+    "jersey": 33,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • 2x IPL MVP All-Rounder",
+    "matches": 145,
+    "runs": 3874,
+    "avg": 30.9,
+    "sr": 137.9,
+    "wickets": 92,
+    "econ": 7.9,
+    "ipl": {
+      "m": 145,
+      "r": 3874,
+      "avg": 30.9,
+      "sr": 137.9,
+      "hs": "117*",
+      "f50": "4/21",
+      "w": 92,
+      "econ": 7.9,
+      "best": "4/29"
+    },
+    "intl": {
+      "m": 307,
+      "r": 10950,
+      "avg": 37.6,
+      "sr": 90.2,
+      "hs": "185*",
+      "f50": "14/66",
+      "w": 291,
+      "econ": 4.9,
+      "best": "6/33"
+    }
+  },
+  {
+    "name": "Dale Steyn",
+    "role": "BOWL",
+    "country": "South Africa",
+    "iplTeam": "SRH",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 1650,
+    "rating": 95,
+    "jersey": 8,
+    "look": "PACE_BAND",
+    "style": "RHB • Steyn Gun Outswing",
+    "matches": 95,
+    "runs": 167,
+    "avg": 7.6,
+    "sr": 96.0,
+    "wickets": 97,
+    "econ": 6.9,
+    "ipl": {
+      "m": 95,
+      "r": 167,
+      "avg": 7.6,
+      "sr": 96.0,
+      "hs": "19",
+      "f50": "0/0",
+      "w": 97,
+      "econ": 6.9,
+      "best": "3/8"
+    },
+    "intl": {
+      "m": 265,
+      "r": 1630,
+      "avg": 11.8,
+      "sr": 68.0,
+      "hs": "76",
+      "f50": "0/2",
+      "w": 699,
+      "econ": 3.8,
+      "best": "7/51"
+    }
   },
   {
     "name": "Suryakumar Yadav",
@@ -93,7 +643,75 @@
     "avg": 32.4,
     "sr": 145.3,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 63,
+    "look": "SHADES_CAP",
+    "legend": true,
+    "ipl": {
+      "m": 150,
+      "r": 3594,
+      "avg": 32.4,
+      "sr": 145.3,
+      "hs": "103*",
+      "f50": "2/24",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 116,
+      "r": 3370,
+      "avg": 38.4,
+      "sr": 150.2,
+      "hs": "117",
+      "f50": "4/23",
+      "w": 2,
+      "econ": 8.0,
+      "best": "2/5"
+    },
+    "category": "CURRENT"
+  },
+  {
+    "name": "Muttiah Muralitharan",
+    "role": "BOWL",
+    "country": "Sri Lanka",
+    "iplTeam": "CSK",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 1600,
+    "rating": 95,
+    "jersey": 800,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • 1347 Intl Wickets",
+    "matches": 66,
+    "runs": 20,
+    "avg": 3.3,
+    "sr": 62.0,
+    "wickets": 63,
+    "econ": 6.7,
+    "ipl": {
+      "m": 66,
+      "r": 20,
+      "avg": 3.3,
+      "sr": 62.0,
+      "hs": "6",
+      "f50": "0/0",
+      "w": 63,
+      "econ": 6.7,
+      "best": "3/11"
+    },
+    "intl": {
+      "m": 495,
+      "r": 1935,
+      "avg": 9.8,
+      "sr": 69.0,
+      "hs": "67",
+      "f50": "0/1",
+      "w": 1347,
+      "econ": 2.9,
+      "best": "9/51"
+    }
   },
   {
     "name": "Shreyas Iyer",
@@ -109,7 +727,33 @@
     "avg": 32.2,
     "sr": 127.5,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 96,
+    "look": "SHADES_CAP",
+    "legend": false,
+    "ipl": {
+      "m": 115,
+      "r": 3127,
+      "avg": 32.2,
+      "sr": 127.5,
+      "hs": "96",
+      "f50": "0/21",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 132,
+      "r": 4450,
+      "avg": 42.8,
+      "sr": 99.5,
+      "hs": "128*",
+      "f50": "6/29",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "category": "CURRENT"
   },
   {
     "name": "Nicholas Pooran",
@@ -125,7 +769,75 @@
     "avg": 32.2,
     "sr": 162.3,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 29,
+    "look": "SHADES_KEEP",
+    "legend": false,
+    "ipl": {
+      "m": 76,
+      "r": 1769,
+      "avg": 32.2,
+      "sr": 162.3,
+      "hs": "77",
+      "f50": "0/9",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 166,
+      "r": 4380,
+      "avg": 32.8,
+      "sr": 116.2,
+      "hs": "118",
+      "f50": "3/26",
+      "w": 6,
+      "econ": 5.4,
+      "best": "4/48"
+    },
+    "category": "CURRENT"
+  },
+  {
+    "name": "Andre Russell",
+    "role": "AR",
+    "country": "West Indies",
+    "iplTeam": "KKR",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 1800,
+    "rating": 94,
+    "jersey": 12,
+    "look": "MOHAWK_CAP",
+    "style": "RHB • Dre Russ Powerhouse",
+    "matches": 127,
+    "runs": 2484,
+    "avg": 29.2,
+    "sr": 174.9,
+    "wickets": 115,
+    "econ": 9.3,
+    "ipl": {
+      "m": 127,
+      "r": 2484,
+      "avg": 29.2,
+      "sr": 174.9,
+      "hs": "88*",
+      "f50": "0/11",
+      "w": 115,
+      "econ": 9.3,
+      "best": "5/15"
+    },
+    "intl": {
+      "m": 141,
+      "r": 2120,
+      "avg": 24.4,
+      "sr": 148.5,
+      "hs": "92*",
+      "f50": "0/7",
+      "w": 131,
+      "econ": 6.8,
+      "best": "4/35"
+    }
   },
   {
     "name": "Yashasvi Jaiswal",
@@ -141,7 +853,117 @@
     "avg": 32.1,
     "sr": 150.6,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 64,
+    "look": "HELMET_BAT",
+    "legend": false,
+    "ipl": {
+      "m": 53,
+      "r": 1607,
+      "avg": 32.1,
+      "sr": 150.6,
+      "hs": "124",
+      "f50": "2/9",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 46,
+      "r": 2480,
+      "avg": 48.6,
+      "sr": 104.2,
+      "hs": "214*",
+      "f50": "5/14",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "category": "CURRENT"
+  },
+  {
+    "name": "Kieron Pollard",
+    "role": "AR",
+    "country": "West Indies",
+    "iplTeam": "MI",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 1700,
+    "rating": 94,
+    "jersey": 55,
+    "look": "SHADES_SPIKE",
+    "style": "RHB • Ultimate Clutch Finisher",
+    "matches": 189,
+    "runs": 3412,
+    "avg": 28.7,
+    "sr": 147.3,
+    "wickets": 69,
+    "econ": 8.8,
+    "ipl": {
+      "m": 189,
+      "r": 3412,
+      "avg": 28.7,
+      "sr": 147.3,
+      "hs": "87*",
+      "f50": "0/16",
+      "w": 69,
+      "econ": 8.8,
+      "best": "4/44"
+    },
+    "intl": {
+      "m": 224,
+      "r": 4275,
+      "avg": 25.8,
+      "sr": 110.2,
+      "hs": "119",
+      "f50": "3/19",
+      "w": 97,
+      "econ": 6.4,
+      "best": "4/15"
+    }
+  },
+  {
+    "name": "Dwayne Bravo",
+    "role": "AR",
+    "country": "West Indies",
+    "iplTeam": "CSK",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 1650,
+    "rating": 94,
+    "jersey": 47,
+    "look": "SHADES_CAP",
+    "style": "RHB • DJ Slower-Ball Champion",
+    "matches": 161,
+    "runs": 1560,
+    "avg": 22.6,
+    "sr": 129.6,
+    "wickets": 183,
+    "econ": 8.4,
+    "ipl": {
+      "m": 161,
+      "r": 1560,
+      "avg": 22.6,
+      "sr": 129.6,
+      "hs": "70*",
+      "f50": "0/5",
+      "w": 183,
+      "econ": 8.4,
+      "best": "4/22"
+    },
+    "intl": {
+      "m": 295,
+      "r": 6423,
+      "avg": 25.6,
+      "sr": 88.4,
+      "hs": "112*",
+      "f50": "5/27",
+      "w": 363,
+      "econ": 5.4,
+      "best": "6/43"
+    }
   },
   {
     "name": "Shubman Gill",
@@ -157,7 +979,33 @@
     "avg": 37.8,
     "sr": 135.7,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 77,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "ipl": {
+      "m": 103,
+      "r": 3216,
+      "avg": 37.8,
+      "sr": 135.7,
+      "hs": "129",
+      "f50": "4/20",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 105,
+      "r": 4650,
+      "avg": 49.4,
+      "sr": 96.5,
+      "hs": "208",
+      "f50": "12/23",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "category": "CURRENT"
   },
   {
     "name": "Rohit Sharma",
@@ -173,7 +1021,159 @@
     "avg": 29.7,
     "sr": 131.1,
     "wickets": 15,
-    "econ": 8.0
+    "econ": 8.0,
+    "jersey": 45,
+    "look": "BEARD_CAP",
+    "legend": true,
+    "ipl": {
+      "m": 257,
+      "r": 6628,
+      "avg": 29.7,
+      "sr": 131.1,
+      "hs": "109*",
+      "f50": "2/43",
+      "w": 15,
+      "econ": 8.0,
+      "best": "4/6"
+    },
+    "intl": {
+      "m": 490,
+      "r": 19398,
+      "avg": 42.6,
+      "sr": 96.4,
+      "hs": "264",
+      "f50": "48/107",
+      "w": 12,
+      "econ": 5.3,
+      "best": "2/27"
+    },
+    "category": "CURRENT"
+  },
+  {
+    "name": "Adam Gilchrist",
+    "role": "WK",
+    "country": "Australia",
+    "iplTeam": "PBKS",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 1600,
+    "rating": 94,
+    "jersey": 18,
+    "look": "HELMET_KEEP",
+    "style": "LHB • WK World Cup Icon",
+    "matches": 80,
+    "runs": 2069,
+    "avg": 27.2,
+    "sr": 138.4,
+    "wickets": 1,
+    "econ": 0.0,
+    "ipl": {
+      "m": 80,
+      "r": 2069,
+      "avg": 27.2,
+      "sr": 138.4,
+      "hs": "109*",
+      "f50": "2/11",
+      "w": 1,
+      "econ": 0.0,
+      "best": "1/0"
+    },
+    "intl": {
+      "m": 396,
+      "r": 15461,
+      "avg": 40.2,
+      "sr": 94.5,
+      "hs": "204*",
+      "f50": "33/82",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
+  },
+  {
+    "name": "Virender Sehwag",
+    "role": "BAT",
+    "country": "India",
+    "iplTeam": "DC",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 1600,
+    "rating": 94,
+    "jersey": 44,
+    "look": "HELMET_BAT",
+    "style": "RHB • Fearless Sultan of Multan",
+    "matches": 104,
+    "runs": 2728,
+    "avg": 27.6,
+    "sr": 155.4,
+    "wickets": 6,
+    "econ": 7.6,
+    "ipl": {
+      "m": 104,
+      "r": 2728,
+      "avg": 27.6,
+      "sr": 155.4,
+      "hs": "122",
+      "f50": "2/16",
+      "w": 6,
+      "econ": 7.6,
+      "best": "2/18"
+    },
+    "intl": {
+      "m": 374,
+      "r": 17253,
+      "avg": 41.2,
+      "sr": 93.4,
+      "hs": "319",
+      "f50": "38/72",
+      "w": 136,
+      "econ": 4.9,
+      "best": "5/104"
+    }
+  },
+  {
+    "name": "Yuvraj Singh",
+    "role": "AR",
+    "country": "India",
+    "iplTeam": "PBKS",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 1600,
+    "rating": 94,
+    "jersey": 12,
+    "look": "BEARD_BAND",
+    "style": "LHB • Six Sixes World Champ",
+    "matches": 132,
+    "runs": 2750,
+    "avg": 24.8,
+    "sr": 129.7,
+    "wickets": 36,
+    "econ": 7.4,
+    "ipl": {
+      "m": 132,
+      "r": 2750,
+      "avg": 24.8,
+      "sr": 129.7,
+      "hs": "83",
+      "f50": "0/13",
+      "w": 36,
+      "econ": 7.4,
+      "best": "4/29"
+    },
+    "intl": {
+      "m": 402,
+      "r": 11778,
+      "avg": 35.1,
+      "sr": 90.8,
+      "hs": "169",
+      "f50": "17/71",
+      "w": 148,
+      "econ": 5.1,
+      "best": "5/31"
+    }
   },
   {
     "name": "Travis Head",
@@ -189,7 +1189,33 @@
     "avg": 36.8,
     "sr": 173.9,
     "wickets": 2,
-    "econ": 9.5
+    "econ": 9.5,
+    "jersey": 62,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "ipl": {
+      "m": 25,
+      "r": 772,
+      "avg": 36.8,
+      "sr": 173.9,
+      "hs": "102",
+      "f50": "1/5",
+      "w": 2,
+      "econ": 9.5,
+      "best": "1/16"
+    },
+    "intl": {
+      "m": 165,
+      "r": 7250,
+      "avg": 41.2,
+      "sr": 98.4,
+      "hs": "175",
+      "f50": "14/38",
+      "w": 42,
+      "econ": 5.1,
+      "best": "4/10"
+    },
+    "category": "CURRENT"
   },
   {
     "name": "Sunil Narine",
@@ -205,7 +1231,33 @@
     "avg": 17.6,
     "sr": 165.8,
     "wickets": 180,
-    "econ": 6.7
+    "econ": 6.7,
+    "jersey": 74,
+    "look": "MOHAWK_CAP",
+    "legend": true,
+    "ipl": {
+      "m": 177,
+      "r": 1534,
+      "avg": 17.6,
+      "sr": 165.8,
+      "hs": "109",
+      "f50": "1/7",
+      "w": 180,
+      "econ": 6.7,
+      "best": "5/19"
+    },
+    "intl": {
+      "m": 122,
+      "r": 620,
+      "avg": 12.1,
+      "sr": 103.0,
+      "hs": "36",
+      "f50": "0/0",
+      "w": 165,
+      "econ": 4.6,
+      "best": "6/27"
+    },
+    "category": "CURRENT"
   },
   {
     "name": "Pat Cummins",
@@ -221,7 +1273,33 @@
     "avg": 19.8,
     "sr": 149.7,
     "wickets": 63,
-    "econ": 8.8
+    "econ": 8.8,
+    "jersey": 30,
+    "look": "CLASSIC_CAP",
+    "legend": true,
+    "ipl": {
+      "m": 58,
+      "r": 515,
+      "avg": 19.8,
+      "sr": 149.7,
+      "hs": "66*",
+      "f50": "0/3",
+      "w": 63,
+      "econ": 8.8,
+      "best": "4/34"
+    },
+    "intl": {
+      "m": 216,
+      "r": 2050,
+      "avg": 16.4,
+      "sr": 86.2,
+      "hs": "64*",
+      "f50": "0/3",
+      "w": 495,
+      "econ": 4.3,
+      "best": "6/23"
+    },
+    "category": "CURRENT"
   },
   {
     "name": "Ravindra Jadeja",
@@ -237,7 +1315,33 @@
     "avg": 27.4,
     "sr": 129.7,
     "wickets": 160,
-    "econ": 7.6
+    "econ": 7.6,
+    "jersey": 8,
+    "look": "BEARD_BAND",
+    "legend": true,
+    "ipl": {
+      "m": 240,
+      "r": 2959,
+      "avg": 27.4,
+      "sr": 129.7,
+      "hs": "62*",
+      "f50": "0/3",
+      "w": 160,
+      "econ": 7.6,
+      "best": "5/16"
+    },
+    "intl": {
+      "m": 350,
+      "r": 6620,
+      "avg": 33.4,
+      "sr": 88.2,
+      "hs": "175*",
+      "f50": "4/36",
+      "w": 594,
+      "econ": 4.1,
+      "best": "7/42"
+    },
+    "category": "CURRENT"
   },
   {
     "name": "Hardik Pandya",
@@ -253,7 +1357,33 @@
     "avg": 28.7,
     "sr": 145.6,
     "wickets": 64,
-    "econ": 9.0
+    "econ": 9.0,
+    "jersey": 33,
+    "look": "SHADES_SPIKE",
+    "legend": true,
+    "ipl": {
+      "m": 137,
+      "r": 2525,
+      "avg": 28.7,
+      "sr": 145.6,
+      "hs": "91",
+      "f50": "0/10",
+      "w": 64,
+      "econ": 9.0,
+      "best": "3/17"
+    },
+    "intl": {
+      "m": 208,
+      "r": 4056,
+      "avg": 31.2,
+      "sr": 124.8,
+      "hs": "108",
+      "f50": "1/19",
+      "w": 195,
+      "econ": 5.9,
+      "best": "5/28"
+    },
+    "category": "CURRENT"
   },
   {
     "name": "Jos Buttler",
@@ -269,7 +1399,243 @@
     "avg": 38.1,
     "sr": 147.5,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 63,
+    "look": "HELMET_KEEP",
+    "legend": true,
+    "ipl": {
+      "m": 107,
+      "r": 3582,
+      "avg": 38.1,
+      "sr": 147.5,
+      "hs": "124",
+      "f50": "7/19",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 368,
+      "r": 11650,
+      "avg": 37.8,
+      "sr": 118.4,
+      "hs": "162*",
+      "f50": "14/67",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "category": "CURRENT"
+  },
+  {
+    "name": "Gautam Gambhir",
+    "role": "BAT",
+    "country": "India",
+    "iplTeam": "KKR",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 1500,
+    "rating": 93,
+    "jersey": 5,
+    "look": "BEARD_CAP",
+    "style": "LHB • 2x Title Captain",
+    "matches": 154,
+    "runs": 4217,
+    "avg": 31.0,
+    "sr": 123.9,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 154,
+      "r": 4217,
+      "avg": 31.0,
+      "sr": 123.9,
+      "hs": "93",
+      "f50": "0/36",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 242,
+      "r": 10324,
+      "avg": 38.9,
+      "sr": 74.5,
+      "hs": "206",
+      "f50": "20/63",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
+  },
+  {
+    "name": "Shikhar Dhawan",
+    "role": "BAT",
+    "country": "India",
+    "iplTeam": "PBKS",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 1500,
+    "rating": 93,
+    "jersey": 42,
+    "look": "BEARD_CAP",
+    "style": "LHB • Gabbar IPL Runs Giant",
+    "matches": 222,
+    "runs": 6769,
+    "avg": 35.3,
+    "sr": 127.1,
+    "wickets": 4,
+    "econ": 8.2,
+    "ipl": {
+      "m": 222,
+      "r": 6769,
+      "avg": 35.3,
+      "sr": 127.1,
+      "hs": "106*",
+      "f50": "2/51",
+      "w": 4,
+      "econ": 8.2,
+      "best": "1/7"
+    },
+    "intl": {
+      "m": 269,
+      "r": 10867,
+      "avg": 42.1,
+      "sr": 93.2,
+      "hs": "190",
+      "f50": "24/55",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
+  },
+  {
+    "name": "Anil Kumble",
+    "role": "BOWL",
+    "country": "India",
+    "iplTeam": "RCB",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1400,
+    "rating": 93,
+    "jersey": 37,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • Jumbo Top-Spinner",
+    "matches": 42,
+    "runs": 35,
+    "avg": 8.7,
+    "sr": 74.0,
+    "wickets": 45,
+    "econ": 6.6,
+    "ipl": {
+      "m": 42,
+      "r": 35,
+      "avg": 8.7,
+      "sr": 74.0,
+      "hs": "8*",
+      "f50": "0/0",
+      "w": 45,
+      "econ": 6.6,
+      "best": "5/5"
+    },
+    "intl": {
+      "m": 403,
+      "r": 3434,
+      "avg": 15.8,
+      "sr": 56.0,
+      "hs": "110*",
+      "f50": "1/5",
+      "w": 956,
+      "econ": 3.1,
+      "best": "10/74"
+    }
+  },
+  {
+    "name": "Ravichandran Ashwin",
+    "role": "AR",
+    "country": "India",
+    "iplTeam": "CSK",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 1400,
+    "rating": 93,
+    "jersey": 99,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • Off-Spin Tactician",
+    "matches": 212,
+    "runs": 800,
+    "avg": 13.8,
+    "sr": 118.2,
+    "wickets": 180,
+    "econ": 7.1,
+    "ipl": {
+      "m": 212,
+      "r": 800,
+      "avg": 13.8,
+      "sr": 118.2,
+      "hs": "50",
+      "f50": "0/1",
+      "w": 180,
+      "econ": 7.1,
+      "best": "4/34"
+    },
+    "intl": {
+      "m": 287,
+      "r": 4394,
+      "avg": 24.5,
+      "sr": 64.0,
+      "hs": "124",
+      "f50": "6/15",
+      "w": 765,
+      "econ": 3.4,
+      "best": "7/59"
+    }
+  },
+  {
+    "name": "Kumar Sangakkara",
+    "role": "WK",
+    "country": "Sri Lanka",
+    "iplTeam": "SRH",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1300,
+    "rating": 93,
+    "jersey": 11,
+    "look": "HELMET_KEEP",
+    "style": "LHB • WK Classical Giant",
+    "matches": 71,
+    "runs": 1687,
+    "avg": 25.9,
+    "sr": 121.2,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 71,
+      "r": 1687,
+      "avg": 25.9,
+      "sr": 121.2,
+      "hs": "94",
+      "f50": "0/10",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 594,
+      "r": 28016,
+      "avg": 46.7,
+      "sr": 74.0,
+      "hs": "319",
+      "f50": "63/153",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Cameron Green",
@@ -285,7 +1651,33 @@
     "avg": 41.6,
     "sr": 153.7,
     "wickets": 16,
-    "econ": 8.9
+    "econ": 8.9,
+    "jersey": 42,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "ipl": {
+      "m": 29,
+      "r": 707,
+      "avg": 41.6,
+      "sr": 153.7,
+      "hs": "100*",
+      "f50": "1/2",
+      "w": 16,
+      "econ": 8.9,
+      "best": "2/12"
+    },
+    "intl": {
+      "m": 78,
+      "r": 2520,
+      "avg": 37.6,
+      "sr": 95.4,
+      "hs": "174*",
+      "f50": "3/10",
+      "w": 66,
+      "econ": 5.3,
+      "best": "5/27"
+    },
+    "category": "CURRENT"
   },
   {
     "name": "Arshdeep Singh",
@@ -301,7 +1693,33 @@
     "avg": 7.2,
     "sr": 72.0,
     "wickets": 76,
-    "econ": 9.0
+    "econ": 9.0,
+    "jersey": 2,
+    "look": "TURBAN",
+    "legend": false,
+    "ipl": {
+      "m": 65,
+      "r": 29,
+      "avg": 7.2,
+      "sr": 72.0,
+      "hs": "10*",
+      "f50": "0/0",
+      "w": 76,
+      "econ": 9.0,
+      "best": "5/32"
+    },
+    "intl": {
+      "m": 71,
+      "r": 72,
+      "avg": 8.0,
+      "sr": 88.0,
+      "hs": "12",
+      "f50": "0/0",
+      "w": 112,
+      "econ": 7.8,
+      "best": "4/9"
+    },
+    "category": "CURRENT"
   },
   {
     "name": "Ruturaj Gaikwad",
@@ -317,7 +1735,33 @@
     "avg": 41.8,
     "sr": 136.9,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 23,
+    "look": "CLASSIC_CAP",
+    "legend": true,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 66,
+      "r": 2380,
+      "avg": 41.8,
+      "sr": 136.9,
+      "hs": "115*",
+      "f50": "1/9",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 95,
+      "r": 3278,
+      "avg": 43.9,
+      "sr": 120.5,
+      "hs": "133",
+      "f50": "2/12",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Yuzvendra Chahal",
@@ -333,7 +1777,33 @@
     "avg": 4.6,
     "sr": 44.0,
     "wickets": 205,
-    "econ": 7.8
+    "econ": 7.8,
+    "jersey": 3,
+    "look": "CLASSIC_CAP",
+    "legend": true,
+    "ipl": {
+      "m": 160,
+      "r": 37,
+      "avg": 4.6,
+      "sr": 44.0,
+      "hs": "8*",
+      "f50": "0/0",
+      "w": 205,
+      "econ": 7.8,
+      "best": "5/40"
+    },
+    "intl": {
+      "m": 152,
+      "r": 83,
+      "avg": 7.5,
+      "sr": 56.0,
+      "hs": "18*",
+      "f50": "0/0",
+      "w": 217,
+      "econ": 6.4,
+      "best": "6/25"
+    },
+    "category": "CURRENT"
   },
   {
     "name": "Axar Patel",
@@ -349,7 +1819,33 @@
     "avg": 21.5,
     "sr": 130.9,
     "wickets": 123,
-    "econ": 7.3
+    "econ": 7.3,
+    "jersey": 58,
+    "look": "CLASSIC_CAP",
+    "legend": true,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 150,
+      "r": 1653,
+      "avg": 21.5,
+      "sr": 130.9,
+      "hs": "37*",
+      "f50": "0/6",
+      "w": 123,
+      "econ": 7.3,
+      "best": "5/18"
+    },
+    "intl": {
+      "m": 217,
+      "r": 2277,
+      "avg": 22.6,
+      "sr": 115.2,
+      "hs": "55",
+      "f50": "1/8",
+      "w": 205,
+      "econ": 5.7,
+      "best": "6/21"
+    }
   },
   {
     "name": "KL Rahul",
@@ -365,7 +1861,243 @@
     "avg": 45.5,
     "sr": 134.6,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 1,
+    "look": "BEARD_CAP",
+    "legend": true,
+    "ipl": {
+      "m": 132,
+      "r": 4683,
+      "avg": 45.5,
+      "sr": 134.6,
+      "hs": "132*",
+      "f50": "4/37",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 208,
+      "r": 8450,
+      "avg": 42.1,
+      "sr": 95.3,
+      "hs": "199",
+      "f50": "17/56",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "category": "CURRENT"
+  },
+  {
+    "name": "Brendon McCullum",
+    "role": "WK",
+    "country": "New Zealand",
+    "iplTeam": "KKR",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1350,
+    "rating": 92,
+    "jersey": 42,
+    "look": "BEARD_KEEP",
+    "style": "RHB • 158* Opening Night Icon",
+    "matches": 109,
+    "runs": 2880,
+    "avg": 27.7,
+    "sr": 131.7,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 109,
+      "r": 2880,
+      "avg": 27.7,
+      "sr": 131.7,
+      "hs": "158*",
+      "f50": "2/13",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 432,
+      "r": 14676,
+      "avg": 34.2,
+      "sr": 88.5,
+      "hs": "302",
+      "f50": "19/76",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
+  },
+  {
+    "name": "Faf du Plessis",
+    "role": "BAT",
+    "country": "South Africa",
+    "iplTeam": "RCB",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 1300,
+    "rating": 92,
+    "jersey": 18,
+    "look": "SHADES_CAP",
+    "style": "RHB • Athletic Captain Opener",
+    "matches": 145,
+    "runs": 4571,
+    "avg": 35.9,
+    "sr": 136.4,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 145,
+      "r": 4571,
+      "avg": 35.9,
+      "sr": 136.4,
+      "hs": "96",
+      "f50": "0/37",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 262,
+      "r": 11198,
+      "avg": 42.1,
+      "sr": 84.0,
+      "hs": "199",
+      "f50": "23/59",
+      "w": 2,
+      "econ": 5.5,
+      "best": "1/8"
+    }
+  },
+  {
+    "name": "Michael Hussey",
+    "role": "BAT",
+    "country": "Australia",
+    "iplTeam": "CSK",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1300,
+    "rating": 92,
+    "jersey": 48,
+    "look": "CLASSIC_CAP",
+    "style": "LHB • Mr. Cricket CSK Anchor",
+    "matches": 59,
+    "runs": 1977,
+    "avg": 38.8,
+    "sr": 122.6,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 59,
+      "r": 1977,
+      "avg": 38.8,
+      "sr": 122.6,
+      "hs": "116*",
+      "f50": "1/15",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 302,
+      "r": 12398,
+      "avg": 48.2,
+      "sr": 82.0,
+      "hs": "195",
+      "f50": "22/72",
+      "w": 2,
+      "econ": 5.2,
+      "best": "1/22"
+    }
+  },
+  {
+    "name": "Rahul Dravid",
+    "role": "BAT",
+    "country": "India",
+    "iplTeam": "RR",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1300,
+    "rating": 92,
+    "jersey": 19,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • The Wall",
+    "matches": 89,
+    "runs": 2174,
+    "avg": 28.2,
+    "sr": 115.5,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 89,
+      "r": 2174,
+      "avg": 28.2,
+      "sr": 115.5,
+      "hs": "75*",
+      "f50": "0/11",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 509,
+      "r": 24208,
+      "avg": 45.4,
+      "sr": 64.0,
+      "hs": "270",
+      "f50": "48/146",
+      "w": 5,
+      "econ": 4.9,
+      "best": "3/43"
+    }
+  },
+  {
+    "name": "Harbhajan Singh",
+    "role": "BOWL",
+    "country": "India",
+    "iplTeam": "MI",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1250,
+    "rating": 92,
+    "jersey": 3,
+    "look": "TURBAN",
+    "style": "RHB • Turbanator Doosra",
+    "matches": 163,
+    "runs": 833,
+    "avg": 15.7,
+    "sr": 137.7,
+    "wickets": 150,
+    "econ": 7.1,
+    "ipl": {
+      "m": 163,
+      "r": 833,
+      "avg": 15.7,
+      "sr": 137.7,
+      "hs": "64",
+      "f50": "0/1",
+      "w": 150,
+      "econ": 7.1,
+      "best": "5/18"
+    },
+    "intl": {
+      "m": 367,
+      "r": 3569,
+      "avg": 17.5,
+      "sr": 74.0,
+      "hs": "115*",
+      "f50": "2/9",
+      "w": 711,
+      "econ": 3.6,
+      "best": "8/84"
+    }
   },
   {
     "name": "Sanju Samson",
@@ -381,7 +2113,75 @@
     "avg": 30.7,
     "sr": 138.9,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 9,
+    "look": "BEARD_KEEP",
+    "legend": false,
+    "ipl": {
+      "m": 168,
+      "r": 4419,
+      "avg": 30.7,
+      "sr": 138.9,
+      "hs": "119",
+      "f50": "3/25",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 58,
+      "r": 1320,
+      "avg": 32.2,
+      "sr": 136.5,
+      "hs": "111",
+      "f50": "4/5",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "category": "CURRENT"
+  },
+  {
+    "name": "Ben Stokes",
+    "role": "AR",
+    "country": "England",
+    "iplTeam": "CSK",
+    "category": "CURRENT",
+    "legend": true,
+    "base": 200,
+    "price": 1625,
+    "rating": 91,
+    "jersey": 55,
+    "look": "BEARD_BAND",
+    "style": "LHB • Clutch Captain AR",
+    "matches": 45,
+    "runs": 935,
+    "avg": 24.6,
+    "sr": 133.9,
+    "wickets": 28,
+    "econ": 8.6,
+    "ipl": {
+      "m": 45,
+      "r": 935,
+      "avg": 24.6,
+      "sr": 133.9,
+      "hs": "107*",
+      "f50": "2/2",
+      "w": 28,
+      "econ": 8.6,
+      "best": "3/15"
+    },
+    "intl": {
+      "m": 265,
+      "r": 10540,
+      "avg": 36.8,
+      "sr": 87.5,
+      "hs": "258",
+      "f50": "18/59",
+      "w": 325,
+      "econ": 4.6,
+      "best": "6/22"
+    }
   },
   {
     "name": "Abhishek Sharma",
@@ -397,7 +2197,33 @@
     "avg": 25.5,
     "sr": 155.1,
     "wickets": 11,
-    "econ": 8.5
+    "econ": 8.5,
+    "jersey": 78,
+    "look": "BEARD_CAP",
+    "legend": true,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 63,
+      "r": 1377,
+      "avg": 25.5,
+      "sr": 155.1,
+      "hs": "64*",
+      "f50": "0/5",
+      "w": 11,
+      "econ": 8.5,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 91,
+      "r": 1896,
+      "avg": 26.8,
+      "sr": 136.5,
+      "hs": "82",
+      "f50": "1/7",
+      "w": 18,
+      "econ": 6.6,
+      "best": "2/31"
+    }
   },
   {
     "name": "Kuldeep Yadav",
@@ -413,7 +2239,75 @@
     "avg": 12.0,
     "sr": 94.0,
     "wickets": 87,
-    "econ": 8.1
+    "econ": 8.1,
+    "jersey": 84,
+    "look": "CURLY_PACE",
+    "legend": true,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 84,
+      "r": 180,
+      "avg": 12.0,
+      "sr": 94.0,
+      "hs": "15",
+      "f50": "0/0",
+      "w": 87,
+      "econ": 8.1,
+      "best": "5/21"
+    },
+    "intl": {
+      "m": 121,
+      "r": 313,
+      "avg": 13.2,
+      "sr": 82.7,
+      "hs": "33",
+      "f50": "0/1",
+      "w": 145,
+      "econ": 6.3,
+      "best": "6/24"
+    }
+  },
+  {
+    "name": "Brett Lee",
+    "role": "BOWL",
+    "country": "Australia",
+    "iplTeam": "PBKS",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1300,
+    "rating": 91,
+    "jersey": 58,
+    "look": "PACE_BAND",
+    "style": "RHB • RAF 160 kmph Rocket",
+    "matches": 38,
+    "runs": 124,
+    "avg": 11.3,
+    "sr": 116.0,
+    "wickets": 25,
+    "econ": 7.5,
+    "ipl": {
+      "m": 38,
+      "r": 124,
+      "avg": 11.3,
+      "sr": 116.0,
+      "hs": "25*",
+      "f50": "0/0",
+      "w": 25,
+      "econ": 7.5,
+      "best": "3/15"
+    },
+    "intl": {
+      "m": 322,
+      "r": 2720,
+      "avg": 18.2,
+      "sr": 78.0,
+      "hs": "64",
+      "f50": "0/7",
+      "w": 718,
+      "econ": 4.1,
+      "best": "5/22"
+    }
   },
   {
     "name": "Josh Hazlewood",
@@ -429,7 +2323,159 @@
     "avg": 11.0,
     "sr": 88.0,
     "wickets": 44,
-    "econ": 8.0
+    "econ": 8.0,
+    "jersey": 20,
+    "look": "CLASSIC_CAP",
+    "legend": true,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 35,
+      "r": 22,
+      "avg": 11.0,
+      "sr": 88.0,
+      "hs": "16*",
+      "f50": "0/0",
+      "w": 44,
+      "econ": 8.0,
+      "best": "3/25"
+    },
+    "intl": {
+      "m": 50,
+      "r": 38,
+      "avg": 12.1,
+      "sr": 77.4,
+      "hs": "29",
+      "f50": "0/0",
+      "w": 73,
+      "econ": 6.2,
+      "best": "5/28"
+    }
+  },
+  {
+    "name": "Sourav Ganguly",
+    "role": "BAT",
+    "country": "India",
+    "iplTeam": "KKR",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1250,
+    "rating": 91,
+    "jersey": 99,
+    "look": "CLASSIC_CAP",
+    "style": "LHB • Dada Off-Side Elegance",
+    "matches": 59,
+    "runs": 1349,
+    "avg": 25.5,
+    "sr": 106.8,
+    "wickets": 10,
+    "econ": 7.9,
+    "ipl": {
+      "m": 59,
+      "r": 1349,
+      "avg": 25.5,
+      "sr": 106.8,
+      "hs": "91",
+      "f50": "0/7",
+      "w": 10,
+      "econ": 7.9,
+      "best": "2/21"
+    },
+    "intl": {
+      "m": 424,
+      "r": 18575,
+      "avg": 41.5,
+      "sr": 71.0,
+      "hs": "239",
+      "f50": "38/107",
+      "w": 132,
+      "econ": 4.9,
+      "best": "5/16"
+    }
+  },
+  {
+    "name": "Kevin Pietersen",
+    "role": "BAT",
+    "country": "England",
+    "iplTeam": "RCB",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1200,
+    "rating": 91,
+    "jersey": 24,
+    "look": "MOHAWK_CAP",
+    "style": "RHB • Switch-Hit Showman",
+    "matches": 36,
+    "runs": 1001,
+    "avg": 37.1,
+    "sr": 134.7,
+    "wickets": 7,
+    "econ": 7.4,
+    "ipl": {
+      "m": 36,
+      "r": 1001,
+      "avg": 37.1,
+      "sr": 134.7,
+      "hs": "103*",
+      "f50": "1/4",
+      "w": 7,
+      "econ": 7.4,
+      "best": "2/15"
+    },
+    "intl": {
+      "m": 277,
+      "r": 13797,
+      "avg": 44.8,
+      "sr": 79.0,
+      "hs": "227",
+      "f50": "32/67",
+      "w": 18,
+      "econ": 4.8,
+      "best": "2/22"
+    }
+  },
+  {
+    "name": "Mahela Jayawardene",
+    "role": "BAT",
+    "country": "Sri Lanka",
+    "iplTeam": "PBKS",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1200,
+    "rating": 91,
+    "jersey": 27,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • Silky Stylist & Tactician",
+    "matches": 80,
+    "runs": 1802,
+    "avg": 28.6,
+    "sr": 123.2,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 80,
+      "r": 1802,
+      "avg": 28.6,
+      "sr": 123.2,
+      "hs": "110*",
+      "f50": "1/10",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 652,
+      "r": 25957,
+      "avg": 41.8,
+      "sr": 71.0,
+      "hs": "374",
+      "f50": "54/136",
+      "w": 14,
+      "econ": 4.9,
+      "best": "2/56"
+    }
   },
   {
     "name": "Varun Chakravarthy",
@@ -445,7 +2491,159 @@
     "avg": 6.0,
     "sr": 85.0,
     "wickets": 83,
-    "econ": 7.6
+    "econ": 7.6,
+    "jersey": 67,
+    "look": "PACE_BAND",
+    "legend": true,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 71,
+      "r": 24,
+      "avg": 6.0,
+      "sr": 85.0,
+      "hs": "9*",
+      "f50": "0/0",
+      "w": 83,
+      "econ": 7.6,
+      "best": "5/22"
+    },
+    "intl": {
+      "m": 102,
+      "r": 41,
+      "avg": 6.6,
+      "sr": 74.8,
+      "hs": "28",
+      "f50": "0/0",
+      "w": 138,
+      "econ": 5.9,
+      "best": "6/25"
+    }
+  },
+  {
+    "name": "Zaheer Khan",
+    "role": "BOWL",
+    "country": "India",
+    "iplTeam": "RCB",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1200,
+    "rating": 91,
+    "jersey": 34,
+    "look": "BEARD_CAP",
+    "style": "RHB • LAF Reverse Swing",
+    "matches": 100,
+    "runs": 117,
+    "avg": 8.4,
+    "sr": 82.0,
+    "wickets": 102,
+    "econ": 7.6,
+    "ipl": {
+      "m": 100,
+      "r": 117,
+      "avg": 8.4,
+      "sr": 82.0,
+      "hs": "24*",
+      "f50": "0/0",
+      "w": 102,
+      "econ": 7.6,
+      "best": "4/17"
+    },
+    "intl": {
+      "m": 309,
+      "r": 2028,
+      "avg": 12.1,
+      "sr": 66.0,
+      "hs": "75",
+      "f50": "0/3",
+      "w": 610,
+      "econ": 4.1,
+      "best": "7/87"
+    }
+  },
+  {
+    "name": "Imran Tahir",
+    "role": "BOWL",
+    "country": "South Africa",
+    "iplTeam": "CSK",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1150,
+    "rating": 91,
+    "jersey": 99,
+    "look": "BEARD_BAND",
+    "style": "RHB • Sprint-Celebration Leggie",
+    "matches": 59,
+    "runs": 33,
+    "avg": 6.6,
+    "sr": 94.0,
+    "wickets": 82,
+    "econ": 7.7,
+    "ipl": {
+      "m": 59,
+      "r": 33,
+      "avg": 6.6,
+      "sr": 94.0,
+      "hs": "13*",
+      "f50": "0/0",
+      "w": 82,
+      "econ": 7.7,
+      "best": "4/12"
+    },
+    "intl": {
+      "m": 165,
+      "r": 295,
+      "avg": 9.5,
+      "sr": 74.0,
+      "hs": "29",
+      "f50": "0/0",
+      "w": 293,
+      "econ": 4.9,
+      "best": "7/45"
+    }
+  },
+  {
+    "name": "Mitchell Johnson",
+    "role": "BOWL",
+    "country": "Australia",
+    "iplTeam": "MI",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1150,
+    "rating": 91,
+    "jersey": 25,
+    "look": "BEARD_BAND",
+    "style": "LHB • LAF Fearsome Pace",
+    "matches": 54,
+    "runs": 164,
+    "avg": 12.6,
+    "sr": 118.0,
+    "wickets": 61,
+    "econ": 8.3,
+    "ipl": {
+      "m": 54,
+      "r": 164,
+      "avg": 12.6,
+      "sr": 118.0,
+      "hs": "30",
+      "f50": "0/0",
+      "w": 61,
+      "econ": 8.3,
+      "best": "3/26"
+    },
+    "intl": {
+      "m": 256,
+      "r": 3130,
+      "avg": 19.8,
+      "sr": 84.0,
+      "hs": "123*",
+      "f50": "1/13",
+      "w": 590,
+      "econ": 4.3,
+      "best": "8/61"
+    }
   },
   {
     "name": "Kagiso Rabada",
@@ -461,7 +2659,33 @@
     "avg": 12.1,
     "sr": 104.0,
     "wickets": 117,
-    "econ": 8.5
+    "econ": 8.5,
+    "jersey": 46,
+    "look": "CLASSIC_CAP",
+    "legend": true,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 80,
+      "r": 206,
+      "avg": 12.1,
+      "sr": 104.0,
+      "hs": "16",
+      "f50": "0/0",
+      "w": 117,
+      "econ": 8.5,
+      "best": "5/19"
+    },
+    "intl": {
+      "m": 116,
+      "r": 358,
+      "avg": 13.3,
+      "sr": 91.5,
+      "hs": "34",
+      "f50": "0/1",
+      "w": 195,
+      "econ": 6.6,
+      "best": "6/22"
+    }
   },
   {
     "name": "Mohammed Shami",
@@ -477,7 +2701,33 @@
     "avg": 6.2,
     "sr": 84.0,
     "wickets": 127,
-    "econ": 8.4
+    "econ": 8.4,
+    "jersey": 78,
+    "look": "BEARD_CAP",
+    "legend": true,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 110,
+      "r": 74,
+      "avg": 6.2,
+      "sr": 84.0,
+      "hs": "9*",
+      "f50": "0/0",
+      "w": 127,
+      "econ": 8.4,
+      "best": "5/18"
+    },
+    "intl": {
+      "m": 159,
+      "r": 128,
+      "avg": 6.8,
+      "sr": 73.9,
+      "hs": "29",
+      "f50": "0/0",
+      "w": 211,
+      "econ": 6.6,
+      "best": "6/21"
+    }
   },
   {
     "name": "Matheesha Pathirana",
@@ -493,7 +2743,33 @@
     "avg": 5.0,
     "sr": 80.0,
     "wickets": 40,
-    "econ": 7.9
+    "econ": 7.9,
+    "jersey": 99,
+    "look": "CURLY_PACE",
+    "legend": false,
+    "ipl": {
+      "m": 25,
+      "r": 10,
+      "avg": 5.0,
+      "sr": 80.0,
+      "hs": "4",
+      "f50": "0/0",
+      "w": 40,
+      "econ": 7.9,
+      "best": "4/28"
+    },
+    "intl": {
+      "m": 34,
+      "r": 18,
+      "avg": 6.0,
+      "sr": 75.0,
+      "hs": "7",
+      "f50": "0/0",
+      "w": 52,
+      "econ": 7.4,
+      "best": "4/24"
+    },
+    "category": "CURRENT"
   },
   {
     "name": "Rinku Singh",
@@ -509,7 +2785,33 @@
     "avg": 30.8,
     "sr": 143.3,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 89,
+    "look": "HELMET_BAT",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 46,
+      "r": 893,
+      "avg": 30.8,
+      "sr": 143.3,
+      "hs": "73*",
+      "f50": "0/3",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 66,
+      "r": 1230,
+      "avg": 32.3,
+      "sr": 126.1,
+      "hs": "91",
+      "f50": "1/4",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Jofra Archer",
@@ -525,7 +2827,33 @@
     "avg": 13.7,
     "sr": 155.0,
     "wickets": 52,
-    "econ": 7.7
+    "econ": 7.7,
+    "jersey": 61,
+    "look": "CURLY_PACE",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 45,
+      "r": 205,
+      "avg": 13.7,
+      "sr": 155.0,
+      "hs": "21",
+      "f50": "0/0",
+      "w": 52,
+      "econ": 7.7,
+      "best": "3/24"
+    },
+    "intl": {
+      "m": 65,
+      "r": 356,
+      "avg": 15.1,
+      "sr": 136.4,
+      "hs": "39",
+      "f50": "0/1",
+      "w": 86,
+      "econ": 6.0,
+      "best": "5/28"
+    }
   },
   {
     "name": "Trent Boult",
@@ -541,7 +2869,33 @@
     "avg": 10.6,
     "sr": 108.0,
     "wickets": 121,
-    "econ": 8.3
+    "econ": 8.3,
+    "jersey": 18,
+    "look": "CLASSIC_CAP",
+    "legend": true,
+    "ipl": {
+      "m": 104,
+      "r": 85,
+      "avg": 10.6,
+      "sr": 108.0,
+      "hs": "17*",
+      "f50": "0/0",
+      "w": 121,
+      "econ": 8.3,
+      "best": "4/18"
+    },
+    "intl": {
+      "m": 253,
+      "r": 1150,
+      "avg": 14.2,
+      "sr": 78.0,
+      "hs": "52*",
+      "f50": "0/1",
+      "w": 611,
+      "econ": 4.6,
+      "best": "7/34"
+    },
+    "category": "CURRENT"
   },
   {
     "name": "Mitchell Starc",
@@ -557,7 +2911,201 @@
     "avg": 13.1,
     "sr": 115.0,
     "wickets": 51,
-    "econ": 8.2
+    "econ": 8.2,
+    "jersey": 56,
+    "look": "PACE_BAND",
+    "legend": true,
+    "ipl": {
+      "m": 41,
+      "r": 105,
+      "avg": 13.1,
+      "sr": 115.0,
+      "hs": "29",
+      "f50": "0/0",
+      "w": 51,
+      "econ": 8.2,
+      "best": "4/15"
+    },
+    "intl": {
+      "m": 284,
+      "r": 2820,
+      "avg": 18.4,
+      "sr": 79.0,
+      "hs": "99",
+      "f50": "0/11",
+      "w": 710,
+      "econ": 4.7,
+      "best": "6/28"
+    },
+    "category": "CURRENT"
+  },
+  {
+    "name": "Dinesh Karthik",
+    "role": "WK",
+    "country": "India",
+    "iplTeam": "RCB",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1100,
+    "rating": 90,
+    "jersey": 19,
+    "look": "BEARD_KEEP",
+    "style": "RHB • DK Death Finisher",
+    "matches": 257,
+    "runs": 4842,
+    "avg": 26.3,
+    "sr": 135.4,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 257,
+      "r": 4842,
+      "avg": 26.3,
+      "sr": 135.4,
+      "hs": "97*",
+      "f50": "0/22",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 180,
+      "r": 3463,
+      "avg": 28.4,
+      "sr": 88.5,
+      "hs": "129",
+      "f50": "1/17",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
+  },
+  {
+    "name": "Morne Morkel",
+    "role": "BOWL",
+    "country": "South Africa",
+    "iplTeam": "KKR",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1100,
+    "rating": 90,
+    "jersey": 65,
+    "look": "PACE_BAND",
+    "style": "LHB • RAF 6ft5 Steep Bounce",
+    "matches": 70,
+    "runs": 126,
+    "avg": 11.5,
+    "sr": 118.0,
+    "wickets": 77,
+    "econ": 7.7,
+    "ipl": {
+      "m": 70,
+      "r": 126,
+      "avg": 11.5,
+      "sr": 118.0,
+      "hs": "23*",
+      "f50": "0/0",
+      "w": 77,
+      "econ": 7.7,
+      "best": "4/20"
+    },
+    "intl": {
+      "m": 247,
+      "r": 1254,
+      "avg": 11.4,
+      "sr": 69.0,
+      "hs": "40",
+      "f50": "0/0",
+      "w": 544,
+      "econ": 4.1,
+      "best": "6/23"
+    }
+  },
+  {
+    "name": "Shaun Marsh",
+    "role": "BAT",
+    "country": "Australia",
+    "iplTeam": "PBKS",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1100,
+    "rating": 90,
+    "jersey": 9,
+    "look": "CLASSIC_CAP",
+    "style": "LHB • Inaugural Orange Cap",
+    "matches": 71,
+    "runs": 2477,
+    "avg": 39.9,
+    "sr": 132.7,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 71,
+      "r": 2477,
+      "avg": 39.9,
+      "sr": 132.7,
+      "hs": "115",
+      "f50": "1/20",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 126,
+      "r": 5292,
+      "avg": 37.8,
+      "sr": 71.0,
+      "hs": "182",
+      "f50": "13/26",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
+  },
+  {
+    "name": "Yusuf Pathan",
+    "role": "AR",
+    "country": "India",
+    "iplTeam": "KKR",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1100,
+    "rating": 90,
+    "jersey": 28,
+    "look": "BEARD_BAND",
+    "style": "RHB • 37-Ball Century Power",
+    "matches": 174,
+    "runs": 3204,
+    "avg": 29.1,
+    "sr": 142.9,
+    "wickets": 42,
+    "econ": 7.4,
+    "ipl": {
+      "m": 174,
+      "r": 3204,
+      "avg": 29.1,
+      "sr": 142.9,
+      "hs": "100",
+      "f50": "1/13",
+      "w": 42,
+      "econ": 7.4,
+      "best": "3/20"
+    },
+    "intl": {
+      "m": 79,
+      "r": 1046,
+      "avg": 25.5,
+      "sr": 116.5,
+      "hs": "123*",
+      "f50": "2/3",
+      "w": 46,
+      "econ": 5.8,
+      "best": "3/49"
+    }
   },
   {
     "name": "Sai Sudharsan",
@@ -573,7 +3121,33 @@
     "avg": 47.7,
     "sr": 141.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 91,
+    "look": "HELMET_BAT",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 28,
+      "r": 1145,
+      "avg": 47.7,
+      "sr": 141.0,
+      "hs": "118*",
+      "f50": "0/4",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 40,
+      "r": 1577,
+      "avg": 48.0,
+      "sr": 124.1,
+      "hs": "145",
+      "f50": "1/6",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "MS Dhoni",
@@ -589,7 +3163,75 @@
     "avg": 39.1,
     "sr": 137.5,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 7,
+    "look": "HELMET_KEEP",
+    "legend": true,
+    "ipl": {
+      "m": 264,
+      "r": 5243,
+      "avg": 39.1,
+      "sr": 137.5,
+      "hs": "84*",
+      "f50": "0/24",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 538,
+      "r": 17266,
+      "avg": 44.9,
+      "sr": 87.6,
+      "hs": "224",
+      "f50": "16/108",
+      "w": 1,
+      "econ": 4.7,
+      "best": "1/14"
+    },
+    "category": "CURRENT"
+  },
+  {
+    "name": "Kane Williamson",
+    "role": "BAT",
+    "country": "New Zealand",
+    "iplTeam": "GT",
+    "category": "CURRENT",
+    "legend": true,
+    "base": 200,
+    "price": 200,
+    "rating": 90,
+    "jersey": 22,
+    "look": "BEARD_CAP",
+    "style": "RHB • Class Anchor",
+    "matches": 79,
+    "runs": 2128,
+    "avg": 35.5,
+    "sr": 125.6,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 79,
+      "r": 2128,
+      "avg": 35.5,
+      "sr": 125.6,
+      "hs": "89",
+      "f50": "0/18",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 362,
+      "r": 18240,
+      "avg": 48.2,
+      "sr": 82.4,
+      "hs": "251",
+      "f50": "45/94",
+      "w": 68,
+      "econ": 5.2,
+      "best": "4/22"
+    }
   },
   {
     "name": "Mohammed Siraj",
@@ -605,7 +3247,33 @@
     "avg": 9.9,
     "sr": 92.0,
     "wickets": 93,
-    "econ": 8.6
+    "econ": 8.6,
+    "jersey": 85,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 93,
+      "r": 109,
+      "avg": 9.9,
+      "sr": 92.0,
+      "hs": "12",
+      "f50": "0/0",
+      "w": 93,
+      "econ": 8.6,
+      "best": "5/21"
+    },
+    "intl": {
+      "m": 134,
+      "r": 189,
+      "avg": 10.9,
+      "sr": 81.0,
+      "hs": "30",
+      "f50": "0/0",
+      "w": 155,
+      "econ": 6.7,
+      "best": "6/24"
+    }
   },
   {
     "name": "Phil Salt",
@@ -621,7 +3289,33 @@
     "avg": 30.4,
     "sr": 175.6,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 58,
+    "look": "BEARD_KEEP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 30,
+      "r": 820,
+      "avg": 30.4,
+      "sr": 175.6,
+      "hs": "93*",
+      "f50": "0/3",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 43,
+      "r": 1129,
+      "avg": 31.9,
+      "sr": 154.5,
+      "hs": "111",
+      "f50": "0/4",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Rajat Patidar",
@@ -637,7 +3331,285 @@
     "avg": 34.3,
     "sr": 158.8,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 76,
+    "look": "SHADES_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 34,
+      "r": 995,
+      "avg": 34.3,
+      "sr": 158.8,
+      "hs": "98*",
+      "f50": "0/4",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 49,
+      "r": 1370,
+      "avg": 36.0,
+      "sr": 139.7,
+      "hs": "116",
+      "f50": "1/5",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
+  },
+  {
+    "name": "Albie Morkel",
+    "role": "AR",
+    "country": "South Africa",
+    "iplTeam": "CSK",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1050,
+    "rating": 89,
+    "jersey": 81,
+    "look": "CLASSIC_CAP",
+    "style": "LHB • 125m Six-Hitter AR",
+    "matches": 91,
+    "runs": 974,
+    "avg": 24.4,
+    "sr": 141.9,
+    "wickets": 85,
+    "econ": 8.2,
+    "ipl": {
+      "m": 91,
+      "r": 974,
+      "avg": 24.4,
+      "sr": 141.9,
+      "hs": "73*",
+      "f50": "0/3",
+      "w": 85,
+      "econ": 8.2,
+      "best": "4/32"
+    },
+    "intl": {
+      "m": 110,
+      "r": 1354,
+      "avg": 22.6,
+      "sr": 108.0,
+      "hs": "97",
+      "f50": "0/5",
+      "w": 78,
+      "econ": 6.0,
+      "best": "4/29"
+    }
+  },
+  {
+    "name": "Irfan Pathan",
+    "role": "AR",
+    "country": "India",
+    "iplTeam": "PBKS",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1050,
+    "rating": 89,
+    "jersey": 56,
+    "look": "BEARD_CAP",
+    "style": "LHB • LAF Swing All-Rounder",
+    "matches": 103,
+    "runs": 1139,
+    "avg": 21.5,
+    "sr": 120.4,
+    "wickets": 80,
+    "econ": 7.8,
+    "ipl": {
+      "m": 103,
+      "r": 1139,
+      "avg": 21.5,
+      "sr": 120.4,
+      "hs": "60",
+      "f50": "0/1",
+      "w": 80,
+      "econ": 7.8,
+      "best": "3/24"
+    },
+    "intl": {
+      "m": 173,
+      "r": 2821,
+      "avg": 26.8,
+      "sr": 78.0,
+      "hs": "102",
+      "f50": "1/11",
+      "w": 301,
+      "econ": 4.6,
+      "best": "7/59"
+    }
+  },
+  {
+    "name": "Robin Uthappa",
+    "role": "WK",
+    "country": "India",
+    "iplTeam": "KKR",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1050,
+    "rating": 89,
+    "jersey": 10,
+    "look": "BEARD_KEEP",
+    "style": "RHB • Orange Cap Walking Shot",
+    "matches": 205,
+    "runs": 4952,
+    "avg": 27.5,
+    "sr": 130.4,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 205,
+      "r": 4952,
+      "avg": 27.5,
+      "sr": 130.4,
+      "hs": "88",
+      "f50": "0/27",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 59,
+      "r": 1183,
+      "avg": 25.7,
+      "sr": 95.4,
+      "hs": "86",
+      "f50": "0/7",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
+  },
+  {
+    "name": "Ambati Rayudu",
+    "role": "BAT",
+    "country": "India",
+    "iplTeam": "CSK",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1000,
+    "rating": 89,
+    "jersey": 9,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • 6x IPL Champion",
+    "matches": 204,
+    "runs": 4348,
+    "avg": 28.1,
+    "sr": 127.5,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 204,
+      "r": 4348,
+      "avg": 28.1,
+      "sr": 127.5,
+      "hs": "100*",
+      "f50": "1/22",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 61,
+      "r": 1736,
+      "avg": 45.7,
+      "sr": 80.2,
+      "hs": "124*",
+      "f50": "3/10",
+      "w": 3,
+      "econ": 5.3,
+      "best": "1/5"
+    }
+  },
+  {
+    "name": "Amit Mishra",
+    "role": "BOWL",
+    "country": "India",
+    "iplTeam": "DC",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 100,
+    "price": 900,
+    "rating": 89,
+    "jersey": 99,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • 3x IPL Hat-Trick Spinner",
+    "matches": 162,
+    "runs": 381,
+    "avg": 11.5,
+    "sr": 89.0,
+    "wickets": 174,
+    "econ": 7.4,
+    "ipl": {
+      "m": 162,
+      "r": 381,
+      "avg": 11.5,
+      "sr": 89.0,
+      "hs": "31",
+      "f50": "0/0",
+      "w": 174,
+      "econ": 7.4,
+      "best": "5/17"
+    },
+    "intl": {
+      "m": 68,
+      "r": 715,
+      "avg": 16.2,
+      "sr": 58.0,
+      "hs": "84",
+      "f50": "0/4",
+      "w": 156,
+      "econ": 4.2,
+      "best": "6/48"
+    }
+  },
+  {
+    "name": "Piyush Chawla",
+    "role": "BOWL",
+    "country": "India",
+    "iplTeam": "MI",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 100,
+    "price": 900,
+    "rating": 89,
+    "jersey": 11,
+    "look": "CLASSIC_CAP",
+    "style": "LHB • 192 IPL Wickets",
+    "matches": 192,
+    "runs": 624,
+    "avg": 11.8,
+    "sr": 110.2,
+    "wickets": 192,
+    "econ": 7.9,
+    "ipl": {
+      "m": 192,
+      "r": 624,
+      "avg": 11.8,
+      "sr": 110.2,
+      "hs": "24*",
+      "f50": "0/0",
+      "w": 192,
+      "econ": 7.9,
+      "best": "4/17"
+    },
+    "intl": {
+      "m": 35,
+      "r": 51,
+      "avg": 8.5,
+      "sr": 75.0,
+      "hs": "13*",
+      "f50": "0/0",
+      "w": 43,
+      "econ": 5.1,
+      "best": "4/23"
+    }
   },
   {
     "name": "Tilak Varma",
@@ -653,7 +3625,117 @@
     "avg": 38.9,
     "sr": 146.3,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 67,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 42,
+      "r": 1245,
+      "avg": 38.9,
+      "sr": 146.3,
+      "hs": "99*",
+      "f50": "0/5",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 60,
+      "r": 1714,
+      "avg": 40.8,
+      "sr": 128.7,
+      "hs": "117",
+      "f50": "1/6",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
+  },
+  {
+    "name": "Babar Azam",
+    "role": "BAT",
+    "country": "Pakistan",
+    "iplTeam": "KKR",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 200,
+    "price": 200,
+    "rating": 89,
+    "jersey": 56,
+    "look": "BEARD_CAP",
+    "style": "RHB • Cover-Drive Specialist",
+    "matches": 305,
+    "runs": 14150,
+    "avg": 48.1,
+    "sr": 95.6,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 305,
+      "r": 14150,
+      "avg": 48.1,
+      "sr": 95.6,
+      "hs": "196",
+      "f50": "31/94",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
+  },
+  {
+    "name": "Steve Smith",
+    "role": "BAT",
+    "country": "Australia",
+    "iplTeam": "RR",
+    "category": "CURRENT",
+    "legend": true,
+    "base": 200,
+    "price": 200,
+    "rating": 89,
+    "jersey": 49,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • Unorthodox Master",
+    "matches": 103,
+    "runs": 2485,
+    "avg": 34.5,
+    "sr": 128.1,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 103,
+      "r": 2485,
+      "avg": 34.5,
+      "sr": 128.1,
+      "hs": "101",
+      "f50": "1/11",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 338,
+      "r": 16450,
+      "avg": 49.8,
+      "sr": 84.5,
+      "hs": "239",
+      "f50": "45/79",
+      "w": 51,
+      "econ": 5.3,
+      "best": "3/16"
+    }
   },
   {
     "name": "Riyan Parag",
@@ -669,7 +3751,33 @@
     "avg": 24.4,
     "sr": 135.2,
     "wickets": 7,
-    "econ": 8.6
+    "econ": 8.6,
+    "jersey": 69,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 70,
+      "r": 1173,
+      "avg": 24.4,
+      "sr": 135.2,
+      "hs": "51*",
+      "f50": "0/4",
+      "w": 7,
+      "econ": 8.6,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 101,
+      "r": 1615,
+      "avg": 25.6,
+      "sr": 119.0,
+      "hs": "69",
+      "f50": "1/6",
+      "w": 11,
+      "econ": 6.7,
+      "best": "2/32"
+    }
   },
   {
     "name": "Shivam Dube",
@@ -685,7 +3793,33 @@
     "avg": 30.0,
     "sr": 146.7,
     "wickets": 5,
-    "econ": 9.2
+    "econ": 9.2,
+    "jersey": 63,
+    "look": "BEARD_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 65,
+      "r": 1502,
+      "avg": 30.0,
+      "sr": 146.7,
+      "hs": "67*",
+      "f50": "0/6",
+      "w": 5,
+      "econ": 9.2,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 94,
+      "r": 2069,
+      "avg": 31.5,
+      "sr": 129.1,
+      "hs": "85",
+      "f50": "1/7",
+      "w": 8,
+      "econ": 7.2,
+      "best": "2/32"
+    }
   },
   {
     "name": "Marcus Stoinis",
@@ -701,7 +3835,33 @@
     "avg": 28.3,
     "sr": 142.0,
     "wickets": 43,
-    "econ": 9.5
+    "econ": 9.5,
+    "jersey": 39,
+    "look": "BEARD_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 96,
+      "r": 1866,
+      "avg": 28.3,
+      "sr": 142.0,
+      "hs": "58*",
+      "f50": "1/7",
+      "w": 43,
+      "econ": 9.5,
+      "best": "3/25"
+    },
+    "intl": {
+      "m": 139,
+      "r": 2570,
+      "avg": 29.7,
+      "sr": 125.0,
+      "hs": "76",
+      "f50": "2/9",
+      "w": 71,
+      "econ": 7.4,
+      "best": "5/29"
+    }
   },
   {
     "name": "Bhuvneshwar Kumar",
@@ -717,7 +3877,33 @@
     "avg": 8.7,
     "sr": 94.0,
     "wickets": 181,
-    "econ": 7.6
+    "econ": 7.6,
+    "jersey": 15,
+    "look": "BEARD_CAP",
+    "legend": true,
+    "ipl": {
+      "m": 176,
+      "r": 306,
+      "avg": 8.7,
+      "sr": 94.0,
+      "hs": "27*",
+      "f50": "0/0",
+      "w": 181,
+      "econ": 7.6,
+      "best": "5/19"
+    },
+    "intl": {
+      "m": 229,
+      "r": 860,
+      "avg": 14.8,
+      "sr": 72.0,
+      "hs": "53*",
+      "f50": "0/1",
+      "w": 294,
+      "econ": 5.1,
+      "best": "5/4"
+    },
+    "category": "CURRENT"
   },
   {
     "name": "Tristan Stubbs",
@@ -733,7 +3919,243 @@
     "avg": 37.5,
     "sr": 174.0,
     "wickets": 3,
-    "econ": 8.1
+    "econ": 8.1,
+    "jersey": 43,
+    "look": "HELMET_KEEP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 22,
+      "r": 450,
+      "avg": 37.5,
+      "sr": 174.0,
+      "hs": "76*",
+      "f50": "0/1",
+      "w": 3,
+      "econ": 8.1,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 31,
+      "r": 619,
+      "avg": 39.4,
+      "sr": 153.1,
+      "hs": "94",
+      "f50": "0/2",
+      "w": 5,
+      "econ": 6.3,
+      "best": "2/32"
+    }
+  },
+  {
+    "name": "Umesh Yadav",
+    "role": "BOWL",
+    "country": "India",
+    "iplTeam": "KKR",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 950,
+    "rating": 88,
+    "jersey": 19,
+    "look": "BEARD_CAP",
+    "style": "RHB • RAF Powerplay Swing",
+    "matches": 148,
+    "runs": 128,
+    "avg": 8.5,
+    "sr": 95.0,
+    "wickets": 144,
+    "econ": 8.4,
+    "ipl": {
+      "m": 148,
+      "r": 128,
+      "avg": 8.5,
+      "sr": 95.0,
+      "hs": "24*",
+      "f50": "0/0",
+      "w": 144,
+      "econ": 8.4,
+      "best": "4/23"
+    },
+    "intl": {
+      "m": 141,
+      "r": 545,
+      "avg": 10.9,
+      "sr": 74.0,
+      "hs": "31",
+      "f50": "0/0",
+      "w": 288,
+      "econ": 4.5,
+      "best": "6/88"
+    }
+  },
+  {
+    "name": "Murali Vijay",
+    "role": "BAT",
+    "country": "India",
+    "iplTeam": "CSK",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 100,
+    "price": 900,
+    "rating": 88,
+    "jersey": 8,
+    "look": "BEARD_CAP",
+    "style": "RHB • Monk CSK Final Hero",
+    "matches": 106,
+    "runs": 2619,
+    "avg": 25.9,
+    "sr": 121.9,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 106,
+      "r": 2619,
+      "avg": 25.9,
+      "sr": 121.9,
+      "hs": "127",
+      "f50": "2/13",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 87,
+      "r": 4345,
+      "avg": 36.2,
+      "sr": 60.0,
+      "hs": "167",
+      "f50": "12/16",
+      "w": 1,
+      "econ": 4.9,
+      "best": "1/12"
+    }
+  },
+  {
+    "name": "Wriddhiman Saha",
+    "role": "WK",
+    "country": "India",
+    "iplTeam": "GT",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 100,
+    "price": 900,
+    "rating": 88,
+    "jersey": 6,
+    "look": "HELMET_KEEP",
+    "style": "RHB • IPL Final 115* Keeper",
+    "matches": 170,
+    "runs": 2934,
+    "avg": 24.3,
+    "sr": 127.6,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 170,
+      "r": 2934,
+      "avg": 24.3,
+      "sr": 127.6,
+      "hs": "115*",
+      "f50": "1/13",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 49,
+      "r": 1394,
+      "avg": 28.4,
+      "sr": 62.0,
+      "hs": "117",
+      "f50": "3/6",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
+  },
+  {
+    "name": "Shaheen Shah Afridi",
+    "role": "BOWL",
+    "country": "Pakistan",
+    "iplTeam": "GT",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 200,
+    "price": 200,
+    "rating": 88,
+    "jersey": 10,
+    "look": "PACE_BAND",
+    "style": "LHB • LAF New-Ball Strike",
+    "matches": 168,
+    "runs": 620,
+    "avg": 11.4,
+    "sr": 98.0,
+    "wickets": 335,
+    "econ": 5.3,
+    "ipl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 168,
+      "r": 620,
+      "avg": 11.4,
+      "sr": 98.0,
+      "hs": "48",
+      "f50": "0/0",
+      "w": 335,
+      "econ": 5.3,
+      "best": "6/35"
+    }
+  },
+  {
+    "name": "Joe Root",
+    "role": "BAT",
+    "country": "England",
+    "iplTeam": "RR",
+    "category": "CURRENT",
+    "legend": true,
+    "base": 150,
+    "price": 150,
+    "rating": 88,
+    "jersey": 66,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • Classical Maestro",
+    "matches": 3,
+    "runs": 10,
+    "avg": 10.0,
+    "sr": 66.7,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 3,
+      "r": 10,
+      "avg": 10.0,
+      "sr": 66.7,
+      "hs": "10*",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 355,
+      "r": 19950,
+      "avg": 49.4,
+      "sr": 81.2,
+      "hs": "262",
+      "f50": "52/106",
+      "w": 96,
+      "econ": 4.9,
+      "best": "5/8"
+    }
   },
   {
     "name": "Liam Livingstone",
@@ -749,7 +4171,33 @@
     "avg": 28.5,
     "sr": 162.5,
     "wickets": 11,
-    "econ": 8.9
+    "econ": 8.9,
+    "jersey": 38,
+    "look": "SHADES_SPIKE",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 39,
+      "r": 939,
+      "avg": 28.5,
+      "sr": 162.5,
+      "hs": "70*",
+      "f50": "0/3",
+      "w": 11,
+      "econ": 8.9,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 56,
+      "r": 1293,
+      "avg": 29.9,
+      "sr": 143.0,
+      "hs": "88",
+      "f50": "1/4",
+      "w": 18,
+      "econ": 6.9,
+      "best": "2/31"
+    }
   },
   {
     "name": "Ishan Kishan",
@@ -765,7 +4213,33 @@
     "avg": 28.4,
     "sr": 135.9,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 71,
+    "look": "BEARD_KEEP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 105,
+      "r": 2644,
+      "avg": 28.4,
+      "sr": 135.9,
+      "hs": "87*",
+      "f50": "1/11",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 152,
+      "r": 3642,
+      "avg": 29.8,
+      "sr": 119.6,
+      "hs": "105",
+      "f50": "3/14",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Noor Ahmad",
@@ -781,7 +4255,75 @@
     "avg": 7.5,
     "sr": 102.0,
     "wickets": 34,
-    "econ": 7.9
+    "econ": 7.9,
+    "jersey": 49,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 29,
+      "r": 45,
+      "avg": 7.5,
+      "sr": 102.0,
+      "hs": "11*",
+      "f50": "0/0",
+      "w": 34,
+      "econ": 7.9,
+      "best": "2/26"
+    },
+    "intl": {
+      "m": 42,
+      "r": 78,
+      "avg": 8.2,
+      "sr": 89.8,
+      "hs": "31",
+      "f50": "0/0",
+      "w": 56,
+      "econ": 6.2,
+      "best": "4/29"
+    }
+  },
+  {
+    "name": "Sreesanth",
+    "role": "BOWL",
+    "country": "India",
+    "iplTeam": "RR",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 100,
+    "price": 850,
+    "rating": 87,
+    "jersey": 36,
+    "look": "PACE_BAND",
+    "style": "RHB • RAF Seam Perfection",
+    "matches": 44,
+    "runs": 34,
+    "avg": 6.8,
+    "sr": 80.0,
+    "wickets": 40,
+    "econ": 8.1,
+    "ipl": {
+      "m": 44,
+      "r": 34,
+      "avg": 6.8,
+      "sr": 80.0,
+      "hs": "15",
+      "f50": "0/0",
+      "w": 40,
+      "econ": 8.1,
+      "best": "3/29"
+    },
+    "intl": {
+      "m": 90,
+      "r": 325,
+      "avg": 9.8,
+      "sr": 68.0,
+      "hs": "35",
+      "f50": "0/0",
+      "w": 169,
+      "econ": 4.6,
+      "best": "6/55"
+    }
   },
   {
     "name": "Harshal Patel",
@@ -797,7 +4339,33 @@
     "avg": 11.1,
     "sr": 127.0,
     "wickets": 135,
-    "econ": 8.7
+    "econ": 8.7,
+    "jersey": 78,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 106,
+      "r": 255,
+      "avg": 11.1,
+      "sr": 127.0,
+      "hs": "16",
+      "f50": "0/0",
+      "w": 135,
+      "econ": 8.7,
+      "best": "5/17"
+    },
+    "intl": {
+      "m": 153,
+      "r": 443,
+      "avg": 12.2,
+      "sr": 111.8,
+      "hs": "34",
+      "f50": "0/1",
+      "w": 225,
+      "econ": 6.8,
+      "best": "6/20"
+    }
   },
   {
     "name": "Ravi Bishnoi",
@@ -813,7 +4381,33 @@
     "avg": 6.0,
     "sr": 88.0,
     "wickets": 63,
-    "econ": 7.8
+    "econ": 7.8,
+    "jersey": 84,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 66,
+      "r": 36,
+      "avg": 6.0,
+      "sr": 88.0,
+      "hs": "9*",
+      "f50": "0/0",
+      "w": 63,
+      "econ": 7.8,
+      "best": "4/23"
+    },
+    "intl": {
+      "m": 95,
+      "r": 62,
+      "avg": 6.6,
+      "sr": 77.4,
+      "hs": "29",
+      "f50": "0/0",
+      "w": 105,
+      "econ": 6.1,
+      "best": "6/27"
+    }
   },
   {
     "name": "Marco Jansen",
@@ -829,7 +4423,33 @@
     "avg": 17.5,
     "sr": 132.0,
     "wickets": 27,
-    "econ": 9.1
+    "econ": 9.1,
+    "jersey": 71,
+    "look": "SHADES_SPIKE",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 24,
+      "r": 140,
+      "avg": 17.5,
+      "sr": 132.0,
+      "hs": "24",
+      "f50": "0/0",
+      "w": 27,
+      "econ": 9.1,
+      "best": "2/26"
+    },
+    "intl": {
+      "m": 34,
+      "r": 192,
+      "avg": 18.4,
+      "sr": 116.2,
+      "hs": "42",
+      "f50": "0/0",
+      "w": 45,
+      "econ": 7.1,
+      "best": "4/30"
+    }
   },
   {
     "name": "Mitchell Marsh",
@@ -845,7 +4465,33 @@
     "avg": 20.8,
     "sr": 136.0,
     "wickets": 37,
-    "econ": 8.5
+    "econ": 8.5,
+    "jersey": 97,
+    "look": "SHADES_SPIKE",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 42,
+      "r": 665,
+      "avg": 20.8,
+      "sr": 136.0,
+      "hs": "49*",
+      "f50": "0/2",
+      "w": 37,
+      "econ": 8.5,
+      "best": "3/25"
+    },
+    "intl": {
+      "m": 60,
+      "r": 916,
+      "avg": 21.8,
+      "sr": 119.7,
+      "hs": "67",
+      "f50": "0/3",
+      "w": 61,
+      "econ": 6.6,
+      "best": "4/29"
+    }
   },
   {
     "name": "Wanindu Hasaranga",
@@ -861,7 +4507,33 @@
     "avg": 10.2,
     "sr": 118.0,
     "wickets": 35,
-    "econ": 8.1
+    "econ": 8.1,
+    "jersey": 12,
+    "look": "BEARD_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 26,
+      "r": 112,
+      "avg": 10.2,
+      "sr": 118.0,
+      "hs": "20",
+      "f50": "0/0",
+      "w": 35,
+      "econ": 8.1,
+      "best": "2/26"
+    },
+    "intl": {
+      "m": 37,
+      "r": 154,
+      "avg": 10.7,
+      "sr": 103.8,
+      "hs": "38",
+      "f50": "0/0",
+      "w": 58,
+      "econ": 6.3,
+      "best": "4/29"
+    }
   },
   {
     "name": "Quinton de Kock",
@@ -877,7 +4549,33 @@
     "avg": 31.3,
     "sr": 134.2,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 50,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 107,
+      "r": 3157,
+      "avg": 31.3,
+      "sr": 134.2,
+      "hs": "98*",
+      "f50": "1/13",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 155,
+      "r": 4348,
+      "avg": 32.9,
+      "sr": 118.1,
+      "hs": "116",
+      "f50": "3/16",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Dhruv Jurel",
@@ -893,7 +4591,33 @@
     "avg": 26.7,
     "sr": 151.5,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 1,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 28,
+      "r": 347,
+      "avg": 26.7,
+      "sr": 151.5,
+      "hs": "55",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 40,
+      "r": 477,
+      "avg": 28.0,
+      "sr": 133.3,
+      "hs": "73",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Mayank Yadav",
@@ -909,7 +4633,33 @@
     "avg": 5.0,
     "sr": 70.0,
     "wickets": 12,
-    "econ": 7.2
+    "econ": 7.2,
+    "jersey": 76,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 8,
+      "r": 5,
+      "avg": 5.0,
+      "sr": 70.0,
+      "hs": "7*",
+      "f50": "0/0",
+      "w": 12,
+      "econ": 7.2,
+      "best": "1/27"
+    },
+    "intl": {
+      "m": 11,
+      "r": 8,
+      "avg": 5.5,
+      "sr": 68.0,
+      "hs": "29",
+      "f50": "0/0",
+      "w": 20,
+      "econ": 5.6,
+      "best": "2/31"
+    }
   },
   {
     "name": "Shimron Hetmyer",
@@ -925,7 +4675,33 @@
     "avg": 30.3,
     "sr": 153.1,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 48,
+    "look": "HELMET_BAT",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 72,
+      "r": 1243,
+      "avg": 30.3,
+      "sr": 153.1,
+      "hs": "68*",
+      "f50": "0/5",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 104,
+      "r": 1712,
+      "avg": 31.8,
+      "sr": 134.7,
+      "hs": "86",
+      "f50": "1/6",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "T Natarajan",
@@ -941,7 +4717,33 @@
     "avg": 3.0,
     "sr": 60.0,
     "wickets": 67,
-    "econ": 8.8
+    "econ": 8.8,
+    "jersey": 59,
+    "look": "PACE_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 61,
+      "r": 3,
+      "avg": 3.0,
+      "sr": 60.0,
+      "hs": "6*",
+      "f50": "0/0",
+      "w": 67,
+      "econ": 8.8,
+      "best": "4/23"
+    },
+    "intl": {
+      "m": 88,
+      "r": 5,
+      "avg": 3.3,
+      "sr": 68.0,
+      "hs": "28",
+      "f50": "0/0",
+      "w": 111,
+      "econ": 6.9,
+      "best": "6/26"
+    }
   },
   {
     "name": "Avesh Khan",
@@ -957,7 +4759,33 @@
     "avg": 10.2,
     "sr": 124.0,
     "wickets": 74,
-    "econ": 8.9
+    "econ": 8.9,
+    "jersey": 49,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 63,
+      "r": 41,
+      "avg": 10.2,
+      "sr": 124.0,
+      "hs": "15*",
+      "f50": "0/0",
+      "w": 74,
+      "econ": 8.9,
+      "best": "5/22"
+    },
+    "intl": {
+      "m": 91,
+      "r": 71,
+      "avg": 11.2,
+      "sr": 109.1,
+      "hs": "29",
+      "f50": "0/0",
+      "w": 123,
+      "econ": 6.9,
+      "best": "6/26"
+    }
   },
   {
     "name": "Prasidh Krishna",
@@ -973,7 +4801,33 @@
     "avg": 4.0,
     "sr": 75.0,
     "wickets": 58,
-    "econ": 8.7
+    "econ": 8.7,
+    "jersey": 13,
+    "look": "CURLY_PACE",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 54,
+      "r": 12,
+      "avg": 4.0,
+      "sr": 75.0,
+      "hs": "6*",
+      "f50": "0/0",
+      "w": 58,
+      "econ": 8.7,
+      "best": "4/24"
+    },
+    "intl": {
+      "m": 78,
+      "r": 20,
+      "avg": 4.4,
+      "sr": 68.0,
+      "hs": "28",
+      "f50": "0/0",
+      "w": 96,
+      "econ": 6.8,
+      "best": "6/27"
+    }
   },
   {
     "name": "Josh Inglis",
@@ -989,7 +4843,75 @@
     "avg": 31.0,
     "sr": 158.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 81,
+    "look": "SHADES_KEEP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 18,
+      "r": 465,
+      "avg": 31.0,
+      "sr": 158.0,
+      "hs": "89",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 26,
+      "r": 640,
+      "avg": 32.6,
+      "sr": 139.0,
+      "hs": "107",
+      "f50": "0/2",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
+  },
+  {
+    "name": "Parthiv Patel",
+    "role": "WK",
+    "country": "India",
+    "iplTeam": "MI",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 100,
+    "price": 850,
+    "rating": 86,
+    "jersey": 42,
+    "look": "HELMET_KEEP",
+    "style": "LHB • WK Powerplay Spark",
+    "matches": 139,
+    "runs": 2848,
+    "avg": 22.6,
+    "sr": 120.8,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 139,
+      "r": 2848,
+      "avg": 22.6,
+      "sr": 120.8,
+      "hs": "81",
+      "f50": "0/13",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 65,
+      "r": 1706,
+      "avg": 28.4,
+      "sr": 74.0,
+      "hs": "95",
+      "f50": "0/10",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Venkatesh Iyer",
@@ -1005,7 +4927,33 @@
     "avg": 31.6,
     "sr": 137.1,
     "wickets": 3,
-    "econ": 9.1
+    "econ": 9.1,
+    "jersey": 21,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 51,
+      "r": 1326,
+      "avg": 31.6,
+      "sr": 137.1,
+      "hs": "75*",
+      "f50": "0/5",
+      "w": 3,
+      "econ": 9.1,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 73,
+      "r": 1826,
+      "avg": 33.2,
+      "sr": 120.6,
+      "hs": "93",
+      "f50": "1/7",
+      "w": 5,
+      "econ": 7.1,
+      "best": "2/32"
+    }
   },
   {
     "name": "Nitish Kumar Reddy",
@@ -1021,7 +4969,33 @@
     "avg": 32.5,
     "sr": 145.0,
     "wickets": 6,
-    "econ": 8.8
+    "econ": 8.8,
+    "jersey": 55,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 17,
+      "r": 325,
+      "avg": 32.5,
+      "sr": 145.0,
+      "hs": "57",
+      "f50": "0/1",
+      "w": 6,
+      "econ": 8.8,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 24,
+      "r": 447,
+      "avg": 34.1,
+      "sr": 127.6,
+      "hs": "75",
+      "f50": "0/1",
+      "w": 10,
+      "econ": 6.9,
+      "best": "2/32"
+    }
   },
   {
     "name": "Shashank Singh",
@@ -1037,7 +5011,33 @@
     "avg": 37.3,
     "sr": 161.4,
     "wickets": 1,
-    "econ": 9.0
+    "econ": 9.0,
+    "jersey": 94,
+    "look": "HELMET_BAT",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 28,
+      "r": 560,
+      "avg": 37.3,
+      "sr": 161.4,
+      "hs": "74*",
+      "f50": "0/2",
+      "w": 1,
+      "econ": 9.0,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 40,
+      "r": 771,
+      "avg": 39.2,
+      "sr": 142.0,
+      "hs": "92",
+      "f50": "0/2",
+      "w": 1,
+      "econ": 7.0,
+      "best": "2/32"
+    }
   },
   {
     "name": "Will Jacks",
@@ -1053,7 +5053,33 @@
     "avg": 30.0,
     "sr": 166.5,
     "wickets": 7,
-    "econ": 8.4
+    "econ": 8.4,
+    "jersey": 60,
+    "look": "BEARD_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 16,
+      "r": 390,
+      "avg": 30.0,
+      "sr": 166.5,
+      "hs": "70",
+      "f50": "0/1",
+      "w": 7,
+      "econ": 8.4,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 23,
+      "r": 537,
+      "avg": 31.5,
+      "sr": 146.5,
+      "hs": "88",
+      "f50": "0/2",
+      "w": 11,
+      "econ": 6.6,
+      "best": "2/32"
+    }
   },
   {
     "name": "Harshit Rana",
@@ -1069,7 +5095,117 @@
     "avg": 11.2,
     "sr": 130.0,
     "wickets": 31,
-    "econ": 8.9
+    "econ": 8.9,
+    "jersey": 75,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 25,
+      "r": 45,
+      "avg": 11.2,
+      "sr": 130.0,
+      "hs": "16*",
+      "f50": "0/0",
+      "w": 31,
+      "econ": 8.9,
+      "best": "2/26"
+    },
+    "intl": {
+      "m": 36,
+      "r": 78,
+      "avg": 12.3,
+      "sr": 114.4,
+      "hs": "32",
+      "f50": "0/0",
+      "w": 51,
+      "econ": 6.9,
+      "best": "4/30"
+    }
+  },
+  {
+    "name": "Adam Zampa",
+    "role": "BOWL",
+    "country": "Australia",
+    "iplTeam": "RR",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 150,
+    "price": 240,
+    "rating": 86,
+    "jersey": 88,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • Leg-Spin Match Winner",
+    "matches": 20,
+    "runs": 12,
+    "avg": 4.0,
+    "sr": 66.0,
+    "wickets": 29,
+    "econ": 8.0,
+    "ipl": {
+      "m": 20,
+      "r": 12,
+      "avg": 4.0,
+      "sr": 66.0,
+      "hs": "7",
+      "f50": "0/0",
+      "w": 29,
+      "econ": 8.0,
+      "best": "6/19"
+    },
+    "intl": {
+      "m": 201,
+      "r": 395,
+      "avg": 8.6,
+      "sr": 78.0,
+      "hs": "36",
+      "f50": "0/0",
+      "w": 295,
+      "econ": 5.9,
+      "best": "5/35"
+    }
+  },
+  {
+    "name": "Adil Rashid",
+    "role": "BOWL",
+    "country": "England",
+    "iplTeam": "SRH",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 150,
+    "price": 200,
+    "rating": 86,
+    "jersey": 95,
+    "look": "BEARD_CAP",
+    "style": "RHB • White-Ball Leg-Spin",
+    "matches": 3,
+    "runs": 22,
+    "avg": 22.0,
+    "sr": 110.0,
+    "wickets": 2,
+    "econ": 9.3,
+    "ipl": {
+      "m": 3,
+      "r": 22,
+      "avg": 22.0,
+      "sr": 110.0,
+      "hs": "17",
+      "f50": "0/0",
+      "w": 2,
+      "econ": 9.3,
+      "best": "1/30"
+    },
+    "intl": {
+      "m": 284,
+      "r": 1240,
+      "avg": 15.2,
+      "sr": 96.0,
+      "hs": "69",
+      "f50": "0/2",
+      "w": 402,
+      "econ": 5.6,
+      "best": "5/27"
+    }
   },
   {
     "name": "Aiden Markram",
@@ -1085,7 +5221,33 @@
     "avg": 29.3,
     "sr": 134.0,
     "wickets": 4,
-    "econ": 8.2
+    "econ": 8.2,
+    "jersey": 65,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 44,
+      "r": 995,
+      "avg": 29.3,
+      "sr": 134.0,
+      "hs": "81*",
+      "f50": "0/4",
+      "w": 4,
+      "econ": 8.2,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 63,
+      "r": 1370,
+      "avg": 30.8,
+      "sr": 117.9,
+      "hs": "99",
+      "f50": "1/5",
+      "w": 6,
+      "econ": 6.4,
+      "best": "2/32"
+    }
   },
   {
     "name": "David Miller",
@@ -1101,7 +5263,117 @@
     "avg": 36.6,
     "sr": 139.2,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 67,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 130,
+      "r": 2924,
+      "avg": 36.6,
+      "sr": 139.2,
+      "hs": "81*",
+      "f50": "0/12",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 188,
+      "r": 4027,
+      "avg": 38.4,
+      "sr": 122.5,
+      "hs": "99",
+      "f50": "3/15",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
+  },
+  {
+    "name": "Mohammad Rizwan",
+    "role": "WK",
+    "country": "Pakistan",
+    "iplTeam": "DC",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 150,
+    "price": 150,
+    "rating": 86,
+    "jersey": 16,
+    "look": "BEARD_KEEP",
+    "style": "RHB • WK Accumulator",
+    "matches": 225,
+    "runs": 7850,
+    "avg": 44.5,
+    "sr": 99.4,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 225,
+      "r": 7850,
+      "avg": 44.5,
+      "sr": 99.4,
+      "hs": "171*",
+      "f50": "10/48",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
+  },
+  {
+    "name": "Shakib Al Hasan",
+    "role": "AR",
+    "country": "Bangladesh",
+    "iplTeam": "KKR",
+    "category": "CURRENT",
+    "legend": true,
+    "base": 150,
+    "price": 150,
+    "rating": 86,
+    "jersey": 75,
+    "look": "CLASSIC_CAP",
+    "style": "LHB • SLA World All-Rounder",
+    "matches": 71,
+    "runs": 793,
+    "avg": 19.8,
+    "sr": 124.5,
+    "wickets": 63,
+    "econ": 7.4,
+    "ipl": {
+      "m": 71,
+      "r": 793,
+      "avg": 19.8,
+      "sr": 124.5,
+      "hs": "66*",
+      "f50": "0/2",
+      "w": 63,
+      "econ": 7.4,
+      "best": "3/17"
+    },
+    "intl": {
+      "m": 447,
+      "r": 14730,
+      "avg": 34.8,
+      "sr": 84.6,
+      "hs": "217",
+      "f50": "14/100",
+      "w": 712,
+      "econ": 4.4,
+      "best": "7/36"
+    }
   },
   {
     "name": "Jitesh Sharma",
@@ -1117,7 +5389,33 @@
     "avg": 24.7,
     "sr": 151.1,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 88,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 44,
+      "r": 815,
+      "avg": 24.7,
+      "sr": 151.1,
+      "hs": "71*",
+      "f50": "0/3",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 48,
+      "r": 851,
+      "avg": 25.9,
+      "sr": 133.0,
+      "hs": "89",
+      "f50": "0/3",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Deepak Chahar",
@@ -1133,7 +5431,33 @@
     "avg": 11.7,
     "sr": 128.0,
     "wickets": 77,
-    "econ": 8.0
+    "econ": 8.0,
+    "jersey": 38,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 81,
+      "r": 105,
+      "avg": 11.7,
+      "sr": 128.0,
+      "hs": "13",
+      "f50": "0/0",
+      "w": 77,
+      "econ": 8.0,
+      "best": "5/22"
+    },
+    "intl": {
+      "m": 89,
+      "r": 138,
+      "avg": 12.9,
+      "sr": 112.6,
+      "hs": "31",
+      "f50": "0/0",
+      "w": 97,
+      "econ": 6.2,
+      "best": "6/27"
+    }
   },
   {
     "name": "Mustafizur Rahman",
@@ -1149,7 +5473,33 @@
     "avg": 7.0,
     "sr": 82.0,
     "wickets": 61,
-    "econ": 8.1
+    "econ": 8.1,
+    "jersey": 65,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 57,
+      "r": 14,
+      "avg": 7.0,
+      "sr": 82.0,
+      "hs": "10*",
+      "f50": "0/0",
+      "w": 61,
+      "econ": 8.1,
+      "best": "4/23"
+    },
+    "intl": {
+      "m": 62,
+      "r": 18,
+      "avg": 7.7,
+      "sr": 72.2,
+      "hs": "28",
+      "f50": "0/0",
+      "w": 77,
+      "econ": 6.3,
+      "best": "5/28"
+    }
   },
   {
     "name": "Krunal Pandya",
@@ -1165,7 +5515,33 @@
     "avg": 22.3,
     "sr": 132.8,
     "wickets": 76,
-    "econ": 7.3
+    "econ": 7.3,
+    "jersey": 95,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 127,
+      "r": 1647,
+      "avg": 22.3,
+      "sr": 132.8,
+      "hs": "42*",
+      "f50": "0/6",
+      "w": 76,
+      "econ": 7.3,
+      "best": "5/22"
+    },
+    "intl": {
+      "m": 139,
+      "r": 1721,
+      "avg": 23.4,
+      "sr": 116.9,
+      "hs": "60",
+      "f50": "1/6",
+      "w": 96,
+      "econ": 5.7,
+      "best": "6/27"
+    }
   },
   {
     "name": "Prabhsimran Singh",
@@ -1181,7 +5557,33 @@
     "avg": 22.9,
     "sr": 146.2,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 84,
+    "look": "TURBAN",
+    "legend": false,
+    "ipl": {
+      "m": 34,
+      "r": 756,
+      "avg": 22.9,
+      "sr": 146.2,
+      "hs": "103",
+      "f50": "1/3",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "category": "CURRENT"
   },
   {
     "name": "Sandeep Sharma",
@@ -1197,7 +5599,33 @@
     "avg": 7.7,
     "sr": 80.0,
     "wickets": 137,
-    "econ": 7.9
+    "econ": 7.9,
+    "jersey": 80,
+    "look": "PACE_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 127,
+      "r": 54,
+      "avg": 7.7,
+      "sr": 80.0,
+      "hs": "11*",
+      "f50": "0/0",
+      "w": 137,
+      "econ": 7.9,
+      "best": "5/17"
+    },
+    "intl": {
+      "m": 139,
+      "r": 71,
+      "avg": 8.5,
+      "sr": 70.4,
+      "hs": "29",
+      "f50": "0/0",
+      "w": 173,
+      "econ": 6.2,
+      "best": "6/23"
+    }
   },
   {
     "name": "Tim David",
@@ -1213,7 +5641,33 @@
     "avg": 31.0,
     "sr": 171.2,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 43,
+    "look": "HELMET_BAT",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 41,
+      "r": 745,
+      "avg": 31.0,
+      "sr": 171.2,
+      "hs": "70*",
+      "f50": "0/3",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 45,
+      "r": 778,
+      "avg": 32.6,
+      "sr": 150.7,
+      "hs": "88",
+      "f50": "0/2",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Sam Curran",
@@ -1229,7 +5683,33 @@
     "avg": 25.2,
     "sr": 136.5,
     "wickets": 58,
-    "econ": 9.6
+    "econ": 9.6,
+    "jersey": 68,
+    "look": "BEARD_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 59,
+      "r": 883,
+      "avg": 25.2,
+      "sr": 136.5,
+      "hs": "47*",
+      "f50": "0/3",
+      "w": 58,
+      "econ": 9.6,
+      "best": "4/24"
+    },
+    "intl": {
+      "m": 64,
+      "r": 922,
+      "avg": 26.5,
+      "sr": 120.1,
+      "hs": "65",
+      "f50": "0/3",
+      "w": 73,
+      "econ": 7.5,
+      "best": "5/28"
+    }
   },
   {
     "name": "Anrich Nortje",
@@ -1245,7 +5725,75 @@
     "avg": 8.2,
     "sr": 102.0,
     "wickets": 60,
-    "econ": 8.9
+    "econ": 8.9,
+    "jersey": 92,
+    "look": "CURLY_PACE",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 46,
+      "r": 49,
+      "avg": 8.2,
+      "sr": 102.0,
+      "hs": "12*",
+      "f50": "0/0",
+      "w": 60,
+      "econ": 8.9,
+      "best": "4/23"
+    },
+    "intl": {
+      "m": 50,
+      "r": 64,
+      "avg": 9.0,
+      "sr": 89.8,
+      "hs": "30",
+      "f50": "0/0",
+      "w": 75,
+      "econ": 6.9,
+      "best": "5/28"
+    }
+  },
+  {
+    "name": "Daryl Mitchell",
+    "role": "AR",
+    "country": "New Zealand",
+    "iplTeam": "CSK",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 150,
+    "price": 200,
+    "rating": 85,
+    "jersey": 75,
+    "look": "BEARD_CAP",
+    "style": "RHB • Middle-Order Grit",
+    "matches": 13,
+    "runs": 318,
+    "avg": 28.9,
+    "sr": 142.6,
+    "wickets": 1,
+    "econ": 9.0,
+    "ipl": {
+      "m": 13,
+      "r": 318,
+      "avg": 28.9,
+      "sr": 142.6,
+      "hs": "63",
+      "f50": "0/2",
+      "w": 1,
+      "econ": 9.0,
+      "best": "1/18"
+    },
+    "intl": {
+      "m": 144,
+      "r": 4950,
+      "avg": 43.2,
+      "sr": 96.4,
+      "hs": "190",
+      "f50": "11/24",
+      "w": 28,
+      "econ": 5.8,
+      "best": "3/25"
+    }
   },
   {
     "name": "Glenn Phillips",
@@ -1261,7 +5809,117 @@
     "avg": 24.2,
     "sr": 154.0,
     "wickets": 5,
-    "econ": 7.9
+    "econ": 7.9,
+    "jersey": 12,
+    "look": "SHADES_SPIKE",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 16,
+      "r": 290,
+      "avg": 24.2,
+      "sr": 154.0,
+      "hs": "55",
+      "f50": "0/1",
+      "w": 5,
+      "econ": 7.9,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 17,
+      "r": 303,
+      "avg": 25.4,
+      "sr": 135.5,
+      "hs": "73",
+      "f50": "0/1",
+      "w": 6,
+      "econ": 6.2,
+      "best": "2/32"
+    }
+  },
+  {
+    "name": "Harry Brook",
+    "role": "BAT",
+    "country": "England",
+    "iplTeam": "DC",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 150,
+    "price": 200,
+    "rating": 85,
+    "jersey": 88,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • 360 Power Batter",
+    "matches": 11,
+    "runs": 190,
+    "avg": 21.1,
+    "sr": 123.4,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 11,
+      "r": 190,
+      "avg": 21.1,
+      "sr": 123.4,
+      "hs": "100*",
+      "f50": "1/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 88,
+      "r": 3780,
+      "avg": 46.8,
+      "sr": 102.5,
+      "hs": "317",
+      "f50": "9/18",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
+  },
+  {
+    "name": "Jonny Bairstow",
+    "role": "WK",
+    "country": "England",
+    "iplTeam": "PBKS",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 150,
+    "price": 200,
+    "rating": 85,
+    "jersey": 51,
+    "look": "BEARD_KEEP",
+    "style": "RHB • WK Power Hitter",
+    "matches": 50,
+    "runs": 1589,
+    "avg": 34.5,
+    "sr": 144.4,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 50,
+      "r": 1589,
+      "avg": 34.5,
+      "sr": 144.4,
+      "hs": "114",
+      "f50": "2/9",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 287,
+      "r": 11650,
+      "avg": 40.2,
+      "sr": 92.4,
+      "hs": "167*",
+      "f50": "23/56",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Lockie Ferguson",
@@ -1277,7 +5935,117 @@
     "avg": 12.0,
     "sr": 135.0,
     "wickets": 46,
-    "econ": 8.9
+    "econ": 8.9,
+    "jersey": 18,
+    "look": "PACE_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 45,
+      "r": 72,
+      "avg": 12.0,
+      "sr": 135.0,
+      "hs": "18*",
+      "f50": "0/0",
+      "w": 46,
+      "econ": 8.9,
+      "best": "3/25"
+    },
+    "intl": {
+      "m": 49,
+      "r": 95,
+      "avg": 13.2,
+      "sr": 118.8,
+      "hs": "32",
+      "f50": "0/0",
+      "w": 58,
+      "econ": 6.9,
+      "best": "4/29"
+    }
+  },
+  {
+    "name": "Mark Wood",
+    "role": "BOWL",
+    "country": "England",
+    "iplTeam": "LSG",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 150,
+    "price": 200,
+    "rating": 85,
+    "jersey": 33,
+    "look": "PACE_BAND",
+    "style": "RHB • RAF 155 kmph",
+    "matches": 5,
+    "runs": 12,
+    "avg": 12.0,
+    "sr": 109.0,
+    "wickets": 11,
+    "econ": 8.4,
+    "ipl": {
+      "m": 5,
+      "r": 12,
+      "avg": 12.0,
+      "sr": 109.0,
+      "hs": "10",
+      "f50": "0/0",
+      "w": 11,
+      "econ": 8.4,
+      "best": "5/14"
+    },
+    "intl": {
+      "m": 138,
+      "r": 980,
+      "avg": 14.5,
+      "sr": 98.0,
+      "hs": "52*",
+      "f50": "0/1",
+      "w": 248,
+      "econ": 5.3,
+      "best": "5/34"
+    }
+  },
+  {
+    "name": "Matt Henry",
+    "role": "BOWL",
+    "country": "New Zealand",
+    "iplTeam": "LSG",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 150,
+    "price": 200,
+    "rating": 85,
+    "jersey": 21,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • RAF Seam Movement",
+    "matches": 6,
+    "runs": 10,
+    "avg": 5.0,
+    "sr": 85.0,
+    "wickets": 5,
+    "econ": 9.1,
+    "ipl": {
+      "m": 6,
+      "r": 10,
+      "avg": 5.0,
+      "sr": 85.0,
+      "hs": "5",
+      "f50": "0/0",
+      "w": 5,
+      "econ": 9.1,
+      "best": "2/28"
+    },
+    "intl": {
+      "m": 138,
+      "r": 920,
+      "avg": 15.8,
+      "sr": 92.0,
+      "hs": "68",
+      "f50": "0/3",
+      "w": 292,
+      "econ": 4.9,
+      "best": "7/23"
+    }
   },
   {
     "name": "Mitchell Santner",
@@ -1293,7 +6061,33 @@
     "avg": 18.0,
     "sr": 128.0,
     "wickets": 24,
-    "econ": 7.0
+    "econ": 7.0,
+    "jersey": 30,
+    "look": "SHADES_SPIKE",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 24,
+      "r": 180,
+      "avg": 18.0,
+      "sr": 128.0,
+      "hs": "28",
+      "f50": "0/0",
+      "w": 24,
+      "econ": 7.0,
+      "best": "2/26"
+    },
+    "intl": {
+      "m": 26,
+      "r": 188,
+      "avg": 18.9,
+      "sr": 112.6,
+      "hs": "46",
+      "f50": "0/0",
+      "w": 30,
+      "econ": 5.5,
+      "best": "3/31"
+    }
   },
   {
     "name": "Khaleel Ahmed",
@@ -1309,7 +6103,33 @@
     "avg": 5.0,
     "sr": 85.0,
     "wickets": 74,
-    "econ": 8.8
+    "econ": 8.8,
+    "jersey": 42,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 57,
+      "r": 15,
+      "avg": 5.0,
+      "sr": 85.0,
+      "hs": "7*",
+      "f50": "0/0",
+      "w": 74,
+      "econ": 8.8,
+      "best": "5/22"
+    },
+    "intl": {
+      "m": 62,
+      "r": 19,
+      "avg": 5.5,
+      "sr": 74.8,
+      "hs": "28",
+      "f50": "0/0",
+      "w": 93,
+      "econ": 6.9,
+      "best": "6/27"
+    }
   },
   {
     "name": "Maheesh Theekshana",
@@ -1325,7 +6145,33 @@
     "avg": 8.0,
     "sr": 90.0,
     "wickets": 29,
-    "econ": 7.7
+    "econ": 7.7,
+    "jersey": 6,
+    "look": "CURLY_PACE",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 30,
+      "r": 16,
+      "avg": 8.0,
+      "sr": 90.0,
+      "hs": "12*",
+      "f50": "0/0",
+      "w": 29,
+      "econ": 7.7,
+      "best": "2/26"
+    },
+    "intl": {
+      "m": 33,
+      "r": 21,
+      "avg": 8.8,
+      "sr": 79.2,
+      "hs": "29",
+      "f50": "0/0",
+      "w": 36,
+      "econ": 6.0,
+      "best": "3/30"
+    }
   },
   {
     "name": "Nitish Rana",
@@ -1341,7 +6187,33 @@
     "avg": 28.7,
     "sr": 135.0,
     "wickets": 10,
-    "econ": 8.1
+    "econ": 8.1,
+    "jersey": 72,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 107,
+      "r": 2636,
+      "avg": 28.7,
+      "sr": 135.0,
+      "hs": "86*",
+      "f50": "0/10",
+      "w": 10,
+      "econ": 8.1,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 117,
+      "r": 2754,
+      "avg": 30.1,
+      "sr": 118.8,
+      "hs": "104",
+      "f50": "2/10",
+      "w": 12,
+      "econ": 6.3,
+      "best": "2/32"
+    }
   },
   {
     "name": "Rahul Tewatia",
@@ -1357,7 +6229,33 @@
     "avg": 28.9,
     "sr": 134.9,
     "wickets": 32,
-    "econ": 7.9
+    "econ": 7.9,
+    "jersey": 96,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 93,
+      "r": 1013,
+      "avg": 28.9,
+      "sr": 134.9,
+      "hs": "37*",
+      "f50": "0/4",
+      "w": 32,
+      "econ": 7.9,
+      "best": "2/26"
+    },
+    "intl": {
+      "m": 102,
+      "r": 1058,
+      "avg": 30.3,
+      "sr": 118.7,
+      "hs": "55",
+      "f50": "0/4",
+      "w": 40,
+      "econ": 6.2,
+      "best": "3/30"
+    }
   },
   {
     "name": "Washington Sundar",
@@ -1373,7 +6271,33 @@
     "avg": 14.7,
     "sr": 118.0,
     "wickets": 37,
-    "econ": 7.5
+    "econ": 7.5,
+    "jersey": 63,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 60,
+      "r": 398,
+      "avg": 14.7,
+      "sr": 118.0,
+      "hs": "26",
+      "f50": "0/1",
+      "w": 37,
+      "econ": 7.5,
+      "best": "3/25"
+    },
+    "intl": {
+      "m": 66,
+      "r": 415,
+      "avg": 15.4,
+      "sr": 103.8,
+      "hs": "44",
+      "f50": "0/1",
+      "w": 46,
+      "econ": 5.9,
+      "best": "4/30"
+    }
   },
   {
     "name": "Rachin Ravindra",
@@ -1389,7 +6313,75 @@
     "avg": 25.4,
     "sr": 146.0,
     "wickets": 6,
-    "econ": 8.0
+    "econ": 8.0,
+    "jersey": 95,
+    "look": "BEARD_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 16,
+      "r": 355,
+      "avg": 25.4,
+      "sr": 146.0,
+      "hs": "65",
+      "f50": "0/1",
+      "w": 6,
+      "econ": 8.0,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 17,
+      "r": 370,
+      "avg": 26.7,
+      "sr": 128.5,
+      "hs": "83",
+      "f50": "0/1",
+      "w": 7,
+      "econ": 6.2,
+      "best": "2/32"
+    }
+  },
+  {
+    "name": "Sikandar Raza",
+    "role": "AR",
+    "country": "Zimbabwe",
+    "iplTeam": "PBKS",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 100,
+    "price": 150,
+    "rating": 84,
+    "jersey": 24,
+    "look": "BEARD_BAND",
+    "style": "RHB • Mystery Off-Spin AR",
+    "matches": 9,
+    "runs": 182,
+    "avg": 26.0,
+    "sr": 133.8,
+    "wickets": 3,
+    "econ": 9.2,
+    "ipl": {
+      "m": 9,
+      "r": 182,
+      "avg": 26.0,
+      "sr": 133.8,
+      "hs": "57*",
+      "f50": "0/1",
+      "w": 3,
+      "econ": 9.2,
+      "best": "1/19"
+    },
+    "intl": {
+      "m": 266,
+      "r": 7840,
+      "avg": 31.2,
+      "sr": 95.8,
+      "hs": "141",
+      "f50": "8/42",
+      "w": 176,
+      "econ": 5.3,
+      "best": "5/44"
+    }
   },
   {
     "name": "Ryan Rickelton",
@@ -1405,7 +6397,33 @@
     "avg": 29.1,
     "sr": 148.5,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 24,
+    "look": "BEARD_KEEP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 18,
+      "r": 465,
+      "avg": 29.1,
+      "sr": 148.5,
+      "hs": "89",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 19,
+      "r": 485,
+      "avg": 30.6,
+      "sr": 130.7,
+      "hs": "107",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Mukesh Kumar",
@@ -1421,7 +6439,33 @@
     "avg": 5.0,
     "sr": 75.0,
     "wickets": 29,
-    "econ": 9.3
+    "econ": 9.3,
+    "jersey": 2,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 25,
+      "r": 10,
+      "avg": 5.0,
+      "sr": 75.0,
+      "hs": "7*",
+      "f50": "0/0",
+      "w": 29,
+      "econ": 9.3,
+      "best": "2/26"
+    },
+    "intl": {
+      "m": 27,
+      "r": 13,
+      "avg": 5.5,
+      "sr": 68.0,
+      "hs": "29",
+      "f50": "0/0",
+      "w": 36,
+      "econ": 7.3,
+      "best": "3/30"
+    }
   },
   {
     "name": "Jason Holder",
@@ -1437,7 +6481,33 @@
     "avg": 13.0,
     "sr": 124.0,
     "wickets": 53,
-    "econ": 8.9
+    "econ": 8.9,
+    "jersey": 79,
+    "look": "SHADES_SPIKE",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 46,
+      "r": 259,
+      "avg": 13.0,
+      "sr": 124.0,
+      "hs": "24",
+      "f50": "0/1",
+      "w": 53,
+      "econ": 8.9,
+      "best": "3/24"
+    },
+    "intl": {
+      "m": 50,
+      "r": 270,
+      "avg": 13.7,
+      "sr": 109.1,
+      "hs": "42",
+      "f50": "0/1",
+      "w": 67,
+      "econ": 6.9,
+      "best": "5/29"
+    }
   },
   {
     "name": "Yash Dayal",
@@ -1453,7 +6523,33 @@
     "avg": 4.0,
     "sr": 66.0,
     "wickets": 33,
-    "econ": 9.1
+    "econ": 9.1,
+    "jersey": 56,
+    "look": "PACE_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 32,
+      "r": 4,
+      "avg": 4.0,
+      "sr": 66.0,
+      "hs": "6*",
+      "f50": "0/0",
+      "w": 33,
+      "econ": 9.1,
+      "best": "2/26"
+    },
+    "intl": {
+      "m": 35,
+      "r": 5,
+      "avg": 4.4,
+      "sr": 68.0,
+      "hs": "28",
+      "f50": "0/0",
+      "w": 41,
+      "econ": 7.1,
+      "best": "3/30"
+    }
   },
   {
     "name": "Allah Ghazanfar",
@@ -1469,7 +6565,33 @@
     "avg": 7.5,
     "sr": 105.0,
     "wickets": 18,
-    "econ": 6.9
+    "econ": 6.9,
+    "jersey": 71,
+    "look": "PACE_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 14,
+      "r": 15,
+      "avg": 7.5,
+      "sr": 105.0,
+      "hs": "11*",
+      "f50": "0/0",
+      "w": 18,
+      "econ": 6.9,
+      "best": "2/27"
+    },
+    "intl": {
+      "m": 15,
+      "r": 19,
+      "avg": 8.2,
+      "sr": 92.4,
+      "hs": "30",
+      "f50": "0/0",
+      "w": 22,
+      "econ": 5.4,
+      "best": "3/31"
+    }
   },
   {
     "name": "Nehal Wadhera",
@@ -1485,7 +6607,33 @@
     "avg": 25.3,
     "sr": 144.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 57,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 24,
+      "r": 480,
+      "avg": 25.3,
+      "sr": 144.0,
+      "hs": "74*",
+      "f50": "0/2",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 26,
+      "r": 501,
+      "avg": 26.6,
+      "sr": 126.7,
+      "hs": "92",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Ayush Badoni",
@@ -1501,7 +6649,33 @@
     "avg": 24.4,
     "sr": 134.0,
     "wickets": 2,
-    "econ": 8.0
+    "econ": 8.0,
+    "jersey": 77,
+    "look": "SHADES_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 42,
+      "r": 634,
+      "avg": 24.4,
+      "sr": 134.0,
+      "hs": "62*",
+      "f50": "0/2",
+      "w": 2,
+      "econ": 8.0,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 46,
+      "r": 662,
+      "avg": 25.6,
+      "sr": 117.9,
+      "hs": "80",
+      "f50": "0/2",
+      "w": 2,
+      "econ": 6.2,
+      "best": "2/32"
+    }
   },
   {
     "name": "Priyansh Arya",
@@ -1517,7 +6691,33 @@
     "avg": 31.9,
     "sr": 168.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 15,
+    "look": "SHADES_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 14,
+      "r": 415,
+      "avg": 31.9,
+      "sr": 168.0,
+      "hs": "99",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 15,
+      "r": 433,
+      "avg": 33.5,
+      "sr": 147.8,
+      "hs": "117",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Azmatullah Omarzai",
@@ -1533,7 +6733,75 @@
     "avg": 20.6,
     "sr": 138.0,
     "wickets": 14,
-    "econ": 8.6
+    "econ": 8.6,
+    "jersey": 53,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 16,
+      "r": 185,
+      "avg": 20.6,
+      "sr": 138.0,
+      "hs": "38",
+      "f50": "0/0",
+      "w": 14,
+      "econ": 8.6,
+      "best": "1/27"
+    },
+    "intl": {
+      "m": 17,
+      "r": 193,
+      "avg": 21.6,
+      "sr": 121.4,
+      "hs": "56",
+      "f50": "0/0",
+      "w": 17,
+      "econ": 6.7,
+      "best": "2/32"
+    }
+  },
+  {
+    "name": "Gerald Coetzee",
+    "role": "BOWL",
+    "country": "South Africa",
+    "iplTeam": "GT",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 150,
+    "price": 240,
+    "rating": 83,
+    "jersey": 62,
+    "look": "PACE_BAND",
+    "style": "RHB • RAF Fierce Aggressor",
+    "matches": 10,
+    "runs": 14,
+    "avg": 7.0,
+    "sr": 93.0,
+    "wickets": 13,
+    "econ": 10.1,
+    "ipl": {
+      "m": 10,
+      "r": 14,
+      "avg": 7.0,
+      "sr": 93.0,
+      "hs": "12",
+      "f50": "0/0",
+      "w": 13,
+      "econ": 10.1,
+      "best": "4/34"
+    },
+    "intl": {
+      "m": 32,
+      "r": 195,
+      "avg": 13.0,
+      "sr": 95.0,
+      "hs": "29",
+      "f50": "0/0",
+      "w": 52,
+      "econ": 5.9,
+      "best": "4/44"
+    }
   },
   {
     "name": "Dewald Brevis",
@@ -1549,7 +6817,33 @@
     "avg": 24.3,
     "sr": 144.8,
     "wickets": 1,
-    "econ": 8.5
+    "econ": 8.5,
+    "jersey": 81,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 16,
+      "r": 365,
+      "avg": 24.3,
+      "sr": 144.8,
+      "hs": "82",
+      "f50": "0/1",
+      "w": 1,
+      "econ": 8.5,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 17,
+      "r": 381,
+      "avg": 25.5,
+      "sr": 127.4,
+      "hs": "100",
+      "f50": "0/1",
+      "w": 1,
+      "econ": 6.6,
+      "best": "2/32"
+    }
   },
   {
     "name": "Ben Duckett",
@@ -1565,7 +6859,33 @@
     "avg": 30.0,
     "sr": 152.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 64,
+    "look": "BEARD_KEEP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 18,
+      "r": 480,
+      "avg": 30.0,
+      "sr": 152.0,
+      "hs": "91",
+      "f50": "0/2",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 19,
+      "r": 501,
+      "avg": 31.5,
+      "sr": 133.8,
+      "hs": "109",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Finn Allen",
@@ -1581,7 +6901,75 @@
     "avg": 25.3,
     "sr": 163.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 47,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 18,
+      "r": 430,
+      "avg": 25.3,
+      "sr": 163.0,
+      "hs": "84",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 19,
+      "r": 449,
+      "avg": 26.6,
+      "sr": 143.4,
+      "hs": "102",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
+  },
+  {
+    "name": "Jake Fraser-McGurk",
+    "role": "BAT",
+    "country": "Australia",
+    "iplTeam": "DC",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 150,
+    "price": 200,
+    "rating": 83,
+    "jersey": 23,
+    "look": "HELMET_BAT",
+    "style": "RHB • Hyper-Aggressive Opener",
+    "matches": 9,
+    "runs": 330,
+    "avg": 36.7,
+    "sr": 234.0,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 9,
+      "r": 330,
+      "avg": 36.7,
+      "sr": 234.0,
+      "hs": "84",
+      "f50": "0/4",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 16,
+      "r": 325,
+      "avg": 21.7,
+      "sr": 145.0,
+      "hs": "55",
+      "f50": "0/2",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Nathan Ellis",
@@ -1597,7 +6985,33 @@
     "avg": 8.8,
     "sr": 105.0,
     "wickets": 24,
-    "econ": 8.4
+    "econ": 8.4,
+    "jersey": 73,
+    "look": "CURLY_PACE",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 20,
+      "r": 35,
+      "avg": 8.8,
+      "sr": 105.0,
+      "hs": "13*",
+      "f50": "0/0",
+      "w": 24,
+      "econ": 8.4,
+      "best": "2/26"
+    },
+    "intl": {
+      "m": 22,
+      "r": 46,
+      "avg": 9.7,
+      "sr": 92.4,
+      "hs": "32",
+      "f50": "0/0",
+      "w": 30,
+      "econ": 6.6,
+      "best": "3/31"
+    }
   },
   {
     "name": "Sai Kishore",
@@ -1613,7 +7027,33 @@
     "avg": 7.5,
     "sr": 110.0,
     "wickets": 20,
-    "econ": 7.8
+    "econ": 7.8,
+    "jersey": 73,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 16,
+      "r": 15,
+      "avg": 7.5,
+      "sr": 110.0,
+      "hs": "11*",
+      "f50": "0/0",
+      "w": 20,
+      "econ": 7.8,
+      "best": "2/27"
+    },
+    "intl": {
+      "m": 17,
+      "r": 19,
+      "avg": 8.2,
+      "sr": 96.8,
+      "hs": "30",
+      "f50": "0/0",
+      "w": 25,
+      "econ": 6.1,
+      "best": "3/31"
+    }
   },
   {
     "name": "Ajinkya Rahane",
@@ -1629,7 +7069,117 @@
     "avg": 30.1,
     "sr": 123.4,
     "wickets": 1,
-    "econ": 5.0
+    "econ": 5.0,
+    "jersey": 74,
+    "look": "HELMET_BAT",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 185,
+      "r": 4642,
+      "avg": 30.1,
+      "sr": 123.4,
+      "hs": "87*",
+      "f50": "0/19",
+      "w": 1,
+      "econ": 5.0,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 203,
+      "r": 4850,
+      "avg": 31.6,
+      "sr": 108.6,
+      "hs": "105",
+      "f50": "4/18",
+      "w": 1,
+      "econ": 4.1,
+      "best": "2/32"
+    }
+  },
+  {
+    "name": "Shai Hope",
+    "role": "WK",
+    "country": "West Indies",
+    "iplTeam": "DC",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 100,
+    "price": 150,
+    "rating": 83,
+    "jersey": 4,
+    "look": "SHADES_KEEP",
+    "style": "RHB • WK Stabilizer",
+    "matches": 9,
+    "runs": 183,
+    "avg": 22.9,
+    "sr": 150.0,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 9,
+      "r": 183,
+      "avg": 22.9,
+      "sr": 150.0,
+      "hs": "41",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 212,
+      "r": 8020,
+      "avg": 42.3,
+      "sr": 82.0,
+      "hs": "170",
+      "f50": "19/42",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
+  },
+  {
+    "name": "Keshav Maharaj",
+    "role": "BOWL",
+    "country": "South Africa",
+    "iplTeam": "RR",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 100,
+    "price": 100,
+    "rating": 83,
+    "jersey": 16,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • SLA Crafty Control",
+    "matches": 2,
+    "runs": 1,
+    "avg": 1.0,
+    "sr": 50.0,
+    "wickets": 2,
+    "econ": 6.5,
+    "ipl": {
+      "m": 2,
+      "r": 1,
+      "avg": 1.0,
+      "sr": 50.0,
+      "hs": "1",
+      "f50": "0/0",
+      "w": 2,
+      "econ": 6.5,
+      "best": "2/23"
+    },
+    "intl": {
+      "m": 135,
+      "r": 1480,
+      "avg": 15.2,
+      "sr": 74.0,
+      "hs": "84",
+      "f50": "0/6",
+      "w": 284,
+      "econ": 3.8,
+      "best": "9/129"
+    }
   },
   {
     "name": "Prashant Veer",
@@ -1645,7 +7195,33 @@
     "avg": 26.2,
     "sr": 148.5,
     "wickets": 16,
-    "econ": 7.6
+    "econ": 7.6,
+    "jersey": 7,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 18,
+      "r": 340,
+      "avg": 26.2,
+      "sr": 148.5,
+      "hs": "57",
+      "f50": "0/1",
+      "w": 16,
+      "econ": 7.6,
+      "best": "1/27"
+    },
+    "intl": {
+      "m": 19,
+      "r": 355,
+      "avg": 27.5,
+      "sr": 130.7,
+      "hs": "75",
+      "f50": "0/1",
+      "w": 20,
+      "econ": 5.9,
+      "best": "2/31"
+    }
   },
   {
     "name": "Tushar Deshpande",
@@ -1661,7 +7237,33 @@
     "avg": 7.0,
     "sr": 110.0,
     "wickets": 42,
-    "econ": 9.6
+    "econ": 9.6,
+    "jersey": 20,
+    "look": "CURLY_PACE",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 36,
+      "r": 21,
+      "avg": 7.0,
+      "sr": 110.0,
+      "hs": "10*",
+      "f50": "0/0",
+      "w": 42,
+      "econ": 9.6,
+      "best": "3/25"
+    },
+    "intl": {
+      "m": 39,
+      "r": 27,
+      "avg": 7.7,
+      "sr": 96.8,
+      "hs": "29",
+      "f50": "0/0",
+      "w": 53,
+      "econ": 7.5,
+      "best": "4/30"
+    }
   },
   {
     "name": "Naman Dhir",
@@ -1677,7 +7279,33 @@
     "avg": 25.7,
     "sr": 162.4,
     "wickets": 4,
-    "econ": 8.5
+    "econ": 8.5,
+    "jersey": 42,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 18,
+      "r": 360,
+      "avg": 25.7,
+      "sr": 162.4,
+      "hs": "60",
+      "f50": "0/1",
+      "w": 4,
+      "econ": 8.5,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 19,
+      "r": 376,
+      "avg": 27.0,
+      "sr": 142.9,
+      "hs": "78",
+      "f50": "0/1",
+      "w": 5,
+      "econ": 6.6,
+      "best": "2/32"
+    }
   },
   {
     "name": "Abdul Samad",
@@ -1693,7 +7321,33 @@
     "avg": 19.2,
     "sr": 146.1,
     "wickets": 2,
-    "econ": 9.5
+    "econ": 9.5,
+    "jersey": 37,
+    "look": "HELMET_BAT",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 50,
+      "r": 577,
+      "avg": 19.2,
+      "sr": 146.1,
+      "hs": "53*",
+      "f50": "0/2",
+      "w": 2,
+      "econ": 9.5,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 55,
+      "r": 602,
+      "avg": 20.2,
+      "sr": 128.6,
+      "hs": "71",
+      "f50": "0/2",
+      "w": 2,
+      "econ": 7.4,
+      "best": "2/32"
+    }
   },
   {
     "name": "Mohsin Khan",
@@ -1709,7 +7363,33 @@
     "avg": 8.3,
     "sr": 95.0,
     "wickets": 27,
-    "econ": 8.5
+    "econ": 8.5,
+    "jersey": 71,
+    "look": "PACE_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 24,
+      "r": 25,
+      "avg": 8.3,
+      "sr": 95.0,
+      "hs": "12*",
+      "f50": "0/0",
+      "w": 27,
+      "econ": 8.5,
+      "best": "2/26"
+    },
+    "intl": {
+      "m": 26,
+      "r": 33,
+      "avg": 9.1,
+      "sr": 83.6,
+      "hs": "30",
+      "f50": "0/0",
+      "w": 34,
+      "econ": 6.6,
+      "best": "3/31"
+    }
   },
   {
     "name": "Ramandeep Singh",
@@ -1725,7 +7405,33 @@
     "avg": 24.5,
     "sr": 172.5,
     "wickets": 6,
-    "econ": 8.8
+    "econ": 8.8,
+    "jersey": 89,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 22,
+      "r": 245,
+      "avg": 24.5,
+      "sr": 172.5,
+      "hs": "37",
+      "f50": "0/1",
+      "w": 6,
+      "econ": 8.8,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 24,
+      "r": 256,
+      "avg": 25.7,
+      "sr": 151.8,
+      "hs": "55",
+      "f50": "0/0",
+      "w": 7,
+      "econ": 6.9,
+      "best": "2/32"
+    }
   },
   {
     "name": "Ashutosh Sharma",
@@ -1741,7 +7447,33 @@
     "avg": 27.7,
     "sr": 169.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 29,
+    "look": "SHADES_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 18,
+      "r": 360,
+      "avg": 27.7,
+      "sr": 169.0,
+      "hs": "75",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 19,
+      "r": 376,
+      "avg": 29.1,
+      "sr": 148.7,
+      "hs": "93",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Jacob Bethell",
@@ -1757,7 +7489,75 @@
     "avg": 28.2,
     "sr": 154.0,
     "wickets": 7,
-    "econ": 7.9
+    "econ": 7.9,
+    "jersey": 52,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 14,
+      "r": 310,
+      "avg": 28.2,
+      "sr": 154.0,
+      "hs": "65",
+      "f50": "0/1",
+      "w": 7,
+      "econ": 7.9,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 15,
+      "r": 323,
+      "avg": 29.6,
+      "sr": 135.5,
+      "hs": "83",
+      "f50": "0/1",
+      "w": 8,
+      "econ": 6.2,
+      "best": "2/32"
+    }
+  },
+  {
+    "name": "Alzarri Joseph",
+    "role": "BOWL",
+    "country": "West Indies",
+    "iplTeam": "RCB",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 150,
+    "price": 200,
+    "rating": 82,
+    "jersey": 8,
+    "look": "PACE_BAND",
+    "style": "RHB • RAF 148 kmph Pace",
+    "matches": 22,
+    "runs": 25,
+    "avg": 6.2,
+    "sr": 88.0,
+    "wickets": 21,
+    "econ": 9.5,
+    "ipl": {
+      "m": 22,
+      "r": 25,
+      "avg": 6.2,
+      "sr": 88.0,
+      "hs": "15*",
+      "f50": "0/0",
+      "w": 21,
+      "econ": 9.5,
+      "best": "6/12"
+    },
+    "intl": {
+      "m": 144,
+      "r": 1180,
+      "avg": 14.5,
+      "sr": 85.0,
+      "hs": "54",
+      "f50": "0/1",
+      "w": 274,
+      "econ": 5.0,
+      "best": "6/40"
+    }
   },
   {
     "name": "Shardul Thakur",
@@ -1773,7 +7573,75 @@
     "avg": 12.8,
     "sr": 138.9,
     "wickets": 94,
-    "econ": 9.2
+    "econ": 9.2,
+    "jersey": 21,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 95,
+      "r": 307,
+      "avg": 12.8,
+      "sr": 138.9,
+      "hs": "18",
+      "f50": "0/1",
+      "w": 94,
+      "econ": 9.2,
+      "best": "5/21"
+    },
+    "intl": {
+      "m": 104,
+      "r": 320,
+      "avg": 13.4,
+      "sr": 122.2,
+      "hs": "36",
+      "f50": "0/1",
+      "w": 118,
+      "econ": 7.2,
+      "best": "6/26"
+    }
+  },
+  {
+    "name": "Alex Carey",
+    "role": "WK",
+    "country": "Australia",
+    "iplTeam": "DC",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 100,
+    "price": 150,
+    "rating": 82,
+    "jersey": 5,
+    "look": "HELMET_KEEP",
+    "style": "LHB • WK Finisher",
+    "matches": 3,
+    "runs": 32,
+    "avg": 16.0,
+    "sr": 110.3,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 3,
+      "r": 32,
+      "avg": 16.0,
+      "sr": 110.3,
+      "hs": "14",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 152,
+      "r": 4120,
+      "avg": 34.6,
+      "sr": 84.5,
+      "hs": "106",
+      "f50": "2/22",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Romario Shepherd",
@@ -1789,7 +7657,33 @@
     "avg": 23.1,
     "sr": 182.0,
     "wickets": 12,
-    "econ": 9.6
+    "econ": 9.6,
+    "jersey": 29,
+    "look": "BEARD_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 16,
+      "r": 185,
+      "avg": 23.1,
+      "sr": 182.0,
+      "hs": "38",
+      "f50": "0/0",
+      "w": 12,
+      "econ": 9.6,
+      "best": "1/27"
+    },
+    "intl": {
+      "m": 17,
+      "r": 193,
+      "avg": 24.3,
+      "sr": 160.2,
+      "hs": "56",
+      "f50": "0/0",
+      "w": 15,
+      "econ": 7.5,
+      "best": "2/32"
+    }
   },
   {
     "name": "Rovman Powell",
@@ -1805,7 +7699,33 @@
     "avg": 20.0,
     "sr": 148.0,
     "wickets": 1,
-    "econ": 9.5
+    "econ": 9.5,
+    "jersey": 26,
+    "look": "HELMET_BAT",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 27,
+      "r": 360,
+      "avg": 20.0,
+      "sr": 148.0,
+      "hs": "58",
+      "f50": "0/1",
+      "w": 1,
+      "econ": 9.5,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 29,
+      "r": 376,
+      "avg": 21.0,
+      "sr": 130.2,
+      "hs": "76",
+      "f50": "0/1",
+      "w": 1,
+      "econ": 7.4,
+      "best": "2/32"
+    }
   },
   {
     "name": "Vaibhav Suryavanshi",
@@ -1821,7 +7741,33 @@
     "avg": 30.9,
     "sr": 178.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 76,
+    "look": "HELMET_BAT",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 12,
+      "r": 340,
+      "avg": 30.9,
+      "sr": 178.0,
+      "hs": "95",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 13,
+      "r": 355,
+      "avg": 32.4,
+      "sr": 156.6,
+      "hs": "113",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Brydon Carse",
@@ -1837,7 +7783,75 @@
     "avg": 20.7,
     "sr": 148.0,
     "wickets": 20,
-    "econ": 8.5
+    "econ": 8.5,
+    "jersey": 82,
+    "look": "BEARD_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 16,
+      "r": 145,
+      "avg": 20.7,
+      "sr": 148.0,
+      "hs": "32",
+      "f50": "0/0",
+      "w": 20,
+      "econ": 8.5,
+      "best": "2/27"
+    },
+    "intl": {
+      "m": 17,
+      "r": 151,
+      "avg": 21.7,
+      "sr": 130.2,
+      "hs": "50",
+      "f50": "0/0",
+      "w": 25,
+      "econ": 6.6,
+      "best": "3/31"
+    }
+  },
+  {
+    "name": "Tabraiz Shamsi",
+    "role": "BOWL",
+    "country": "South Africa",
+    "iplTeam": "RR",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 100,
+    "price": 100,
+    "rating": 82,
+    "jersey": 90,
+    "look": "BEARD_CAP",
+    "style": "RHB • Left-Arm Wrist Spin",
+    "matches": 5,
+    "runs": 2,
+    "avg": 2.0,
+    "sr": 50.0,
+    "wickets": 3,
+    "econ": 8.9,
+    "ipl": {
+      "m": 5,
+      "r": 2,
+      "avg": 2.0,
+      "sr": 50.0,
+      "hs": "2*",
+      "f50": "0/0",
+      "w": 3,
+      "econ": 8.9,
+      "best": "1/21"
+    },
+    "intl": {
+      "m": 126,
+      "r": 115,
+      "avg": 6.4,
+      "sr": 68.0,
+      "hs": "12",
+      "f50": "0/0",
+      "w": 162,
+      "econ": 6.2,
+      "best": "5/24"
+    }
   },
   {
     "name": "Kartik Sharma",
@@ -1853,7 +7867,33 @@
     "avg": 32.8,
     "sr": 152.1,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 87,
+    "look": "SHADES_KEEP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 22,
+      "r": 590,
+      "avg": 32.8,
+      "sr": 152.1,
+      "hs": "92*",
+      "f50": "0/2",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 16,
+      "r": 420,
+      "avg": 34.4,
+      "sr": 133.8,
+      "hs": "110",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Rasikh Salam",
@@ -1869,7 +7909,33 @@
     "avg": 6.0,
     "sr": 100.0,
     "wickets": 16,
-    "econ": 9.3
+    "econ": 9.3,
+    "jersey": 70,
+    "look": "PACE_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 16,
+      "r": 18,
+      "avg": 6.0,
+      "sr": 100.0,
+      "hs": "9*",
+      "f50": "0/0",
+      "w": 16,
+      "econ": 9.3,
+      "best": "1/27"
+    },
+    "intl": {
+      "m": 12,
+      "r": 16,
+      "avg": 6.6,
+      "sr": 88.0,
+      "hs": "30",
+      "f50": "0/0",
+      "w": 13,
+      "econ": 7.3,
+      "best": "2/32"
+    }
   },
   {
     "name": "Abishek Porel",
@@ -1885,7 +7951,33 @@
     "avg": 25.7,
     "sr": 152.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 78,
+    "look": "BEARD_KEEP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 20,
+      "r": 385,
+      "avg": 25.7,
+      "sr": 152.0,
+      "hs": "73",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 15,
+      "r": 274,
+      "avg": 27.0,
+      "sr": 133.8,
+      "hs": "91",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Shahrukh Khan",
@@ -1901,7 +7993,33 @@
     "avg": 21.5,
     "sr": 142.0,
     "wickets": 2,
-    "econ": 7.5
+    "econ": 7.5,
+    "jersey": 85,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 44,
+      "r": 580,
+      "avg": 21.5,
+      "sr": 142.0,
+      "hs": "57*",
+      "f50": "0/2",
+      "w": 2,
+      "econ": 7.5,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 33,
+      "r": 413,
+      "avg": 22.6,
+      "sr": 125.0,
+      "hs": "75",
+      "f50": "0/1",
+      "w": 1,
+      "econ": 5.9,
+      "best": "2/32"
+    }
   },
   {
     "name": "Angkrish Raghuvanshi",
@@ -1917,7 +8035,33 @@
     "avg": 27.7,
     "sr": 151.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 68,
+    "look": "SHADES_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 16,
+      "r": 360,
+      "avg": 27.7,
+      "sr": 151.0,
+      "hs": "81",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 12,
+      "r": 256,
+      "avg": 29.1,
+      "sr": 132.9,
+      "hs": "99",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Nandre Burger",
@@ -1933,7 +8077,33 @@
     "avg": 4.0,
     "sr": 80.0,
     "wickets": 15,
-    "econ": 8.6
+    "econ": 8.6,
+    "jersey": 84,
+    "look": "CURLY_PACE",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 12,
+      "r": 8,
+      "avg": 4.0,
+      "sr": 80.0,
+      "hs": "6*",
+      "f50": "0/0",
+      "w": 15,
+      "econ": 8.6,
+      "best": "1/27"
+    },
+    "intl": {
+      "m": 9,
+      "r": 7,
+      "avg": 4.4,
+      "sr": 70.4,
+      "hs": "29",
+      "f50": "0/0",
+      "w": 12,
+      "econ": 6.7,
+      "best": "2/32"
+    }
   },
   {
     "name": "Sherfane Rutherford",
@@ -1949,7 +8119,33 @@
     "avg": 23.7,
     "sr": 147.2,
     "wickets": 1,
-    "econ": 9.0
+    "econ": 9.0,
+    "jersey": 63,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 21,
+      "r": 355,
+      "avg": 23.7,
+      "sr": 147.2,
+      "hs": "67",
+      "f50": "0/1",
+      "w": 1,
+      "econ": 9.0,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 15,
+      "r": 252,
+      "avg": 24.9,
+      "sr": 129.5,
+      "hs": "85",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Shahbaz Ahmed",
@@ -1965,7 +8161,33 @@
     "avg": 17.9,
     "sr": 121.0,
     "wickets": 21,
-    "econ": 9.1
+    "econ": 9.1,
+    "jersey": 53,
+    "look": "BEARD_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 55,
+      "r": 536,
+      "avg": 17.9,
+      "sr": 121.0,
+      "hs": "34*",
+      "f50": "0/2",
+      "w": 21,
+      "econ": 9.1,
+      "best": "2/27"
+    },
+    "intl": {
+      "m": 41,
+      "r": 381,
+      "avg": 18.8,
+      "sr": 106.5,
+      "hs": "52",
+      "f50": "0/1",
+      "w": 18,
+      "econ": 7.1,
+      "best": "2/31"
+    }
   },
   {
     "name": "Devdutt Padikkal",
@@ -1981,7 +8203,33 @@
     "avg": 25.9,
     "sr": 125.4,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 18,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 68,
+      "r": 1659,
+      "avg": 25.9,
+      "sr": 125.4,
+      "hs": "85*",
+      "f50": "0/6",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 51,
+      "r": 1182,
+      "avg": 27.2,
+      "sr": 110.4,
+      "hs": "103",
+      "f50": "0/4",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Lungi Ngidi",
@@ -1997,7 +8245,33 @@
     "avg": 7.5,
     "sr": 90.0,
     "wickets": 25,
-    "econ": 8.3
+    "econ": 8.3,
+    "jersey": 65,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 16,
+      "r": 15,
+      "avg": 7.5,
+      "sr": 90.0,
+      "hs": "11*",
+      "f50": "0/0",
+      "w": 25,
+      "econ": 8.3,
+      "best": "2/26"
+    },
+    "intl": {
+      "m": 12,
+      "r": 13,
+      "avg": 8.2,
+      "sr": 79.2,
+      "hs": "30",
+      "f50": "0/0",
+      "w": 21,
+      "econ": 6.5,
+      "best": "2/31"
+    }
   },
   {
     "name": "Vaibhav Arora",
@@ -2013,7 +8287,33 @@
     "avg": 4.0,
     "sr": 78.0,
     "wickets": 22,
-    "econ": 9.0
+    "econ": 9.0,
+    "jersey": 75,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 22,
+      "r": 12,
+      "avg": 4.0,
+      "sr": 78.0,
+      "hs": "6*",
+      "f50": "0/0",
+      "w": 22,
+      "econ": 9.0,
+      "best": "2/27"
+    },
+    "intl": {
+      "m": 16,
+      "r": 10,
+      "avg": 4.4,
+      "sr": 68.6,
+      "hs": "29",
+      "f50": "0/0",
+      "w": 18,
+      "econ": 7.0,
+      "best": "2/31"
+    }
   },
   {
     "name": "Akeal Hosein",
@@ -2029,7 +8329,33 @@
     "avg": 15.8,
     "sr": 122.0,
     "wickets": 16,
-    "econ": 7.5
+    "econ": 7.5,
+    "jersey": 58,
+    "look": "PACE_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 15,
+      "r": 95,
+      "avg": 15.8,
+      "sr": 122.0,
+      "hs": "23*",
+      "f50": "0/0",
+      "w": 16,
+      "econ": 7.5,
+      "best": "1/27"
+    },
+    "intl": {
+      "m": 11,
+      "r": 85,
+      "avg": 17.4,
+      "sr": 107.4,
+      "hs": "43",
+      "f50": "0/0",
+      "w": 13,
+      "econ": 5.9,
+      "best": "2/32"
+    }
   },
   {
     "name": "Harpreet Brar",
@@ -2045,7 +8371,33 @@
     "avg": 19.3,
     "sr": 124.0,
     "wickets": 25,
-    "econ": 7.8
+    "econ": 7.8,
+    "jersey": 95,
+    "look": "TURBAN",
+    "legend": false,
+    "ipl": {
+      "m": 41,
+      "r": 212,
+      "avg": 19.3,
+      "sr": 124.0,
+      "hs": "29*",
+      "f50": "0/0",
+      "w": 25,
+      "econ": 7.8,
+      "best": "3/19"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "category": "CURRENT"
   },
   {
     "name": "Jamie Overton",
@@ -2061,7 +8413,33 @@
     "avg": 22.0,
     "sr": 151.0,
     "wickets": 19,
-    "econ": 8.7
+    "econ": 8.7,
+    "jersey": 7,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 18,
+      "r": 220,
+      "avg": 22.0,
+      "sr": 151.0,
+      "hs": "40",
+      "f50": "0/0",
+      "w": 19,
+      "econ": 8.7,
+      "best": "2/27"
+    },
+    "intl": {
+      "m": 13,
+      "r": 156,
+      "avg": 23.1,
+      "sr": 132.9,
+      "hs": "58",
+      "f50": "0/0",
+      "w": 16,
+      "econ": 6.8,
+      "best": "2/32"
+    }
   },
   {
     "name": "Kamindu Mendis",
@@ -2077,7 +8455,33 @@
     "avg": 28.0,
     "sr": 138.0,
     "wickets": 9,
-    "econ": 7.6
+    "econ": 7.6,
+    "jersey": 93,
+    "look": "SHADES_SPIKE",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 14,
+      "r": 280,
+      "avg": 28.0,
+      "sr": 138.0,
+      "hs": "59",
+      "f50": "0/1",
+      "w": 9,
+      "econ": 7.6,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 10,
+      "r": 199,
+      "avg": 29.4,
+      "sr": 121.4,
+      "hs": "77",
+      "f50": "0/0",
+      "w": 7,
+      "econ": 5.9,
+      "best": "2/32"
+    }
   },
   {
     "name": "Prithvi Shaw",
@@ -2093,7 +8497,33 @@
     "avg": 23.9,
     "sr": 147.5,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 14,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 79,
+      "r": 1892,
+      "avg": 23.9,
+      "sr": 147.5,
+      "hs": "84*",
+      "f50": "0/7",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 59,
+      "r": 1348,
+      "avg": 25.1,
+      "sr": 129.8,
+      "hs": "102",
+      "f50": "1/5",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Rahul Tripathi",
@@ -2109,7 +8539,33 @@
     "avg": 26.9,
     "sr": 139.3,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 20,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 95,
+      "r": 2236,
+      "avg": 26.9,
+      "sr": 139.3,
+      "hs": "83*",
+      "f50": "0/9",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 71,
+      "r": 1593,
+      "avg": 28.2,
+      "sr": 122.6,
+      "hs": "101",
+      "f50": "1/6",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Auqib Nabi",
@@ -2125,7 +8581,33 @@
     "avg": 11.2,
     "sr": 122.0,
     "wickets": 16,
-    "econ": 7.9
+    "econ": 7.9,
+    "jersey": 36,
+    "look": "PACE_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 12,
+      "r": 45,
+      "avg": 11.2,
+      "sr": 122.0,
+      "hs": "16*",
+      "f50": "0/0",
+      "w": 16,
+      "econ": 7.9,
+      "best": "1/27"
+    },
+    "intl": {
+      "m": 9,
+      "r": 40,
+      "avg": 12.3,
+      "sr": 107.4,
+      "hs": "37",
+      "f50": "0/0",
+      "w": 13,
+      "econ": 6.2,
+      "best": "2/32"
+    }
   },
   {
     "name": "Ben Dwarshuis",
@@ -2141,7 +8623,33 @@
     "avg": 15.8,
     "sr": 134.0,
     "wickets": 22,
-    "econ": 8.4
+    "econ": 8.4,
+    "jersey": 3,
+    "look": "CURLY_PACE",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 18,
+      "r": 95,
+      "avg": 15.8,
+      "sr": 134.0,
+      "hs": "23*",
+      "f50": "0/0",
+      "w": 22,
+      "econ": 8.4,
+      "best": "2/27"
+    },
+    "intl": {
+      "m": 13,
+      "r": 85,
+      "avg": 17.4,
+      "sr": 117.9,
+      "hs": "41",
+      "f50": "0/0",
+      "w": 18,
+      "econ": 6.6,
+      "best": "2/31"
+    }
   },
   {
     "name": "Mitchell Owen",
@@ -2157,7 +8665,33 @@
     "avg": 27.7,
     "sr": 169.0,
     "wickets": 10,
-    "econ": 8.8
+    "econ": 8.8,
+    "jersey": 96,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 16,
+      "r": 360,
+      "avg": 27.7,
+      "sr": 169.0,
+      "hs": "66",
+      "f50": "0/1",
+      "w": 10,
+      "econ": 8.8,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 12,
+      "r": 256,
+      "avg": 29.1,
+      "sr": 148.7,
+      "hs": "84",
+      "f50": "0/0",
+      "w": 8,
+      "econ": 6.9,
+      "best": "2/32"
+    }
   },
   {
     "name": "Suyash Sharma",
@@ -2173,7 +8707,33 @@
     "avg": 3.0,
     "sr": 75.0,
     "wickets": 19,
-    "econ": 8.3
+    "econ": 8.3,
+    "jersey": 13,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 20,
+      "r": 6,
+      "avg": 3.0,
+      "sr": 75.0,
+      "hs": "6*",
+      "f50": "0/0",
+      "w": 19,
+      "econ": 8.3,
+      "best": "2/27"
+    },
+    "intl": {
+      "m": 15,
+      "r": 5,
+      "avg": 3.3,
+      "sr": 68.0,
+      "hs": "28",
+      "f50": "0/0",
+      "w": 16,
+      "econ": 6.5,
+      "best": "2/32"
+    }
   },
   {
     "name": "Kyle Jamieson",
@@ -2189,7 +8749,33 @@
     "avg": 15.0,
     "sr": 125.0,
     "wickets": 12,
-    "econ": 9.1
+    "econ": 9.1,
+    "jersey": 96,
+    "look": "CURLY_PACE",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 12,
+      "r": 75,
+      "avg": 15.0,
+      "sr": 125.0,
+      "hs": "22*",
+      "f50": "0/0",
+      "w": 12,
+      "econ": 9.1,
+      "best": "1/27"
+    },
+    "intl": {
+      "m": 9,
+      "r": 67,
+      "avg": 16.5,
+      "sr": 110.0,
+      "hs": "43",
+      "f50": "0/0",
+      "w": 10,
+      "econ": 7.1,
+      "best": "2/32"
+    }
   },
   {
     "name": "Jaydev Unadkat",
@@ -2205,7 +8791,33 @@
     "avg": 11.1,
     "sr": 118.0,
     "wickets": 99,
-    "econ": 8.9
+    "econ": 8.9,
+    "jersey": 95,
+    "look": "CURLY_PACE",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 105,
+      "r": 188,
+      "avg": 11.1,
+      "sr": 118.0,
+      "hs": "14",
+      "f50": "0/0",
+      "w": 99,
+      "econ": 8.9,
+      "best": "5/20"
+    },
+    "intl": {
+      "m": 78,
+      "r": 169,
+      "avg": 12.2,
+      "sr": 103.8,
+      "hs": "32",
+      "f50": "0/0",
+      "w": 85,
+      "econ": 6.9,
+      "best": "5/28"
+    }
   },
   {
     "name": "Nuwan Thushara",
@@ -2221,7 +8833,33 @@
     "avg": 5.0,
     "sr": 80.0,
     "wickets": 14,
-    "econ": 8.9
+    "econ": 8.9,
+    "jersey": 28,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 12,
+      "r": 10,
+      "avg": 5.0,
+      "sr": 80.0,
+      "hs": "7*",
+      "f50": "0/0",
+      "w": 14,
+      "econ": 8.9,
+      "best": "1/27"
+    },
+    "intl": {
+      "m": 9,
+      "r": 9,
+      "avg": 5.5,
+      "sr": 70.4,
+      "hs": "30",
+      "f50": "0/0",
+      "w": 12,
+      "econ": 6.9,
+      "best": "2/32"
+    }
   },
   {
     "name": "Tim Seifert",
@@ -2237,7 +8875,33 @@
     "avg": 24.2,
     "sr": 142.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 83,
+    "look": "HELMET_KEEP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 14,
+      "r": 290,
+      "avg": 24.2,
+      "sr": 142.0,
+      "hs": "76",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 10,
+      "r": 206,
+      "avg": 25.4,
+      "sr": 125.0,
+      "hs": "94",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Akash Deep",
@@ -2253,7 +8917,33 @@
     "avg": 9.3,
     "sr": 120.0,
     "wickets": 11,
-    "econ": 9.4
+    "econ": 9.4,
+    "jersey": 30,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 12,
+      "r": 28,
+      "avg": 9.3,
+      "sr": 120.0,
+      "hs": "13*",
+      "f50": "0/0",
+      "w": 11,
+      "econ": 9.4,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 9,
+      "r": 25,
+      "avg": 10.2,
+      "sr": 105.6,
+      "hs": "33",
+      "f50": "0/0",
+      "w": 9,
+      "econ": 7.3,
+      "best": "2/32"
+    }
   },
   {
     "name": "Xavier Bartlett",
@@ -2269,7 +8959,33 @@
     "avg": 12.0,
     "sr": 125.0,
     "wickets": 18,
-    "econ": 8.1
+    "econ": 8.1,
+    "jersey": 35,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 14,
+      "r": 48,
+      "avg": 12.0,
+      "sr": 125.0,
+      "hs": "18*",
+      "f50": "0/0",
+      "w": 18,
+      "econ": 8.1,
+      "best": "2/27"
+    },
+    "intl": {
+      "m": 10,
+      "r": 43,
+      "avg": 13.2,
+      "sr": 110.0,
+      "hs": "36",
+      "f50": "0/0",
+      "w": 15,
+      "econ": 6.3,
+      "best": "2/32"
+    }
   },
   {
     "name": "Ishant Sharma",
@@ -2285,7 +9001,33 @@
     "avg": 9.5,
     "sr": 92.0,
     "wickets": 92,
-    "econ": 8.2
+    "econ": 8.2,
+    "jersey": 88,
+    "look": "CURLY_PACE",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 110,
+      "r": 57,
+      "avg": 9.5,
+      "sr": 92.0,
+      "hs": "14*",
+      "f50": "0/0",
+      "w": 92,
+      "econ": 8.2,
+      "best": "5/21"
+    },
+    "intl": {
+      "m": 82,
+      "r": 51,
+      "avg": 10.5,
+      "sr": 81.0,
+      "hs": "29",
+      "f50": "0/0",
+      "w": 79,
+      "econ": 6.4,
+      "best": "5/28"
+    }
   },
   {
     "name": "Matthew Breetzke",
@@ -2301,7 +9043,33 @@
     "avg": 28.8,
     "sr": 144.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 39,
+    "look": "SHADES_KEEP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 14,
+      "r": 345,
+      "avg": 28.8,
+      "sr": 144.0,
+      "hs": "86",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 10,
+      "r": 245,
+      "avg": 30.2,
+      "sr": 126.7,
+      "hs": "104",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Reece Topley",
@@ -2317,7 +9085,33 @@
     "avg": 7.0,
     "sr": 95.0,
     "wickets": 11,
-    "econ": 9.2
+    "econ": 9.2,
+    "jersey": 87,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 10,
+      "r": 14,
+      "avg": 7.0,
+      "sr": 95.0,
+      "hs": "10*",
+      "f50": "0/0",
+      "w": 11,
+      "econ": 9.2,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 8,
+      "r": 12,
+      "avg": 7.7,
+      "sr": 83.6,
+      "hs": "31",
+      "f50": "0/0",
+      "w": 9,
+      "econ": 7.2,
+      "best": "2/32"
+    }
   },
   {
     "name": "Digvesh Rathi",
@@ -2333,7 +9127,33 @@
     "avg": 7.5,
     "sr": 95.0,
     "wickets": 18,
-    "econ": 7.9
+    "econ": 7.9,
+    "jersey": 87,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 14,
+      "r": 15,
+      "avg": 7.5,
+      "sr": 95.0,
+      "hs": "11*",
+      "f50": "0/0",
+      "w": 18,
+      "econ": 7.9,
+      "best": "2/27"
+    },
+    "intl": {
+      "m": 10,
+      "r": 13,
+      "avg": 8.2,
+      "sr": 83.6,
+      "hs": "30",
+      "f50": "0/0",
+      "w": 15,
+      "econ": 6.2,
+      "best": "2/32"
+    }
   },
   {
     "name": "Anshul Kamboj",
@@ -2349,7 +9169,33 @@
     "avg": 15.6,
     "sr": 128.0,
     "wickets": 15,
-    "econ": 8.4
+    "econ": 8.4,
+    "jersey": 84,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 14,
+      "r": 78,
+      "avg": 15.6,
+      "sr": 128.0,
+      "hs": "23",
+      "f50": "0/0",
+      "w": 15,
+      "econ": 8.4,
+      "best": "1/27"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Cooper Connolly",
@@ -2365,7 +9211,33 @@
     "avg": 24.5,
     "sr": 141.0,
     "wickets": 9,
-    "econ": 7.8
+    "econ": 7.8,
+    "jersey": 40,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 14,
+      "r": 245,
+      "avg": 24.5,
+      "sr": 141.0,
+      "hs": "53",
+      "f50": "0/1",
+      "w": 9,
+      "econ": 7.8,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 10,
+      "r": 174,
+      "avg": 25.7,
+      "sr": 124.1,
+      "hs": "71",
+      "f50": "0/0",
+      "w": 7,
+      "econ": 6.1,
+      "best": "2/32"
+    }
   },
   {
     "name": "Jack Edwards",
@@ -2381,7 +9253,33 @@
     "avg": 23.3,
     "sr": 140.0,
     "wickets": 13,
-    "econ": 8.4
+    "econ": 8.4,
+    "jersey": 57,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 14,
+      "r": 210,
+      "avg": 23.3,
+      "sr": 140.0,
+      "hs": "47",
+      "f50": "0/0",
+      "w": 13,
+      "econ": 8.4,
+      "best": "1/27"
+    },
+    "intl": {
+      "m": 10,
+      "r": 149,
+      "avg": 24.5,
+      "sr": 123.2,
+      "hs": "65",
+      "f50": "0/0",
+      "w": 11,
+      "econ": 6.6,
+      "best": "2/32"
+    }
   },
   {
     "name": "Jacob Duffy",
@@ -2397,7 +9295,33 @@
     "avg": 6.0,
     "sr": 92.0,
     "wickets": 16,
-    "econ": 8.3
+    "econ": 8.3,
+    "jersey": 52,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 14,
+      "r": 18,
+      "avg": 6.0,
+      "sr": 92.0,
+      "hs": "9*",
+      "f50": "0/0",
+      "w": 16,
+      "econ": 8.3,
+      "best": "1/27"
+    },
+    "intl": {
+      "m": 10,
+      "r": 16,
+      "avg": 6.6,
+      "sr": 81.0,
+      "hs": "31",
+      "f50": "0/0",
+      "w": 13,
+      "econ": 6.5,
+      "best": "2/32"
+    }
   },
   {
     "name": "Tom Banton",
@@ -2413,7 +9337,33 @@
     "avg": 22.3,
     "sr": 142.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 74,
+    "look": "SHADES_KEEP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 12,
+      "r": 245,
+      "avg": 22.3,
+      "sr": 142.0,
+      "hs": "76",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 9,
+      "r": 174,
+      "avg": 23.4,
+      "sr": 125.0,
+      "hs": "94",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Vijaykumar Vyshak",
@@ -2429,7 +9379,33 @@
     "avg": 7.3,
     "sr": 98.0,
     "wickets": 16,
-    "econ": 9.2
+    "econ": 9.2,
+    "jersey": 73,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 14,
+      "r": 22,
+      "avg": 7.3,
+      "sr": 98.0,
+      "hs": "10*",
+      "f50": "0/0",
+      "w": 16,
+      "econ": 9.2,
+      "best": "1/27"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Yash Thakur",
@@ -2445,7 +9421,33 @@
     "avg": 4.0,
     "sr": 80.0,
     "wickets": 24,
-    "econ": 9.5
+    "econ": 9.5,
+    "jersey": 91,
+    "look": "PACE_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 19,
+      "r": 12,
+      "avg": 4.0,
+      "sr": 80.0,
+      "hs": "6*",
+      "f50": "0/0",
+      "w": 24,
+      "econ": 9.5,
+      "best": "2/26"
+    },
+    "intl": {
+      "m": 14,
+      "r": 10,
+      "avg": 4.4,
+      "sr": 70.4,
+      "hs": "29",
+      "f50": "0/0",
+      "w": 20,
+      "econ": 7.4,
+      "best": "2/31"
+    }
   },
   {
     "name": "Kwena Maphaka",
@@ -2461,7 +9463,33 @@
     "avg": 3.0,
     "sr": 75.0,
     "wickets": 11,
-    "econ": 9.0
+    "econ": 9.0,
+    "jersey": 62,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 10,
+      "r": 6,
+      "avg": 3.0,
+      "sr": 75.0,
+      "hs": "6*",
+      "f50": "0/0",
+      "w": 11,
+      "econ": 9.0,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 8,
+      "r": 5,
+      "avg": 3.3,
+      "sr": 68.0,
+      "hs": "29",
+      "f50": "0/0",
+      "w": 9,
+      "econ": 7.0,
+      "best": "2/32"
+    }
   },
   {
     "name": "Akash Madhwal",
@@ -2477,7 +9505,33 @@
     "avg": 5.0,
     "sr": 85.0,
     "wickets": 19,
-    "econ": 9.4
+    "econ": 9.4,
+    "jersey": 59,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 16,
+      "r": 10,
+      "avg": 5.0,
+      "sr": 85.0,
+      "hs": "7*",
+      "f50": "0/0",
+      "w": 19,
+      "econ": 9.4,
+      "best": "2/27"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Eshan Malinga",
@@ -2493,7 +9547,33 @@
     "avg": 4.0,
     "sr": 80.0,
     "wickets": 12,
-    "econ": 8.4
+    "econ": 8.4,
+    "jersey": 61,
+    "look": "PACE_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 10,
+      "r": 8,
+      "avg": 4.0,
+      "sr": 80.0,
+      "hs": "6*",
+      "f50": "0/0",
+      "w": 12,
+      "econ": 8.4,
+      "best": "1/27"
+    },
+    "intl": {
+      "m": 8,
+      "r": 7,
+      "avg": 4.4,
+      "sr": 70.4,
+      "hs": "30",
+      "f50": "0/0",
+      "w": 10,
+      "econ": 6.6,
+      "best": "2/32"
+    }
   },
   {
     "name": "Donovan Ferreira",
@@ -2509,7 +9589,75 @@
     "avg": 24.0,
     "sr": 158.0,
     "wickets": 2,
-    "econ": 8.2
+    "econ": 8.2,
+    "jersey": 22,
+    "look": "BEARD_KEEP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 14,
+      "r": 240,
+      "avg": 24.0,
+      "sr": 158.0,
+      "hs": "67",
+      "f50": "0/1",
+      "w": 2,
+      "econ": 8.2,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 10,
+      "r": 171,
+      "avg": 25.2,
+      "sr": 139.0,
+      "hs": "85",
+      "f50": "0/0",
+      "w": 1,
+      "econ": 6.4,
+      "best": "2/32"
+    }
+  },
+  {
+    "name": "Mahedi Hasan",
+    "role": "AR",
+    "country": "Bangladesh",
+    "iplTeam": "SRH",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 75,
+    "price": 100,
+    "rating": 79,
+    "jersey": 55,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • Off-Spin Powerplay",
+    "matches": 66,
+    "runs": 540,
+    "avg": 15.8,
+    "sr": 108.0,
+    "wickets": 64,
+    "econ": 5.8,
+    "ipl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 66,
+      "r": 540,
+      "avg": 15.8,
+      "sr": 108.0,
+      "hs": "42",
+      "f50": "0/0",
+      "w": 64,
+      "econ": 5.8,
+      "best": "4/71"
+    }
   },
   {
     "name": "Corbin Bosch",
@@ -2525,7 +9673,33 @@
     "avg": 19.3,
     "sr": 141.0,
     "wickets": 11,
-    "econ": 8.4
+    "econ": 8.4,
+    "jersey": 66,
+    "look": "BEARD_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 12,
+      "r": 135,
+      "avg": 19.3,
+      "sr": 141.0,
+      "hs": "38",
+      "f50": "0/0",
+      "w": 11,
+      "econ": 8.4,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 9,
+      "r": 96,
+      "avg": 20.3,
+      "sr": 124.1,
+      "hs": "56",
+      "f50": "0/0",
+      "w": 9,
+      "econ": 6.6,
+      "best": "2/32"
+    }
   },
   {
     "name": "Manish Pandey",
@@ -2541,7 +9715,33 @@
     "avg": 29.2,
     "sr": 121.1,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 86,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 171,
+      "r": 3850,
+      "avg": 29.2,
+      "sr": 121.1,
+      "hs": "81*",
+      "f50": "0/16",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 128,
+      "r": 2743,
+      "avg": 30.7,
+      "sr": 106.6,
+      "hs": "99",
+      "f50": "2/10",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Umran Malik",
@@ -2557,7 +9757,33 @@
     "avg": 7.7,
     "sr": 92.0,
     "wickets": 29,
-    "econ": 9.4
+    "econ": 9.4,
+    "jersey": 72,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 26,
+      "r": 23,
+      "avg": 7.7,
+      "sr": 92.0,
+      "hs": "11*",
+      "f50": "0/0",
+      "w": 29,
+      "econ": 9.4,
+      "best": "2/26"
+    },
+    "intl": {
+      "m": 19,
+      "r": 20,
+      "avg": 8.5,
+      "sr": 81.0,
+      "hs": "30",
+      "f50": "0/0",
+      "w": 25,
+      "econ": 7.3,
+      "best": "3/31"
+    }
   },
   {
     "name": "Vipraj Nigam",
@@ -2573,7 +9799,33 @@
     "avg": 20.7,
     "sr": 156.0,
     "wickets": 13,
-    "econ": 8.3
+    "econ": 8.3,
+    "jersey": 78,
+    "look": "BEARD_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 14,
+      "r": 145,
+      "avg": 20.7,
+      "sr": 156.0,
+      "hs": "35",
+      "f50": "0/0",
+      "w": 13,
+      "econ": 8.3,
+      "best": "1/27"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Arshad Khan",
@@ -2589,7 +9841,33 @@
     "avg": 19.2,
     "sr": 145.0,
     "wickets": 11,
-    "econ": 9.2
+    "econ": 9.2,
+    "jersey": 44,
+    "look": "SHADES_SPIKE",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 14,
+      "r": 115,
+      "avg": 19.2,
+      "sr": 145.0,
+      "hs": "30",
+      "f50": "0/0",
+      "w": 11,
+      "econ": 9.2,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Ayush Mhatre",
@@ -2605,7 +9883,33 @@
     "avg": 28.2,
     "sr": 149.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 97,
+    "look": "SHADES_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 12,
+      "r": 310,
+      "avg": 28.2,
+      "sr": 149.0,
+      "hs": "89",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Lhuan-dre Pretorius",
@@ -2621,7 +9925,33 @@
     "avg": 28.2,
     "sr": 156.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 27,
+    "look": "BEARD_KEEP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 12,
+      "r": 310,
+      "avg": 28.2,
+      "sr": 156.0,
+      "hs": "89",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 9,
+      "r": 220,
+      "avg": 29.6,
+      "sr": 137.3,
+      "hs": "107",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Mukesh Choudhary",
@@ -2637,7 +9967,33 @@
     "avg": 4.0,
     "sr": 75.0,
     "wickets": 18,
-    "econ": 9.1
+    "econ": 9.1,
+    "jersey": 37,
+    "look": "PACE_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 16,
+      "r": 8,
+      "avg": 4.0,
+      "sr": 75.0,
+      "hs": "6*",
+      "f50": "0/0",
+      "w": 18,
+      "econ": 9.1,
+      "best": "2/27"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Jordan Cox",
@@ -2653,7 +10009,33 @@
     "avg": 27.3,
     "sr": 144.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 64,
+    "look": "HELMET_KEEP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 18,
+      "r": 410,
+      "avg": 27.3,
+      "sr": 144.0,
+      "hs": "81",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 13,
+      "r": 292,
+      "avg": 28.7,
+      "sr": 126.7,
+      "hs": "99",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Kuldeep Sen",
@@ -2669,7 +10051,33 @@
     "avg": 4.0,
     "sr": 80.0,
     "wickets": 16,
-    "econ": 9.2
+    "econ": 9.2,
+    "jersey": 71,
+    "look": "PACE_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 14,
+      "r": 8,
+      "avg": 4.0,
+      "sr": 80.0,
+      "hs": "6*",
+      "f50": "0/0",
+      "w": 16,
+      "econ": 9.2,
+      "best": "1/27"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Luke Wood",
@@ -2685,7 +10093,33 @@
     "avg": 8.0,
     "sr": 110.0,
     "wickets": 13,
-    "econ": 8.8
+    "econ": 8.8,
+    "jersey": 67,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 12,
+      "r": 24,
+      "avg": 8.0,
+      "sr": 110.0,
+      "hs": "12*",
+      "f50": "0/0",
+      "w": 13,
+      "econ": 8.8,
+      "best": "1/27"
+    },
+    "intl": {
+      "m": 9,
+      "r": 21,
+      "avg": 8.8,
+      "sr": 96.8,
+      "hs": "32",
+      "f50": "0/0",
+      "w": 11,
+      "econ": 6.9,
+      "best": "2/32"
+    }
   },
   {
     "name": "Mayank Markande",
@@ -2701,7 +10135,33 @@
     "avg": 8.7,
     "sr": 98.0,
     "wickets": 37,
-    "econ": 8.5
+    "econ": 8.5,
+    "jersey": 87,
+    "look": "PACE_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 37,
+      "r": 52,
+      "avg": 8.7,
+      "sr": 98.0,
+      "hs": "13*",
+      "f50": "0/0",
+      "w": 37,
+      "econ": 8.5,
+      "best": "3/25"
+    },
+    "intl": {
+      "m": 27,
+      "r": 46,
+      "avg": 9.6,
+      "sr": 86.2,
+      "hs": "31",
+      "f50": "0/0",
+      "w": 31,
+      "econ": 6.6,
+      "best": "3/31"
+    }
   },
   {
     "name": "Karun Nair",
@@ -2717,7 +10177,33 @@
     "avg": 24.7,
     "sr": 130.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 67,
+    "look": "SHADES_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 80,
+      "r": 1580,
+      "avg": 24.7,
+      "sr": 130.0,
+      "hs": "74*",
+      "f50": "0/6",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 60,
+      "r": 1125,
+      "avg": 25.9,
+      "sr": 114.4,
+      "hs": "92",
+      "f50": "0/4",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Mangesh Yadav",
@@ -2733,7 +10219,33 @@
     "avg": 6.0,
     "sr": 90.0,
     "wickets": 12,
-    "econ": 8.4
+    "econ": 8.4,
+    "jersey": 77,
+    "look": "PACE_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 10,
+      "r": 12,
+      "avg": 6.0,
+      "sr": 90.0,
+      "hs": "9*",
+      "f50": "0/0",
+      "w": 12,
+      "econ": 8.4,
+      "best": "1/27"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Shreyas Gopal",
@@ -2749,7 +10261,33 @@
     "avg": 13.2,
     "sr": 108.0,
     "wickets": 52,
-    "econ": 8.1
+    "econ": 8.1,
+    "jersey": 6,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 52,
+      "r": 185,
+      "avg": 13.2,
+      "sr": 108.0,
+      "hs": "18",
+      "f50": "0/0",
+      "w": 52,
+      "econ": 8.1,
+      "best": "3/24"
+    },
+    "intl": {
+      "m": 39,
+      "r": 166,
+      "avg": 14.5,
+      "sr": 95.0,
+      "hs": "36",
+      "f50": "0/0",
+      "w": 44,
+      "econ": 6.3,
+      "best": "4/30"
+    }
   },
   {
     "name": "Urvil Patel",
@@ -2765,7 +10303,33 @@
     "avg": 27.1,
     "sr": 161.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 95,
+    "look": "HELMET_KEEP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 15,
+      "r": 380,
+      "avg": 27.1,
+      "sr": 161.0,
+      "hs": "88",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Sameer Rizvi",
@@ -2781,7 +10345,33 @@
     "avg": 21.7,
     "sr": 146.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 6,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 14,
+      "r": 195,
+      "avg": 21.7,
+      "sr": 146.0,
+      "hs": "59",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Shubham Dubey",
@@ -2797,7 +10387,33 @@
     "avg": 23.3,
     "sr": 155.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 86,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 14,
+      "r": 210,
+      "avg": 23.3,
+      "sr": 155.0,
+      "hs": "62",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "M Siddharth",
@@ -2813,7 +10429,33 @@
     "avg": 5.0,
     "sr": 80.0,
     "wickets": 11,
-    "econ": 7.6
+    "econ": 7.6,
+    "jersey": 63,
+    "look": "PACE_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 12,
+      "r": 10,
+      "avg": 5.0,
+      "sr": 80.0,
+      "hs": "7*",
+      "f50": "0/0",
+      "w": 11,
+      "econ": 7.6,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Shivam Mavi",
@@ -2829,7 +10471,33 @@
     "avg": 7.3,
     "sr": 105.0,
     "wickets": 30,
-    "econ": 8.7
+    "econ": 8.7,
+    "jersey": 76,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 32,
+      "r": 51,
+      "avg": 7.3,
+      "sr": 105.0,
+      "hs": "10*",
+      "f50": "0/0",
+      "w": 30,
+      "econ": 8.7,
+      "best": "2/26"
+    },
+    "intl": {
+      "m": 24,
+      "r": 45,
+      "avg": 8.0,
+      "sr": 92.4,
+      "hs": "31",
+      "f50": "0/0",
+      "w": 25,
+      "econ": 6.8,
+      "best": "3/31"
+    }
   },
   {
     "name": "Zeeshan Ansari",
@@ -2845,7 +10513,33 @@
     "avg": 6.0,
     "sr": 95.0,
     "wickets": 14,
-    "econ": 8.1
+    "econ": 8.1,
+    "jersey": 96,
+    "look": "PACE_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 12,
+      "r": 18,
+      "avg": 6.0,
+      "sr": 95.0,
+      "hs": "9*",
+      "f50": "0/0",
+      "w": 14,
+      "econ": 8.1,
+      "best": "1/27"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Aniket Verma",
@@ -2861,7 +10555,33 @@
     "avg": 26.2,
     "sr": 164.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 77,
+    "look": "SHADES_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 14,
+      "r": 315,
+      "avg": 26.2,
+      "sr": 164.0,
+      "hs": "81",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Suryansh Shedge",
@@ -2877,7 +10597,33 @@
     "avg": 25.6,
     "sr": 166.0,
     "wickets": 8,
-    "econ": 8.7
+    "econ": 8.7,
+    "jersey": 31,
+    "look": "SHADES_SPIKE",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 12,
+      "r": 205,
+      "avg": 25.6,
+      "sr": 166.0,
+      "hs": "52",
+      "f50": "0/0",
+      "w": 8,
+      "econ": 8.7,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Tejasvi Singh",
@@ -2893,7 +10639,33 @@
     "avg": 26.9,
     "sr": 145.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 3,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 10,
+      "r": 215,
+      "avg": 26.9,
+      "sr": 145.0,
+      "hs": "78",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Mukul Choudhary",
@@ -2909,7 +10681,33 @@
     "avg": 24.4,
     "sr": 145.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 39,
+    "look": "BEARD_KEEP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 10,
+      "r": 220,
+      "avg": 24.4,
+      "sr": 145.0,
+      "hs": "80",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Gurnoor Brar",
@@ -2925,7 +10723,33 @@
     "avg": 6.0,
     "sr": 90.0,
     "wickets": 10,
-    "econ": 8.7
+    "econ": 8.7,
+    "jersey": 8,
+    "look": "CURLY_PACE",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 10,
+      "r": 12,
+      "avg": 6.0,
+      "sr": 90.0,
+      "hs": "9*",
+      "f50": "0/0",
+      "w": 10,
+      "econ": 8.7,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Naman Tiwari",
@@ -2941,7 +10765,33 @@
     "avg": 4.0,
     "sr": 80.0,
     "wickets": 13,
-    "econ": 8.1
+    "econ": 8.1,
+    "jersey": 81,
+    "look": "CURLY_PACE",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 10,
+      "r": 8,
+      "avg": 4.0,
+      "sr": 80.0,
+      "hs": "6*",
+      "f50": "0/0",
+      "w": 13,
+      "econ": 8.1,
+      "best": "1/27"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Vishnu Vinod",
@@ -2957,7 +10807,33 @@
     "avg": 20.6,
     "sr": 142.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 18,
+    "look": "BEARD_KEEP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 10,
+      "r": 165,
+      "avg": 20.6,
+      "sr": 142.0,
+      "hs": "66",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Robin Minz",
@@ -2973,7 +10849,33 @@
     "avg": 23.3,
     "sr": 154.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 80,
+    "look": "HELMET_KEEP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 10,
+      "r": 210,
+      "avg": 23.3,
+      "sr": 154.0,
+      "hs": "77",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Swapnil Singh",
@@ -2989,7 +10891,33 @@
     "avg": 15.6,
     "sr": 136.0,
     "wickets": 10,
-    "econ": 8.2
+    "econ": 8.2,
+    "jersey": 11,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 15,
+      "r": 78,
+      "avg": 15.6,
+      "sr": 136.0,
+      "hs": "23",
+      "f50": "0/0",
+      "w": 10,
+      "econ": 8.2,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Anukul Roy",
@@ -3005,7 +10933,33 @@
     "avg": 15.0,
     "sr": 129.0,
     "wickets": 8,
-    "econ": 8.1
+    "econ": 8.1,
+    "jersey": 1,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 14,
+      "r": 75,
+      "avg": 15.0,
+      "sr": 129.0,
+      "hs": "23",
+      "f50": "0/0",
+      "w": 8,
+      "econ": 8.1,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Yudhvir Singh",
@@ -3021,7 +10975,33 @@
     "avg": 13.7,
     "sr": 138.0,
     "wickets": 9,
-    "econ": 9.0
+    "econ": 9.0,
+    "jersey": 24,
+    "look": "BEARD_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 10,
+      "r": 55,
+      "avg": 13.7,
+      "sr": 138.0,
+      "hs": "23",
+      "f50": "0/0",
+      "w": 9,
+      "econ": 9.0,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Anuj Rawat",
@@ -3037,7 +11017,33 @@
     "avg": 19.9,
     "sr": 127.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 69,
+    "look": "BEARD_KEEP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 24,
+      "r": 318,
+      "avg": 19.9,
+      "sr": 127.0,
+      "hs": "58",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 18,
+      "r": 226,
+      "avg": 20.9,
+      "sr": 111.8,
+      "hs": "76",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Ashwani Kumar",
@@ -3053,7 +11059,33 @@
     "avg": 5.0,
     "sr": 85.0,
     "wickets": 11,
-    "econ": 8.6
+    "econ": 8.6,
+    "jersey": 96,
+    "look": "CURLY_PACE",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 10,
+      "r": 10,
+      "avg": 5.0,
+      "sr": 85.0,
+      "hs": "7*",
+      "f50": "0/0",
+      "w": 11,
+      "econ": 8.6,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Harsh Dubey",
@@ -3069,7 +11101,33 @@
     "avg": 20.0,
     "sr": 132.0,
     "wickets": 14,
-    "econ": 7.4
+    "econ": 7.4,
+    "jersey": 70,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 12,
+      "r": 140,
+      "avg": 20.0,
+      "sr": 132.0,
+      "hs": "39",
+      "f50": "0/0",
+      "w": 14,
+      "econ": 7.4,
+      "best": "1/27"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Kartik Tyagi",
@@ -3085,7 +11143,33 @@
     "avg": 4.7,
     "sr": 82.0,
     "wickets": 16,
-    "econ": 9.3
+    "econ": 9.3,
+    "jersey": 90,
+    "look": "PACE_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 20,
+      "r": 14,
+      "avg": 4.7,
+      "sr": 82.0,
+      "hs": "7*",
+      "f50": "0/0",
+      "w": 16,
+      "econ": 9.3,
+      "best": "1/27"
+    },
+    "intl": {
+      "m": 15,
+      "r": 12,
+      "avg": 5.2,
+      "sr": 72.2,
+      "hs": "29",
+      "f50": "0/0",
+      "w": 13,
+      "econ": 7.3,
+      "best": "2/32"
+    }
   },
   {
     "name": "Prince Yadav",
@@ -3101,7 +11185,33 @@
     "avg": 6.0,
     "sr": 90.0,
     "wickets": 11,
-    "econ": 8.5
+    "econ": 8.5,
+    "jersey": 76,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 10,
+      "r": 12,
+      "avg": 6.0,
+      "sr": 90.0,
+      "hs": "9*",
+      "f50": "0/0",
+      "w": 11,
+      "econ": 8.5,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Akshat Raghuwanshi",
@@ -3117,7 +11227,33 @@
     "avg": 26.1,
     "sr": 141.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 44,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 10,
+      "r": 235,
+      "avg": 26.1,
+      "sr": 141.0,
+      "hs": "83",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Gurjapneet Singh",
@@ -3133,7 +11269,33 @@
     "avg": 5.0,
     "sr": 90.0,
     "wickets": 9,
-    "econ": 8.2
+    "econ": 8.2,
+    "jersey": 14,
+    "look": "TURBAN",
+    "legend": false,
+    "ipl": {
+      "m": 8,
+      "r": 10,
+      "avg": 5.0,
+      "sr": 90.0,
+      "hs": "6",
+      "f50": "0/0",
+      "w": 9,
+      "econ": 8.2,
+      "best": "2/18"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "category": "CURRENT"
   },
   {
     "name": "Salil Arora",
@@ -3149,7 +11311,33 @@
     "avg": 25.6,
     "sr": 146.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 65,
+    "look": "SHADES_KEEP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 10,
+      "r": 205,
+      "avg": 25.6,
+      "sr": 146.0,
+      "hs": "76",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Kumar Kushagra",
@@ -3165,7 +11353,33 @@
     "avg": 20.6,
     "sr": 136.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 9,
+    "look": "SHADES_KEEP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 10,
+      "r": 165,
+      "avg": 20.6,
+      "sr": 136.0,
+      "hs": "66",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Arjun Tendulkar",
@@ -3181,7 +11395,33 @@
     "avg": 11.0,
     "sr": 122.0,
     "wickets": 6,
-    "econ": 9.1
+    "econ": 9.1,
+    "jersey": 28,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 8,
+      "r": 22,
+      "avg": 11.0,
+      "sr": 122.0,
+      "hs": "15",
+      "f50": "0/0",
+      "w": 6,
+      "econ": 9.1,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Manav Suthar",
@@ -3197,7 +11437,33 @@
     "avg": 16.2,
     "sr": 122.0,
     "wickets": 10,
-    "econ": 7.8
+    "econ": 7.8,
+    "jersey": 96,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 10,
+      "r": 65,
+      "avg": 16.2,
+      "sr": 122.0,
+      "hs": "26",
+      "f50": "0/0",
+      "w": 10,
+      "econ": 7.8,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Musheer Khan",
@@ -3213,7 +11479,33 @@
     "avg": 23.7,
     "sr": 134.0,
     "wickets": 7,
-    "econ": 7.6
+    "econ": 7.6,
+    "jersey": 81,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 10,
+      "r": 190,
+      "avg": 23.7,
+      "sr": 134.0,
+      "hs": "57",
+      "f50": "0/0",
+      "w": 7,
+      "econ": 7.6,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Nishant Sindhu",
@@ -3229,7 +11521,33 @@
     "avg": 22.1,
     "sr": 131.0,
     "wickets": 8,
-    "econ": 7.9
+    "econ": 7.9,
+    "jersey": 19,
+    "look": "BEARD_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 10,
+      "r": 155,
+      "avg": 22.1,
+      "sr": 131.0,
+      "hs": "48",
+      "f50": "0/0",
+      "w": 8,
+      "econ": 7.9,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Shaik Rasheed",
@@ -3245,7 +11563,33 @@
     "avg": 24.5,
     "sr": 131.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 65,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 12,
+      "r": 245,
+      "avg": 24.5,
+      "sr": 131.0,
+      "hs": "76",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Smaran Ravichandran",
@@ -3261,7 +11605,33 @@
     "avg": 28.7,
     "sr": 138.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 33,
+    "look": "SHADES_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 10,
+      "r": 230,
+      "avg": 28.7,
+      "sr": 138.0,
+      "hs": "82",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Vicky Ostwal",
@@ -3277,7 +11647,33 @@
     "avg": 17.0,
     "sr": 124.0,
     "wickets": 11,
-    "econ": 7.6
+    "econ": 7.6,
+    "jersey": 21,
+    "look": "BEARD_BAND",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 10,
+      "r": 85,
+      "avg": 17.0,
+      "sr": 124.0,
+      "hs": "31",
+      "f50": "0/0",
+      "w": 11,
+      "econ": 7.6,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Vansh Bedi",
@@ -3293,7 +11689,33 @@
     "avg": 25.0,
     "sr": 146.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 44,
+    "look": "HELMET_KEEP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 9,
+      "r": 175,
+      "avg": 25.0,
+      "sr": 146.0,
+      "hs": "68",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Abhinandan Singh",
@@ -3309,7 +11731,33 @@
     "avg": 4.5,
     "sr": 85.0,
     "wickets": 9,
-    "econ": 8.5
+    "econ": 8.5,
+    "jersey": 79,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 8,
+      "r": 9,
+      "avg": 4.5,
+      "sr": 85.0,
+      "hs": "6*",
+      "f50": "0/0",
+      "w": 9,
+      "econ": 8.5,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Danish Malewar",
@@ -3325,7 +11773,33 @@
     "avg": 24.4,
     "sr": 132.0,
     "wickets": 0,
-    "econ": 0.0
+    "econ": 0.0,
+    "jersey": 84,
+    "look": "BEARD_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 8,
+      "r": 195,
+      "avg": 24.4,
+      "sr": 132.0,
+      "hs": "73",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Kamlesh Nagarkoti",
@@ -3341,7 +11815,33 @@
     "avg": 7.3,
     "sr": 95.0,
     "wickets": 9,
-    "econ": 9.1
+    "econ": 9.1,
+    "jersey": 21,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 12,
+      "r": 22,
+      "avg": 7.3,
+      "sr": 95.0,
+      "hs": "10*",
+      "f50": "0/0",
+      "w": 9,
+      "econ": 9.1,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   },
   {
     "name": "Ramakrishna Ghosh",
@@ -3357,6 +11857,32 @@
     "avg": 20.0,
     "sr": 134.0,
     "wickets": 9,
-    "econ": 8.3
+    "econ": 8.3,
+    "jersey": 26,
+    "look": "CLASSIC_CAP",
+    "legend": false,
+    "category": "CURRENT",
+    "ipl": {
+      "m": 10,
+      "r": 120,
+      "avg": 20.0,
+      "sr": 134.0,
+      "hs": "40",
+      "f50": "0/0",
+      "w": 9,
+      "econ": 8.3,
+      "best": "1/28"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    }
   }
 ]
