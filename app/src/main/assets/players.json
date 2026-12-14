@@ -1,0 +1,1814 @@
+[
+  {
+    "name": "Academy Player 169",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Mayank Yadav",
+    "role": "BOWL",
+    "country": "India",
+    "base": 50
+  },
+  {
+    "name": "Academy Player 171",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 067",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 101",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 152",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Heinrich Klaasen",
+    "role": "WK",
+    "country": "Overseas",
+    "base": 100
+  },
+  {
+    "name": "Academy Player 031",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Prabhsimran Singh",
+    "role": "WK",
+    "country": "India",
+    "base": 100
+  },
+  {
+    "name": "Academy Player 189",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "David Miller",
+    "role": "BAT",
+    "country": "Overseas",
+    "base": 50
+  },
+  {
+    "name": "Academy Player 139",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 126",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 136",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 056",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 194",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Ruturaj Gaikwad",
+    "role": "BAT",
+    "country": "India",
+    "base": 200
+  },
+  {
+    "name": "Academy Player 016",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 060",
+    "role": "BAT",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 087",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Shimron Hetmyer",
+    "role": "BAT",
+    "country": "Overseas",
+    "base": 50
+  },
+  {
+    "name": "Academy Player 158",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Rohit Sharma",
+    "role": "BAT",
+    "country": "India",
+    "base": 150
+  },
+  {
+    "name": "Academy Player 104",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 098",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Liam Livingstone",
+    "role": "AR",
+    "country": "Overseas",
+    "base": 150
+  },
+  {
+    "name": "Academy Player 121",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 086",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 079",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 053",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 057",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Travis Head",
+    "role": "BAT",
+    "country": "Overseas",
+    "base": 100
+  },
+  {
+    "name": "Academy Player 163",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 179",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 159",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 182",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Phil Salt",
+    "role": "WK",
+    "country": "Overseas",
+    "base": 50
+  },
+  {
+    "name": "Rahmanullah Gurbaz",
+    "role": "WK",
+    "country": "Overseas",
+    "base": 75
+  },
+  {
+    "name": "Academy Player 118",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Matheesha Pathirana",
+    "role": "BOWL",
+    "country": "Overseas",
+    "base": 200
+  },
+  {
+    "name": "Academy Player 202",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 093",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 008",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Shardul Thakur",
+    "role": "AR",
+    "country": "India",
+    "base": 50
+  },
+  {
+    "name": "Academy Player 040",
+    "role": "BAT",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 176",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 048",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 208",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 187",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Nitish Kumar Reddy",
+    "role": "AR",
+    "country": "India",
+    "base": 100
+  },
+  {
+    "name": "Academy Player 108",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 156",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 014",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 172",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 024",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 043",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 145",
+    "role": "WK",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Shreyas Iyer",
+    "role": "BAT",
+    "country": "India",
+    "base": 150
+  },
+  {
+    "name": "Academy Player 191",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Rishabh Pant",
+    "role": "WK",
+    "country": "India",
+    "base": 150
+  },
+  {
+    "name": "Academy Player 091",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 012",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 185",
+    "role": "WK",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 009",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 062",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 022",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 177",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 029",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 141",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Jitesh Sharma",
+    "role": "WK",
+    "country": "India",
+    "base": 200
+  },
+  {
+    "name": "Varun Chakravarthy",
+    "role": "BOWL",
+    "country": "India",
+    "base": 150
+  },
+  {
+    "name": "Academy Player 015",
+    "role": "BOWL",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Washington Sundar",
+    "role": "AR",
+    "country": "India",
+    "base": 75
+  },
+  {
+    "name": "Academy Player 042",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Adam Zampa",
+    "role": "BOWL",
+    "country": "Overseas",
+    "base": 100
+  },
+  {
+    "name": "Academy Player 186",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Tilak Varma",
+    "role": "BAT",
+    "country": "India",
+    "base": 100
+  },
+  {
+    "name": "Sai Sudharsan",
+    "role": "BAT",
+    "country": "India",
+    "base": 50
+  },
+  {
+    "name": "Academy Player 134",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 065",
+    "role": "WK",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 146",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 068",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 181",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 063",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 180",
+    "role": "BAT",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 135",
+    "role": "BOWL",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 155",
+    "role": "BOWL",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 041",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Dhruv Jurel",
+    "role": "WK",
+    "country": "India",
+    "base": 150
+  },
+  {
+    "name": "Academy Player 199",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 210",
+    "role": "AR",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Ravi Bishnoi",
+    "role": "BOWL",
+    "country": "India",
+    "base": 100
+  },
+  {
+    "name": "Academy Player 089",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 178",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 149",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Noor Ahmad",
+    "role": "BOWL",
+    "country": "Overseas",
+    "base": 150
+  },
+  {
+    "name": "Glenn Maxwell",
+    "role": "AR",
+    "country": "Overseas",
+    "base": 100
+  },
+  {
+    "name": "Academy Player 070",
+    "role": "AR",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Lockie Ferguson",
+    "role": "BOWL",
+    "country": "Overseas",
+    "base": 100
+  },
+  {
+    "name": "Academy Player 154",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Wanindu Hasaranga",
+    "role": "BOWL",
+    "country": "Overseas",
+    "base": 50
+  },
+  {
+    "name": "Academy Player 033",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 005",
+    "role": "WK",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 128",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 110",
+    "role": "AR",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 120",
+    "role": "BAT",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Bhuvneshwar Kumar",
+    "role": "BOWL",
+    "country": "India",
+    "base": 75
+  },
+  {
+    "name": "Academy Player 109",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Jos Buttler",
+    "role": "WK",
+    "country": "Overseas",
+    "base": 75
+  },
+  {
+    "name": "Harry Brook",
+    "role": "BAT",
+    "country": "Overseas",
+    "base": 150
+  },
+  {
+    "name": "Deepak Chahar",
+    "role": "BOWL",
+    "country": "India",
+    "base": 150
+  },
+  {
+    "name": "Mohammed Shami",
+    "role": "BOWL",
+    "country": "India",
+    "base": 150
+  },
+  {
+    "name": "Rashid Khan",
+    "role": "BOWL",
+    "country": "Overseas",
+    "base": 200
+  },
+  {
+    "name": "Academy Player 206",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 077",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 160",
+    "role": "BAT",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 066",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 075",
+    "role": "BOWL",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 117",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 013",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 132",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 148",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 032",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Abhishek Sharma",
+    "role": "BAT",
+    "country": "India",
+    "base": 200
+  },
+  {
+    "name": "Academy Player 030",
+    "role": "AR",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Khaleel Ahmed",
+    "role": "BOWL",
+    "country": "India",
+    "base": 75
+  },
+  {
+    "name": "Academy Player 190",
+    "role": "AR",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 097",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 119",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Mohammed Siraj",
+    "role": "BOWL",
+    "country": "India",
+    "base": 100
+  },
+  {
+    "name": "Trent Boult",
+    "role": "BOWL",
+    "country": "Overseas",
+    "base": 50
+  },
+  {
+    "name": "Academy Player 090",
+    "role": "AR",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 137",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Suryakumar Yadav",
+    "role": "BAT",
+    "country": "India",
+    "base": 50
+  },
+  {
+    "name": "Academy Player 207",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Kagiso Rabada",
+    "role": "BOWL",
+    "country": "Overseas",
+    "base": 75
+  },
+  {
+    "name": "Academy Player 195",
+    "role": "BOWL",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 157",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 047",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 131",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 004",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 082",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Sunil Narine",
+    "role": "AR",
+    "country": "Overseas",
+    "base": 150
+  },
+  {
+    "name": "Academy Player 055",
+    "role": "BOWL",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Sandeep Sharma",
+    "role": "BOWL",
+    "country": "India",
+    "base": 100
+  },
+  {
+    "name": "KL Rahul",
+    "role": "WK",
+    "country": "India",
+    "base": 100
+  },
+  {
+    "name": "Academy Player 038",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Krunal Pandya",
+    "role": "AR",
+    "country": "India",
+    "base": 150
+  },
+  {
+    "name": "Academy Player 037",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 133",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Virat Kohli",
+    "role": "BAT",
+    "country": "India",
+    "base": 200
+  },
+  {
+    "name": "Academy Player 151",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 143",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 197",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Prasidh Krishna",
+    "role": "BOWL",
+    "country": "India",
+    "base": 150
+  },
+  {
+    "name": "Academy Player 140",
+    "role": "BAT",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Maheesh Theekshana",
+    "role": "BOWL",
+    "country": "Overseas",
+    "base": 75
+  },
+  {
+    "name": "Academy Player 113",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 096",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Ishan Kishan",
+    "role": "WK",
+    "country": "India",
+    "base": 50
+  },
+  {
+    "name": "Shubman Gill",
+    "role": "BAT",
+    "country": "India",
+    "base": 100
+  },
+  {
+    "name": "Academy Player 050",
+    "role": "AR",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Yuzvendra Chahal",
+    "role": "BOWL",
+    "country": "India",
+    "base": 200
+  },
+  {
+    "name": "Academy Player 173",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 196",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 162",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 129",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 165",
+    "role": "WK",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 112",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 061",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 017",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 168",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 069",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Hardik Pandya",
+    "role": "AR",
+    "country": "India",
+    "base": 200
+  },
+  {
+    "name": "Sanju Samson",
+    "role": "WK",
+    "country": "India",
+    "base": 75
+  },
+  {
+    "name": "Academy Player 209",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Aiden Markram",
+    "role": "BAT",
+    "country": "Overseas",
+    "base": 75
+  },
+  {
+    "name": "Academy Player 035",
+    "role": "BOWL",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 039",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 099",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 124",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 001",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 114",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 166",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 018",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 058",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 100",
+    "role": "BAT",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 046",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 052",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 170",
+    "role": "AR",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 164",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Harshal Patel",
+    "role": "BOWL",
+    "country": "India",
+    "base": 75
+  },
+  {
+    "name": "Quinton de Kock",
+    "role": "WK",
+    "country": "Overseas",
+    "base": 150
+  },
+  {
+    "name": "Academy Player 026",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 073",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 193",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 036",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 076",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 111",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 116",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 175",
+    "role": "BOWL",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 054",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Mitchell Marsh",
+    "role": "AR",
+    "country": "Overseas",
+    "base": 200
+  },
+  {
+    "name": "Academy Player 200",
+    "role": "BAT",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 142",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 011",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Pat Cummins",
+    "role": "BOWL",
+    "country": "Overseas",
+    "base": 150
+  },
+  {
+    "name": "Academy Player 115",
+    "role": "BOWL",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Rinku Singh",
+    "role": "BAT",
+    "country": "India",
+    "base": 75
+  },
+  {
+    "name": "Academy Player 161",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Nitish Rana",
+    "role": "BAT",
+    "country": "India",
+    "base": 50
+  },
+  {
+    "name": "Academy Player 107",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 105",
+    "role": "WK",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Anrich Nortje",
+    "role": "BOWL",
+    "country": "Overseas",
+    "base": 50
+  },
+  {
+    "name": "Academy Player 084",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Sam Curran",
+    "role": "AR",
+    "country": "Overseas",
+    "base": 100
+  },
+  {
+    "name": "Academy Player 183",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 174",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 072",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Mukesh Kumar",
+    "role": "BOWL",
+    "country": "India",
+    "base": 200
+  },
+  {
+    "name": "Academy Player 153",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 027",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 147",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Arshdeep Singh",
+    "role": "BOWL",
+    "country": "India",
+    "base": 75
+  },
+  {
+    "name": "Academy Player 095",
+    "role": "BOWL",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 045",
+    "role": "WK",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Shivam Dube",
+    "role": "AR",
+    "country": "India",
+    "base": 50
+  },
+  {
+    "name": "Academy Player 150",
+    "role": "AR",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 064",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Faf du Plessis",
+    "role": "BAT",
+    "country": "Overseas",
+    "base": 75
+  },
+  {
+    "name": "Academy Player 074",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 184",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 088",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Avesh Khan",
+    "role": "BOWL",
+    "country": "India",
+    "base": 50
+  },
+  {
+    "name": "Academy Player 080",
+    "role": "BAT",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Cameron Green",
+    "role": "AR",
+    "country": "Overseas",
+    "base": 50
+  },
+  {
+    "name": "Jofra Archer",
+    "role": "BOWL",
+    "country": "Overseas",
+    "base": 150
+  },
+  {
+    "name": "Academy Player 003",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Axar Patel",
+    "role": "AR",
+    "country": "India",
+    "base": 100
+  },
+  {
+    "name": "Academy Player 002",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 122",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 071",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 025",
+    "role": "WK",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 205",
+    "role": "WK",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 006",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "MS Dhoni",
+    "role": "WK",
+    "country": "India",
+    "base": 200
+  },
+  {
+    "name": "Academy Player 130",
+    "role": "AR",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Jasprit Bumrah",
+    "role": "BOWL",
+    "country": "India",
+    "base": 200
+  },
+  {
+    "name": "Academy Player 127",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Tim David",
+    "role": "BAT",
+    "country": "Overseas",
+    "base": 200
+  },
+  {
+    "name": "Umran Malik",
+    "role": "BOWL",
+    "country": "India",
+    "base": 200
+  },
+  {
+    "name": "Academy Player 106",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Romario Shepherd",
+    "role": "AR",
+    "country": "Overseas",
+    "base": 50
+  },
+  {
+    "name": "Academy Player 078",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Rajat Patidar",
+    "role": "BAT",
+    "country": "India",
+    "base": 150
+  },
+  {
+    "name": "Nicholas Pooran",
+    "role": "WK",
+    "country": "Overseas",
+    "base": 200
+  },
+  {
+    "name": "Academy Player 007",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 094",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 059",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Ravindra Jadeja",
+    "role": "AR",
+    "country": "India",
+    "base": 150
+  },
+  {
+    "name": "Academy Player 102",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Kuldeep Yadav",
+    "role": "BOWL",
+    "country": "India",
+    "base": 50
+  },
+  {
+    "name": "Academy Player 144",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Kane Williamson",
+    "role": "BAT",
+    "country": "Overseas",
+    "base": 100
+  },
+  {
+    "name": "Academy Player 044",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 085",
+    "role": "WK",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 092",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Andre Russell",
+    "role": "AR",
+    "country": "Overseas",
+    "base": 200
+  },
+  {
+    "name": "Academy Player 103",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 198",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 204",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 081",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 019",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Mitchell Starc",
+    "role": "BOWL",
+    "country": "Overseas",
+    "base": 200
+  },
+  {
+    "name": "Academy Player 192",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 083",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 201",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Josh Hazlewood",
+    "role": "BOWL",
+    "country": "Overseas",
+    "base": 100
+  },
+  {
+    "name": "Yashasvi Jaiswal",
+    "role": "BAT",
+    "country": "India",
+    "base": 75
+  },
+  {
+    "name": "Academy Player 051",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 138",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 021",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 123",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 203",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 010",
+    "role": "AR",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Rahul Tripathi",
+    "role": "BAT",
+    "country": "India",
+    "base": 75
+  },
+  {
+    "name": "Academy Player 167",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 028",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 020",
+    "role": "BAT",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Riyan Parag",
+    "role": "AR",
+    "country": "India",
+    "base": 75
+  },
+  {
+    "name": "Prithvi Shaw",
+    "role": "BAT",
+    "country": "India",
+    "base": 200
+  },
+  {
+    "name": "David Warner",
+    "role": "BAT",
+    "country": "Overseas",
+    "base": 150
+  },
+  {
+    "name": "Academy Player 125",
+    "role": "WK",
+    "country": "Overseas",
+    "base": 30
+  },
+  {
+    "name": "Venkatesh Iyer",
+    "role": "AR",
+    "country": "India",
+    "base": 200
+  },
+  {
+    "name": "Academy Player 188",
+    "role": "BAT",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Marcus Stoinis",
+    "role": "AR",
+    "country": "Overseas",
+    "base": 75
+  },
+  {
+    "name": "T Natarajan",
+    "role": "BOWL",
+    "country": "India",
+    "base": 100
+  },
+  {
+    "name": "Academy Player 023",
+    "role": "BOWL",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 034",
+    "role": "AR",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Academy Player 049",
+    "role": "WK",
+    "country": "India",
+    "base": 30
+  },
+  {
+    "name": "Devdutt Padikkal",
+    "role": "BAT",
+    "country": "India",
+    "base": 100
+  },
+  {
+    "name": "Moeen Ali",
+    "role": "AR",
+    "country": "Overseas",
+    "base": 75
+  }
+]
