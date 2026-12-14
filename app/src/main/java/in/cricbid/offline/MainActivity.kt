@@ -127,6 +127,10 @@ class MainActivity : Activity() {
         val outer = FrameLayout(this).apply {
             setBackgroundColor(UiTheme.BG_DEEP)
         }
+        outer.addView(
+            PremiumBackdropView(this),
+            FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+        )
         val scroll = ScrollView(this).apply {
             isFillViewport = true
             overScrollMode = View.OVER_SCROLL_ALWAYS
@@ -185,11 +189,11 @@ class MainActivity : Activity() {
         background = UiTheme.roundedCard(bgColor, Color.TRANSPARENT, 0, 20, this@MainActivity)
     }
 
-    private fun card(fill: Int = UiTheme.BG_CARD, stroke: Int = UiTheme.BORDER_SUBTLE, radiusDp: Int = 16): LinearLayout =
+    private fun card(fill: Int = UiTheme.BG_CARD, stroke: Int = UiTheme.BORDER_SUBTLE, radiusDp: Int = 18): LinearLayout =
         LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(14), dp(14), dp(14), dp(14))
-            background = UiTheme.roundedCard(fill, stroke, 1, radiusDp, this@MainActivity)
+            setPadding(dp(15), dp(15), dp(15), dp(15))
+            background = UiTheme.glassCard(fill, stroke, 1, radiusDp, this@MainActivity)
             val lp = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
             lp.bottomMargin = dp(12)
             layoutParams = lp
@@ -208,11 +212,20 @@ class MainActivity : Activity() {
         setTextColor(textColor)
         typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
         setPadding(dp(16), dp(13), dp(16), dp(13))
-        background = UiTheme.roundedCard(bgColor, strokeColor, if (strokeColor == Color.TRANSPARENT) 0 else 1, 14, this@MainActivity)
+        background = when (bgColor) {
+            UiTheme.EMERALD -> UiTheme.gradientButton(0xFF00E676.toInt(), 0xFF00BFA5.toInt(), strokeColor, 14, this@MainActivity)
+            UiTheme.CYAN -> UiTheme.gradientButton(0xFF38BDF8.toInt(), 0xFF0284C7.toInt(), strokeColor, 14, this@MainActivity)
+            UiTheme.GOLD -> UiTheme.gradientButton(0xFFF5B700.toInt(), 0xFFD97706.toInt(), strokeColor, 14, this@MainActivity)
+            else -> UiTheme.roundedCard(bgColor, strokeColor, if (strokeColor == Color.TRANSPARENT) 0 else 1, 14, this@MainActivity)
+        }
         val lp = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
         lp.bottomMargin = dp(10)
         layoutParams = lp
-        UiTheme.attachHoverAndPress(this)
+        UiTheme.attachHoverAndPress(
+            this,
+            hoverGlowColor = if (strokeColor != Color.TRANSPARENT) strokeColor else UiTheme.GOLD,
+            normalStrokeColor = if (strokeColor != Color.TRANSPARENT) strokeColor else Color.TRANSPARENT
+        )
         setOnClickListener { onClick() }
     }
 
@@ -382,18 +395,37 @@ class MainActivity : Activity() {
         exploreCard.addView(label("SCOUTING, LEGENDS & IPL 2026 PURSES", 12f, UiTheme.CYAN, bold = true).apply {
             setPadding(0, 0, 0, dp(10))
         })
-        exploreCard.addView(actionButton("Player Database ($totalPlayers Players • IPL & Intl Stats)", UiTheme.BG_CARD_ALT, UiTheme.TEXT_PRIMARY, UiTheme.CYAN) {
-            showPlayerDatabase()
-        })
-        exploreCard.addView(actionButton("Compare Two Players Side-by-Side", UiTheme.BG_CARD_ALT, UiTheme.TEXT_PRIMARY, UiTheme.EMERALD) {
-            showComparePicker()
-        })
-        exploreCard.addView(actionButton("IPL 2026 Squads & Current Purses", UiTheme.BG_CARD_ALT, UiTheme.TEXT_PRIMARY, UiTheme.PURPLE) {
-            showIplSquads()
-        })
-        exploreCard.addView(actionButton("Download Real Player Photos ($cachedPhotos/$totalPlayers cached)", UiTheme.BG_CARD_ALT, UiTheme.GOLD_LIGHT, UiTheme.GOLD) {
-            startPhotoPreload()
-        })
+        val scoutPairs = listOf(
+            Triple("Player Database", "$totalPlayers Players • Stats", UiTheme.CYAN) to { showPlayerDatabase() },
+            Triple("Compare Players", "Head-to-Head Stats", UiTheme.EMERALD) to { showComparePicker() },
+            Triple("IPL 2026 Purses", "10 Squads & Salaries", UiTheme.PURPLE) to { showIplSquads() },
+            Triple("Download Photos", "$cachedPhotos/$totalPlayers Cached", UiTheme.GOLD) to { startPhotoPreload() }
+        )
+        scoutPairs.chunked(2).forEach { pair ->
+            val gRow = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                    bottomMargin = dp(8)
+                }
+            }
+            pair.forEachIndexed { idx, (meta, act) ->
+                val (tTitle, tSub, tCol) = meta
+                val tile = LinearLayout(this).apply {
+                    orientation = LinearLayout.VERTICAL
+                    setPadding(dp(12), dp(12), dp(12), dp(12))
+                    background = UiTheme.glassCard(UiTheme.BG_CARD_ALT, tCol, 1, 14, this@MainActivity)
+                    layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
+                        if (idx == 0) rightMargin = dp(8)
+                    }
+                    UiTheme.attachHoverAndPress(this, hoverGlowColor = tCol, normalStrokeColor = tCol)
+                    setOnClickListener { act() }
+                }
+                tile.addView(label(tTitle, 14f, UiTheme.TEXT_PRIMARY, bold = true))
+                tile.addView(label(tSub, 11f, tCol, bold = true).apply { setPadding(0, dp(3), 0, 0) })
+                gRow.addView(tile)
+            }
+            exploreCard.addView(gRow)
+        }
         exploreCard.addView(actionButton("Open Bluetooth Settings", UiTheme.BG_SURFACE, UiTheme.TEXT_SECONDARY, UiTheme.BORDER_SUBTLE) {
             startActivity(Intent(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS))
         })
@@ -1275,6 +1307,9 @@ class MainActivity : Activity() {
                 publish()
             })
         }
+        banner.addView(actionButton("Upcoming Players in Sets (Random Order)", UiTheme.BG_CARD_ALT, UiTheme.GOLD_LIGHT, UiTheme.GOLD) {
+            showUpcomingSetsDialog()
+        })
 
         UiTheme.animateEnter(banner, 0)
         root.addView(banner)
@@ -1343,7 +1378,10 @@ class MainActivity : Activity() {
         populateTeamCards(teamsHost)
         root.addView(teamsHost)
 
-        root.addView(space(8))
+        root.addView(space(6))
+        root.addView(actionButton("Upcoming Sets & Players (Random Draw)", UiTheme.BG_CARD_ALT, UiTheme.GOLD_LIGHT, UiTheme.GOLD) {
+            showUpcomingSetsDialog()
+        })
         root.addView(actionButton("Leave Auction", UiTheme.BG_SURFACE, UiTheme.CRIMSON, UiTheme.CRIMSON) { confirmExit() })
     }
 
@@ -1375,7 +1413,20 @@ class MainActivity : Activity() {
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         }
         val (posSet, totSet) = engine.positionInSet()
-        topLeft.addView(label("SET ${engine.currentSetCode()} ($posSet/$totSet) • ${engine.currentSetTitle()}", 11.5f, UiTheme.GOLD, bold = true))
+        val setHeaderRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        setHeaderRow.addView(
+            LiveDotView(this).apply {
+                dotColor = if (s.optBoolean("paused")) UiTheme.GOLD else UiTheme.EMERALD
+                layoutParams = LinearLayout.LayoutParams(dp(12), dp(12)).apply { rightMargin = dp(6) }
+            }
+        )
+        setHeaderRow.addView(label("SET ${engine.currentSetCode()} ($posSet/$totSet) • ${engine.currentSetTitle()}", 11.5f, UiTheme.GOLD, bold = true).apply {
+            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+        })
+        topLeft.addView(setHeaderRow)
         topLeft.addView(
             label(
                 formatMySummary(me),
@@ -1386,6 +1437,16 @@ class MainActivity : Activity() {
         )
         topLeft.addView(label(status, 11f, UiTheme.TEXT_MUTED).also { liveStatusView = it })
         topBar.addView(topLeft)
+
+        val upcomingChip = pill("SETS ▾", 0x3338BDF8, UiTheme.CYAN).apply {
+            setPadding(dp(10), dp(6), dp(10), dp(6))
+            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                rightMargin = dp(8)
+            }
+            UiTheme.attachHoverAndPress(this, hoverGlowColor = UiTheme.CYAN)
+            setOnClickListener { showUpcomingSetsDialog() }
+        }
+        topBar.addView(upcomingChip)
 
         val ring = CountdownRingView(this).apply {
             layoutParams = LinearLayout.LayoutParams(dp(64), dp(64))
@@ -1526,6 +1587,11 @@ class MainActivity : Activity() {
         }.also { liveJumpRow = it }
         bidBox.addView(jumpRow)
         root.addView(bidBox)
+
+        // Upcoming Players in Current & Future Sets Button (Visible to Host & All Clients!)
+        root.addView(actionButton("Upcoming Players (Current & Future Sets)", UiTheme.BG_CARD_ALT, UiTheme.CYAN, UiTheme.CYAN) {
+            showUpcomingSetsDialog()
+        })
 
         if (host) {
             val hostBar = card(UiTheme.BG_CARD, UiTheme.BORDER_SUBTLE, 14)
@@ -2318,6 +2384,97 @@ class MainActivity : Activity() {
         }
 
         AlertDialog.Builder(this).setView(scroll).setPositiveButton("Close", null).show()
+    }
+
+    private fun showUpcomingSetsDialog() {
+        val groups = engine.upcomingBySet()
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(16), dp(16), dp(16))
+            setBackgroundColor(UiTheme.BG_SURFACE)
+        }
+        box.addView(label("UPCOMING PLAYERS BY SET", 18f, UiTheme.GOLD, bold = true))
+        box.addView(
+            label(
+                "Current & future sets shown below. Players appear in randomized order within each set!",
+                11.5f,
+                UiTheme.CYAN
+            ).apply { setPadding(0, dp(3), 0, dp(10)) }
+        )
+
+        if (groups.isEmpty()) {
+            box.addView(label("No remaining upcoming players in this auction.", 13.5f, UiTheme.TEXT_MUTED, center = true))
+            AlertDialog.Builder(this).setView(box).setPositiveButton("Close", null).show()
+            return
+        }
+
+        var selectedSet = groups.first().setCode
+        val tabsScroll = HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
+            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                bottomMargin = dp(10)
+            }
+        }
+        val tabsRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        tabsScroll.addView(tabsRow)
+        box.addView(tabsScroll)
+
+        val scroll = ScrollView(this).apply {
+            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(360))
+        }
+        val list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        scroll.addView(list)
+        box.addView(scroll)
+
+        fun renderSelectedGroup() {
+            list.removeAllViews()
+            val g = groups.firstOrNull { it.setCode == selectedSet } ?: groups.first()
+            val badgeText = if (g.isCurrentSet) "CURRENT SET • ${g.players.size} REMAINING" else "FUTURE SET • ${g.players.size} PLAYERS"
+            list.addView(
+                pill("${g.setCode}: ${g.setTitle}  •  $badgeText", 0x33F5B700, UiTheme.GOLD_LIGHT).apply {
+                    layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                        bottomMargin = dp(8)
+                    }
+                }
+            )
+            g.players.forEachIndexed { idx, p ->
+                list.addView(buildPlayerListCard(p, showIplPrice = false, animDelay = minOf(idx * 15L, 140L)))
+            }
+        }
+
+        val tabViews = mutableMapOf<String, TextView>()
+        groups.forEachIndexed { idx, g ->
+            val tag = if (g.isCurrentSet) "${g.setCode} (${g.players.size}) ★" else "${g.setCode} (${g.players.size})"
+            val chip = pill(
+                tag,
+                if (g.setCode == selectedSet) UiTheme.GOLD else UiTheme.BG_CARD,
+                if (g.setCode == selectedSet) Color.BLACK else UiTheme.TEXT_SECONDARY
+            ).apply {
+                textSize = 11f
+                setPadding(dp(11), dp(7), dp(11), dp(7))
+                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                    if (idx < groups.size - 1) rightMargin = dp(6)
+                }
+                UiTheme.attachHoverAndPress(this, hoverGlowColor = UiTheme.GOLD)
+                setOnClickListener {
+                    selectedSet = g.setCode
+                    tabViews.forEach { (k, v) ->
+                        val sel = k == selectedSet
+                        v.background = UiTheme.roundedCard(if (sel) UiTheme.GOLD else UiTheme.BG_CARD, UiTheme.BORDER_SUBTLE, 1, 18, this@MainActivity)
+                        v.setTextColor(if (sel) Color.BLACK else UiTheme.TEXT_SECONDARY)
+                    }
+                    renderSelectedGroup()
+                }
+            }
+            tabViews[g.setCode] = chip
+            tabsRow.addView(chip)
+        }
+        renderSelectedGroup()
+
+        AlertDialog.Builder(this)
+            .setView(box)
+            .setPositiveButton("Close", null)
+            .show()
     }
 
     private fun confirmExit() {

@@ -43,6 +43,13 @@ data class AuctionAwards(
     val bestValue: JSONObject?
 )
 
+data class UpcomingSetGroup(
+    val setCode: String,
+    val setTitle: String,
+    val isCurrentSet: Boolean,
+    val players: List<JSONObject>
+)
+
 class Engine(val players: JSONArray) {
     val teams = listOf("CSK", "RCB", "MI", "SRH", "KKR", "DC", "GT", "RR", "PBKS", "LSG")
 
@@ -236,6 +243,34 @@ class Engine(val players: JSONArray) {
     fun player(): JSONObject? {
         val idx = state.optJSONArray("queue")?.optInt(state.optInt("index"), -1) ?: -1
         return if (idx in 0 until players.length()) players.optJSONObject(idx) else null
+    }
+
+    fun upcomingBySet(): List<UpcomingSetGroup> {
+        val q = state.optJSONArray("queue") ?: return emptyList()
+        val qSets = state.optJSONArray("queueSets")
+        val phase = state.optString("phase", "LOBBY")
+        val curIdx = state.optInt("index", 0)
+        val startPos = if (phase == "LOBBY" || phase == "SET_INTRO") curIdx else curIdx + 1
+        val curSet = currentSetCode()
+
+        val grouped = linkedMapOf<String, MutableList<JSONObject>>()
+        for (i in startPos until q.length()) {
+            val pIdx = q.optInt(i, -1)
+            if (pIdx !in 0 until players.length()) continue
+            val pObj = players.getJSONObject(pIdx)
+            val sc = if (qSets != null && i in 0 until qSets.length()) qSets.optString(i, "M1") else pObj.optString("set", "M1")
+            grouped.getOrPut(sc) { mutableListOf() }.add(pObj)
+        }
+
+        return grouped.entries.map { (sc, list) ->
+            UpcomingSetGroup(
+                setCode = sc,
+                setTitle = SET_TITLES[sc] ?: sc,
+                isCurrentSet = (sc == curSet && phase != "LOBBY"),
+                // Randomized preview order within each set so actual draw order remains unpredictable!
+                players = list.shuffled()
+            )
+        }
     }
 
     private fun initialPurseForTeam(team: String): Int {

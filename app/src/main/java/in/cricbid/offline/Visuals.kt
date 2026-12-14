@@ -59,7 +59,35 @@ object UiTheme {
         if (strokeDp > 0) setStroke(dp(ctx, strokeDp), strokeColor)
     }
 
-    fun attachHoverAndPress(view: View, normalScale: Float = 1f, hoverGlowColor: Int = GOLD) {
+    fun glassCard(
+        fillColor: Int = 0xE6131C31.toInt(),
+        strokeColor: Int = BORDER_SUBTLE,
+        strokeDp: Int = 1,
+        radiusDp: Int = 18,
+        ctx: Context
+    ): GradientDrawable = GradientDrawable(
+        GradientDrawable.Orientation.TL_BR,
+        intArrayOf(fillColor, 0xEC0C1222.toInt())
+    ).apply {
+        cornerRadius = dp(ctx, radiusDp).toFloat()
+        if (strokeDp > 0) setStroke(dp(ctx, strokeDp), strokeColor)
+    }
+
+    fun gradientButton(
+        c1: Int,
+        c2: Int,
+        strokeColor: Int = Color.TRANSPARENT,
+        radiusDp: Int = 14,
+        ctx: Context
+    ): GradientDrawable = GradientDrawable(
+        GradientDrawable.Orientation.LEFT_RIGHT,
+        intArrayOf(c1, c2)
+    ).apply {
+        cornerRadius = dp(ctx, radiusDp).toFloat()
+        if (strokeColor != Color.TRANSPARENT) setStroke(dp(ctx, 1), strokeColor)
+    }
+
+    fun attachHoverAndPress(view: View, normalScale: Float = 1f, hoverGlowColor: Int = GOLD, normalStrokeColor: Int = BORDER_SUBTLE) {
         view.setOnHoverListener { v, event ->
             when (event.action) {
                 MotionEvent.ACTION_HOVER_ENTER -> {
@@ -70,7 +98,7 @@ object UiTheme {
                 MotionEvent.ACTION_HOVER_EXIT -> {
                     v.animate().scaleX(normalScale).scaleY(normalScale).translationZ(0f)
                         .setDuration(160).setInterpolator(DecelerateInterpolator()).start()
-                    (v.background as? GradientDrawable)?.setStroke(dp(v.context, 1), BORDER_SUBTLE)
+                    (v.background as? GradientDrawable)?.setStroke(dp(v.context, 1), normalStrokeColor)
                 }
             }
             false
@@ -788,5 +816,116 @@ class PurseBarView(context: Context, private val barColor: Int = UiTheme.EMERALD
             rect.set(0f, 0f, w * fraction, h)
             canvas.drawRoundRect(rect, r, r, fillPaint)
         }
+    }
+}
+
+class PremiumBackdropView(context: Context) : View(context) {
+    private val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private var phase = 0f
+    private var anim: ValueAnimator? = null
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        anim = ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = 6000L
+            repeatCount = ValueAnimator.INFINITE
+            repeatMode = ValueAnimator.REVERSE
+            interpolator = DecelerateInterpolator()
+            addUpdateListener {
+                phase = it.animatedValue as Float
+                invalidate()
+            }
+            start()
+        }
+    }
+
+    override fun onDetachedFromWindow() {
+        anim?.cancel()
+        anim = null
+        super.onDetachedFromWindow()
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        super.onDraw(canvas)
+        val w = width.toFloat()
+        val h = height.toFloat()
+        if (w <= 0f || h <= 0f) return
+
+        bgPaint.shader = LinearGradient(
+            0f, 0f, w * 0.4f, h,
+            intArrayOf(0xFF060B18.toInt(), 0xFF0A1226.toInt(), 0xFF050811.toInt()),
+            floatArrayOf(0f, 0.5f, 1f),
+            Shader.TileMode.CLAMP
+        )
+        canvas.drawRect(0f, 0f, w, h, bgPaint)
+
+        // Top stadium gold/cyan ambient floodlights
+        glowPaint.shader = RadialGradient(
+            w * (0.15f + phase * 0.15f), h * 0.08f, w * 0.65f,
+            intArrayOf(0x28F5B700, Color.TRANSPARENT),
+            null,
+            Shader.TileMode.CLAMP
+        )
+        canvas.drawCircle(w * (0.15f + phase * 0.15f), h * 0.08f, w * 0.65f, glowPaint)
+
+        glowPaint.shader = RadialGradient(
+            w * (0.88f - phase * 0.12f), h * 0.22f, w * 0.60f,
+            intArrayOf(0x2438BDF8, Color.TRANSPARENT),
+            null,
+            Shader.TileMode.CLAMP
+        )
+        canvas.drawCircle(w * (0.88f - phase * 0.12f), h * 0.22f, w * 0.60f, glowPaint)
+
+        glowPaint.shader = RadialGradient(
+            w * 0.5f, h * 0.92f, w * 0.70f,
+            intArrayOf(0x18A855F7, Color.TRANSPARENT),
+            null,
+            Shader.TileMode.CLAMP
+        )
+        canvas.drawCircle(w * 0.5f, h * 0.92f, w * 0.70f, glowPaint)
+        glowPaint.shader = null
+    }
+}
+
+class LiveDotView(context: Context) : View(context) {
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private var pulse = 0f
+    private var anim: ValueAnimator? = null
+    var dotColor: Int = UiTheme.EMERALD
+        set(value) {
+            field = value
+            invalidate()
+        }
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        anim = ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = 950L
+            repeatCount = ValueAnimator.INFINITE
+            repeatMode = ValueAnimator.REVERSE
+            addUpdateListener {
+                pulse = it.animatedValue as Float
+                invalidate()
+            }
+            start()
+        }
+    }
+
+    override fun onDetachedFromWindow() {
+        anim?.cancel()
+        anim = null
+        super.onDetachedFromWindow()
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        super.onDraw(canvas)
+        val cx = width * 0.5f
+        val cy = height * 0.5f
+        val r = min(width, height) * 0.45f
+        paint.color = Color.argb(((1f - pulse) * 140).toInt(), Color.red(dotColor), Color.green(dotColor), Color.blue(dotColor))
+        canvas.drawCircle(cx, cy, r * (0.55f + pulse * 0.45f), paint)
+        paint.color = dotColor
+        canvas.drawCircle(cx, cy, r * 0.46f, paint)
     }
 }
