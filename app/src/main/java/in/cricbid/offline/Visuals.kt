@@ -6,6 +6,7 @@ import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.*
 import android.graphics.drawable.GradientDrawable
+import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.View
 import android.view.animation.DecelerateInterpolator
@@ -58,16 +59,18 @@ object UiTheme {
         if (strokeDp > 0) setStroke(dp(ctx, strokeDp), strokeColor)
     }
 
-    fun attachHoverAndPress(view: View, normalScale: Float = 1f) {
+    fun attachHoverAndPress(view: View, normalScale: Float = 1f, hoverGlowColor: Int = GOLD) {
         view.setOnHoverListener { v, event ->
             when (event.action) {
                 MotionEvent.ACTION_HOVER_ENTER -> {
-                    v.animate().scaleX(1.025f).scaleY(1.025f).translationZ(10f)
+                    v.animate().scaleX(1.03f).scaleY(1.03f).translationZ(14f)
                         .setDuration(140).setInterpolator(DecelerateInterpolator()).start()
+                    (v.background as? GradientDrawable)?.setStroke(dp(v.context, 2), hoverGlowColor)
                 }
                 MotionEvent.ACTION_HOVER_EXIT -> {
                     v.animate().scaleX(normalScale).scaleY(normalScale).translationZ(0f)
                         .setDuration(160).setInterpolator(DecelerateInterpolator()).start()
+                    (v.background as? GradientDrawable)?.setStroke(dp(v.context, 1), BORDER_SUBTLE)
                 }
             }
             false
@@ -75,15 +78,29 @@ object UiTheme {
         view.setOnTouchListener { v, event ->
             when (event.action) {
                 MotionEvent.ACTION_DOWN -> {
-                    v.animate().scaleX(0.96f).scaleY(0.96f).setDuration(80).start()
+                    v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+                    v.animate().scaleX(0.955f).scaleY(0.955f).setDuration(75).start()
                 }
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                     v.animate().scaleX(normalScale).scaleY(normalScale)
-                        .setDuration(180).setInterpolator(OvershootInterpolator(1.6f)).start()
+                        .setDuration(200).setInterpolator(OvershootInterpolator(1.8f)).start()
                 }
             }
             false
         }
+    }
+
+    fun slideInLeft(view: View, delayMs: Long = 0L) {
+        val off = dp(view.context, 22).toFloat()
+        view.alpha = 0f
+        view.translationX = -off
+        view.animate()
+            .alpha(1f)
+            .translationX(0f)
+            .setStartDelay(delayMs)
+            .setDuration(260)
+            .setInterpolator(DecelerateInterpolator(1.4f))
+            .start()
     }
 
     fun animateEnter(view: View, delayMs: Long = 0L, slideDp: Int = 18) {
@@ -558,9 +575,13 @@ class CountdownRingView(context: Context) : View(context) {
     private val arcRect = RectF()
 
     fun update(left: Int, maxSec: Int, isPaused: Boolean) {
+        val prev = currentSeconds
         maxSeconds = maxOf(1, maxSec)
         currentSeconds = left.coerceIn(0, maxSeconds)
         paused = isPaused
+        if (!paused && currentSeconds in 1..3 && currentSeconds != prev) {
+            UiTheme.pulsePop(this)
+        }
         invalidate()
     }
 
@@ -668,6 +689,104 @@ class CelebrationView(context: Context) : View(context) {
             canvas.rotate(p.angle)
             canvas.drawRect(-p.size / 2f, -p.size / 3f, p.size / 2f, p.size / 3f, paint)
             canvas.restore()
+        }
+    }
+}
+
+class LogoEmblemView(context: Context) : View(context) {
+    private val bmp: Bitmap? by lazy {
+        val resId = context.resources.getIdentifier("cricbid_logo", "drawable", context.packageName)
+        if (resId != 0) BitmapFactory.decodeResource(context.resources, resId) else null
+    }
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+    private val ringPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
+    private val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val clipPath = Path()
+    private val rect = RectF()
+    private var pulse = 0f
+    private var anim: ValueAnimator? = null
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        anim = ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = 2600L
+            repeatCount = ValueAnimator.INFINITE
+            repeatMode = ValueAnimator.REVERSE
+            interpolator = DecelerateInterpolator()
+            addUpdateListener {
+                pulse = it.animatedValue as Float
+                invalidate()
+            }
+            start()
+        }
+    }
+
+    override fun onDetachedFromWindow() {
+        anim?.cancel()
+        anim = null
+        super.onDetachedFromWindow()
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        super.onDraw(canvas)
+        val size = min(width, height).toFloat()
+        if (size <= 0f) return
+        val cx = width * 0.5f
+        val cy = height * 0.5f
+        val r = size * 0.44f
+
+        glowPaint.shader = RadialGradient(
+            cx, cy, size * 0.5f,
+            intArrayOf(Color.argb((75 + pulse * 60).toInt(), 245, 183, 0), Color.TRANSPARENT),
+            null,
+            Shader.TileMode.CLAMP
+        )
+        canvas.drawCircle(cx, cy, size * 0.5f, glowPaint)
+        glowPaint.shader = null
+
+        rect.set(cx - r, cy - r, cx + r, cy + r)
+        clipPath.reset()
+        clipPath.addRoundRect(rect, r * 0.36f, r * 0.36f, Path.Direction.CW)
+        canvas.save()
+        canvas.clipPath(clipPath)
+        val b = bmp
+        if (b != null && !b.isRecycled) {
+            canvas.drawBitmap(b, null, rect, paint)
+        } else {
+            paint.color = 0xFF0A193A.toInt()
+            canvas.drawRect(rect, paint)
+        }
+        canvas.restore()
+
+        ringPaint.strokeWidth = size * 0.03f
+        ringPaint.shader = LinearGradient(rect.left, rect.top, rect.right, rect.bottom, UiTheme.GOLD, UiTheme.GOLD_LIGHT, Shader.TileMode.CLAMP)
+        canvas.drawRoundRect(rect, r * 0.36f, r * 0.36f, ringPaint)
+        ringPaint.shader = null
+    }
+}
+
+class PurseBarView(context: Context, private val barColor: Int = UiTheme.EMERALD) : View(context) {
+    private var fraction = 1f
+    private val trackPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF0B1222.toInt() }
+    private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = barColor }
+    private val rect = RectF()
+
+    fun setProgress(value: Float) {
+        fraction = value.coerceIn(0f, 1f)
+        invalidate()
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        super.onDraw(canvas)
+        val w = width.toFloat()
+        val h = height.toFloat()
+        if (w <= 0f || h <= 0f) return
+        val r = h * 0.5f
+        rect.set(0f, 0f, w, h)
+        canvas.drawRoundRect(rect, r, r, trackPaint)
+        if (fraction > 0.01f) {
+            rect.set(0f, 0f, w * fraction, h)
+            canvas.drawRoundRect(rect, r, r, fillPaint)
         }
     }
 }

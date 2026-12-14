@@ -2,6 +2,7 @@ package `in`.cricbid.offline
 
 import org.json.JSONArray
 import org.json.JSONObject
+import kotlin.math.abs
 import kotlin.math.roundToInt
 
 data class TeamMetadata(
@@ -17,6 +18,7 @@ data class TeamStanding(
     val memberId: String,
     val ownerName: String,
     val teamCode: String,
+    val isAi: Boolean,
     val squadSize: Int,
     val overseasCount: Int,
     val rtmLeft: Int,
@@ -134,7 +136,6 @@ class Engine(val players: JSONArray) {
                 if (cap <= 0) continue
                 group = group.sortedByDescending { players.getJSONObject(it).optInt("rating", 75) }.take(cap)
             }
-            // Randomize player order WITHIN each set like the original IPL auction!
             val shuffledGroup = group.shuffled()
             for (idx in shuffledGroup) {
                 qIndices.add(idx)
@@ -182,6 +183,7 @@ class Engine(val players: JSONArray) {
             .put("members", JSONObject())
             .put("sales", JSONArray())
             .put("passed", JSONArray())
+            .put("bidLog", JSONArray())
             .put("paused", false)
             .put("lastSet", "")
             .put("queue", q)
@@ -244,7 +246,7 @@ class Engine(val players: JSONArray) {
         }
     }
 
-    fun join(id: String, name: String, team: String): String? {
+    fun join(id: String, name: String, team: String, isAi: Boolean = false): String? {
         if (members().has(id)) return null
         if (state.optString("phase") != "LOBBY") return "Auction already started"
         if (team !in teams || members().keys().asSequence().any { members().getJSONObject(it).optString("team") == team }) {
@@ -255,6 +257,7 @@ class Engine(val players: JSONArray) {
             JSONObject()
                 .put("name", name.take(30))
                 .put("team", team)
+                .put("ai", isAi)
                 .put("purse", initialPurseForTeam(team))
                 .put("rtmLeft", state.optInt("rtmPerTeam", 0))
                 .put("squad", JSONArray())
@@ -262,9 +265,18 @@ class Engine(val players: JSONArray) {
         return null
     }
 
+    fun addAiTeams(count: Int): Int {
+        val taken = members().keys().asSequence().map { members().getJSONObject(it).optString("team") }.toSet()
+        val available = teams.filter { it !in taken }.take(count.coerceIn(0, 9))
+        for (t in available) {
+            join("ai_$t", "AI Coach", t, isAi = true)
+        }
+        return available.size
+    }
+
     fun start(): String? {
         if (state.optString("phase") != "LOBBY") return "Already started"
-        if (members().length() < 2) return "Need at least two teams"
+        if (members().length() < 2) return "Need at least 2 teams (invite friends or add AI rivals)"
         state.put("lastSet", "")
         next(false)
         return null
@@ -282,6 +294,7 @@ class Engine(val players: JSONArray) {
         state.put("price", p.optInt("base"))
             .put("leader", "")
             .put("passed", JSONArray())
+            .put("bidLog", JSONArray())
             .remove("rtmTeamId")
 
         if (nextSet != prevSet) {
@@ -341,7 +354,7 @@ class Engine(val players: JSONArray) {
         return null
     }
 
-    fun bid(id: String, expected: Int, index: Int): String? {
+    fun bid(id: String, expected: Int, index: Int, customTargetPrice: Int = 0): String? {
         if (state.optString("phase") != "LIVE" || state.optBoolean("paused")) return "Auction not active"
         if (index != state.getInt("index") || expected != state.getInt("price")) return "Bid changed; try again"
         val m = members().optJSONObject(id) ?: return "Not joined"
@@ -351,10 +364,15 @@ class Engine(val players: JSONArray) {
         }
         val p = player() ?: return "No active player"
         val hasLeader = state.optString("leader").isNotEmpty()
-        val price = expected + nextIncrement(expected, hasLeader)
+        val minPrice = expected + nextIncrement(expected, hasLeader)
+        val price = if (customTargetPrice >= minPrice) customTargetPrice else minPrice
         val signErr = canSignPlayer(m, p, price)
         if (signErr != null) return signErr
+
         state.put("price", price).put("leader", id).put("left", state.getInt("seconds"))
+        val log = state.optJSONArray("bidLog") ?: JSONArray().also { state.put("bidLog", it) }
+        log.put(JSONObject().put("team", m.optString("team")).put("price", price))
+        while (log.length() > 6) log.remove(0)
         return null
     }
 
@@ -510,11 +528,112 @@ class Engine(val players: JSONArray) {
         state.put("phase", "DONE").put("paused", false)
     }
 
+    // ==================== AI FRANCHISE BIDDING ENGINE ====================
+
+    private fun aiMaxValuation(aiId: String, m: JSONObject, p: JSONObject): Int {
+        val rating = p.optInt("rating", 75)
+        val base = p.optInt("base", 30)
+        val role = p.optString("role", "BAT")
+        val purse = m.optInt("purse", 0)
+        val squad = m.optJSONArray("squad") ?: JSONArray()
+
+        // Reserve at least 30L per remaining minimum slot up to 11
+        val minNeededAfter = maxOf(0, minOf(11, maxSquad()) - squad.length() - 1)
+        val spendable = purse - (minNeededAfter * 35)
+        if (spendable < base) return 0
+
+        val baseVal = when {
+            rating >= 95 -> 2100
+            rating >= 92 -> 1650
+            rating >= 89 -> 1200
+            rating >= 86 -> 820
+            rating >= 83 -> 520
+            rating >= 80 -> 300
+            else -> 120
+        }
+        val purseScale = (purse / 11000.0).coerceIn(0.35, 1.35)
+        val roleCount = (0 until squad.length()).count { squad.getJSONObject(it).optString("role") == role }
+        val needMult = when {
+            role == "WK" && roleCount == 0 -> 1.25
+            roleCount < 2 -> 1.12
+            roleCount >= 5 -> 0.65
+            else -> 1.0
+        }
+        val seed = abs((aiId + p.optString("name")).hashCode() % 31)
+        val variance = 0.85 + (seed / 100.0) // 0.85 .. 1.15
+        return minOf(spendable, maxOf(base, (baseVal * purseScale * needMult * variance).roundToInt()))
+    }
+
+    private fun runAiLiveStep() {
+        val p = player() ?: return
+        val curLeader = state.optString("leader", "")
+        val curPrice = state.optInt("price", 0)
+        val idx = state.optInt("index", 0)
+        val sec = state.optInt("seconds", 15)
+        val left = state.optInt("left", 0)
+
+        // Give humans a clean breath: AI bids at most once every 2s or on opening
+        if (curLeader.isNotEmpty() && left > sec - 2) return
+        if (curLeader.isEmpty() && left > sec - 1) return
+        if (left % 2 == 1 && curLeader.isNotEmpty()) return
+
+        val nextPrice = curPrice + nextIncrement(curPrice, curLeader.isNotEmpty())
+        val candidates = members().keys().asSequence()
+            .filter { mid ->
+                val mo = members().getJSONObject(mid)
+                mo.optBoolean("ai", false) &&
+                    mid != curLeader &&
+                    canSignPlayer(mo, p, nextPrice) == null &&
+                    aiMaxValuation(mid, mo, p) >= nextPrice
+            }
+            .toList()
+        if (candidates.isEmpty()) return
+        val chosen = candidates.random()
+        bid(chosen, curPrice, idx)
+    }
+
+    private fun runAiRtmStep(phase: String) {
+        if (state.optInt("left", 10) > 8) return
+        val p = player() ?: return
+        val curPrice = state.optInt("rtmPrice", 0)
+        when (phase) {
+            "RTM_ASK" -> {
+                val rtmId = state.optString("rtmTeamId")
+                val m = members().optJSONObject(rtmId) ?: return
+                if (!m.optBoolean("ai", false)) return
+                val want = aiMaxValuation(rtmId, m, p) >= curPrice
+                rtmRespond(rtmId, want)
+            }
+            "RTM_COUNTER" -> {
+                val winId = state.optString("rtmWinnerId")
+                val m = members().optJSONObject(winId) ?: return
+                if (!m.optBoolean("ai", false)) return
+                val minRaise = curPrice + nextIncrement(curPrice, true)
+                val want = aiMaxValuation(winId, m, p) >= minRaise && canSignPlayer(m, p, minRaise) == null
+                rtmRespond(winId, want, minRaise)
+            }
+            "RTM_FINAL" -> {
+                val rtmId = state.optString("rtmTeamId")
+                val m = members().optJSONObject(rtmId) ?: return
+                if (!m.optBoolean("ai", false)) return
+                val want = aiMaxValuation(rtmId, m, p) >= curPrice && canSignPlayer(m, p, curPrice) == null
+                rtmRespond(rtmId, want)
+            }
+        }
+    }
+
     fun tick(): Boolean {
         if (state.optBoolean("paused")) return false
         val phase = state.optString("phase")
         if (phase !in listOf("SET_INTRO", "LIVE", "RESULT", "RTM_ASK", "RTM_COUNTER", "RTM_FINAL")) return false
         state.put("left", state.getInt("left") - 1)
+
+        if (phase == "LIVE") runAiLiveStep()
+        if (phase in listOf("RTM_ASK", "RTM_COUNTER", "RTM_FINAL")) runAiRtmStep(phase)
+
+        // Check if RTM resolved during AI step
+        if (state.optString("phase") != phase) return true
+
         if (state.getInt("left") <= 0) {
             when (phase) {
                 "SET_INTRO" -> beginLiveFromSetIntro()
@@ -550,6 +669,21 @@ class Engine(val players: JSONArray) {
                 .put("index", 0)
             next(false)
         }
+    }
+
+    fun squadAdvisorNotes(st: TeamStanding): List<String> {
+        val notes = mutableListOf<String>()
+        val wk = st.roleCounts["WK"] ?: 0
+        val bat = st.roleCounts["BAT"] ?: 0
+        val ar = st.roleCounts["AR"] ?: 0
+        val bowl = st.roleCounts["BOWL"] ?: 0
+        if (wk < 1) notes.add("Needs at least 1 Wicketkeeper")
+        if (bat < 3) notes.add("Needs ${3 - bat} more Batter(s)")
+        if (ar < 2) notes.add("Needs ${2 - ar} more All-Rounder(s)")
+        if (bowl < 3) notes.add("Needs ${3 - bowl} more Bowler(s)")
+        if (notes.isEmpty()) notes.add("Full Role Balance Bonus Unlocked (+100 PTS)")
+        if (st.squadSize < 11) notes.add("Playing XI incomplete (${st.squadSize}/11)")
+        return notes
     }
 
     fun evaluateTeams(): List<TeamStanding> {
@@ -606,6 +740,7 @@ class Engine(val players: JSONArray) {
                     memberId = id,
                     ownerName = m.optString("name"),
                     teamCode = m.optString("team"),
+                    isAi = m.optBoolean("ai", false),
                     squadSize = items.size,
                     overseasCount = ovsTotal,
                     rtmLeft = m.optInt("rtmLeft", 0),
