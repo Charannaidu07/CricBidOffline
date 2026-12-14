@@ -39,7 +39,9 @@
       "w": 201,
       "econ": 4.9,
       "best": "5/32"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "AB de Villiers",
@@ -81,7 +83,9 @@
       "w": 9,
       "econ": 5.2,
       "best": "2/15"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Jasprit Bumrah",
@@ -123,7 +127,9 @@
       "econ": 4.2,
       "best": "6/19"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "M1",
+    "setName": "Marquee Set 1"
   },
   {
     "name": "Chris Gayle",
@@ -165,7 +171,9 @@
       "w": 260,
       "econ": 4.7,
       "best": "5/34"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Virat Kohli",
@@ -207,7 +215,53 @@
       "econ": 6.2,
       "best": "1/13"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "M1",
+    "setName": "Marquee Set 1"
+  },
+  {
+    "name": "Wasim Akram",
+    "role": "BOWL",
+    "country": "Pakistan",
+    "iplTeam": "KKR",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 1800,
+    "rating": 97,
+    "jersey": 3,
+    "look": "PACE_BAND",
+    "style": "LHB • Sultan of Swing",
+    "matches": 460,
+    "runs": 6615,
+    "avg": 18.8,
+    "sr": 74.0,
+    "wickets": 916,
+    "econ": 3.2,
+    "ipl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 460,
+      "r": 6615,
+      "avg": 18.8,
+      "sr": 74.0,
+      "hs": "257*",
+      "f50": "3/13",
+      "w": 916,
+      "econ": 3.2,
+      "best": "7/119"
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Rishabh Pant",
@@ -249,7 +303,9 @@
       "econ": 0.0,
       "best": "-"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "M1",
+    "setName": "Marquee Set 1"
   },
   {
     "name": "David Warner",
@@ -291,7 +347,9 @@
       "w": 4,
       "econ": 5.5,
       "best": "1/8"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Lasith Malinga",
@@ -333,7 +391,9 @@
       "w": 546,
       "econ": 5.4,
       "best": "6/38"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Rashid Khan",
@@ -375,7 +435,9 @@
       "econ": 4.9,
       "best": "7/18"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "M1",
+    "setName": "Marquee Set 1"
   },
   {
     "name": "Shane Warne",
@@ -417,7 +479,53 @@
       "w": 1001,
       "econ": 3.1,
       "best": "8/71"
-    }
+    },
+    "set": "SP1",
+    "setName": "Capped Spinners"
+  },
+  {
+    "name": "Brian Lara",
+    "role": "BAT",
+    "country": "West Indies",
+    "iplTeam": "SRH",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 1750,
+    "rating": 96,
+    "jersey": 9,
+    "look": "HELMET_BAT",
+    "style": "LHB • Prince of Trinidad (400*)",
+    "matches": 430,
+    "runs": 22358,
+    "avg": 46.3,
+    "sr": 68.4,
+    "wickets": 4,
+    "econ": 5.1,
+    "ipl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 430,
+      "r": 22358,
+      "avg": 46.3,
+      "sr": 68.4,
+      "hs": "400*",
+      "f50": "53/111",
+      "w": 4,
+      "econ": 5.1,
+      "best": "2/28"
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Jacques Kallis",
@@ -459,7 +567,185 @@
       "w": 577,
       "econ": 4.1,
       "best": "6/54"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
+  },
+  {
+    "name": "Kapil Dev",
+    "role": "AR",
+    "country": "India",
+    "iplTeam": "DC",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 1750,
+    "rating": 96,
+    "jersey": 83,
+    "look": "BEARD_CAP",
+    "style": "RHB • 1983 World Cup Legend",
+    "matches": 356,
+    "runs": 9031,
+    "avg": 28.4,
+    "sr": 88.0,
+    "wickets": 687,
+    "econ": 3.2,
+    "ipl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 356,
+      "r": 9031,
+      "avg": 28.4,
+      "sr": 88.0,
+      "hs": "175*",
+      "f50": "9/41",
+      "w": 687,
+      "econ": 3.2,
+      "best": "9/83"
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
+  },
+  {
+    "name": "Glenn McGrath",
+    "role": "BOWL",
+    "country": "Australia",
+    "iplTeam": "DC",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 1700,
+    "rating": 96,
+    "jersey": 11,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • Pigeon Line & Length",
+    "matches": 14,
+    "runs": 4,
+    "avg": 4.0,
+    "sr": 80.0,
+    "wickets": 12,
+    "econ": 6.6,
+    "ipl": {
+      "m": 14,
+      "r": 4,
+      "avg": 4.0,
+      "sr": 80.0,
+      "hs": "4*",
+      "f50": "0/0",
+      "w": 12,
+      "econ": 6.6,
+      "best": "4/29"
+    },
+    "intl": {
+      "m": 376,
+      "r": 757,
+      "avg": 6.2,
+      "sr": 48.0,
+      "hs": "61",
+      "f50": "0/1",
+      "w": 949,
+      "econ": 2.9,
+      "best": "8/24"
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
+  },
+  {
+    "name": "Ricky Ponting",
+    "role": "BAT",
+    "country": "Australia",
+    "iplTeam": "MI",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 1700,
+    "rating": 96,
+    "jersey": 14,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • Punter 3x WC Captain",
+    "matches": 10,
+    "runs": 91,
+    "avg": 10.1,
+    "sr": 71.1,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 10,
+      "r": 91,
+      "avg": 10.1,
+      "sr": 71.1,
+      "hs": "28",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 560,
+      "r": 27483,
+      "avg": 45.9,
+      "sr": 71.2,
+      "hs": "257",
+      "f50": "71/146",
+      "w": 8,
+      "econ": 4.2,
+      "best": "1/0"
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
+  },
+  {
+    "name": "Sunil Gavaskar",
+    "role": "BAT",
+    "country": "India",
+    "iplTeam": "MI",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 1700,
+    "rating": 96,
+    "jersey": 1,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • Little Master Original",
+    "matches": 233,
+    "runs": 13214,
+    "avg": 46.8,
+    "sr": 54.0,
+    "wickets": 2,
+    "econ": 4.1,
+    "ipl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 233,
+      "r": 13214,
+      "avg": 46.8,
+      "sr": 54.0,
+      "hs": "236*",
+      "f50": "35/72",
+      "w": 2,
+      "econ": 4.1,
+      "best": "1/34"
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Heinrich Klaasen",
@@ -501,7 +787,9 @@
       "econ": 0.0,
       "best": "-"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "M1",
+    "setName": "Marquee Set 1"
   },
   {
     "name": "Suresh Raina",
@@ -543,7 +831,9 @@
       "w": 62,
       "econ": 5.2,
       "best": "3/34"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Shane Watson",
@@ -585,7 +875,9 @@
       "w": 291,
       "econ": 4.9,
       "best": "6/33"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Dale Steyn",
@@ -627,7 +919,9 @@
       "w": 699,
       "econ": 3.8,
       "best": "7/51"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Suryakumar Yadav",
@@ -669,7 +963,9 @@
       "econ": 8.0,
       "best": "2/5"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "M1",
+    "setName": "Marquee Set 1"
   },
   {
     "name": "Muttiah Muralitharan",
@@ -711,7 +1007,53 @@
       "w": 1347,
       "econ": 2.9,
       "best": "9/51"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
+  },
+  {
+    "name": "Waqar Younis",
+    "role": "BOWL",
+    "country": "Pakistan",
+    "iplTeam": "SRH",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 1600,
+    "rating": 95,
+    "jersey": 99,
+    "look": "PACE_BAND",
+    "style": "RHB • Toe-Crushing Reverse Swing",
+    "matches": 349,
+    "runs": 1979,
+    "avg": 10.2,
+    "sr": 66.0,
+    "wickets": 789,
+    "econ": 4.1,
+    "ipl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 349,
+      "r": 1979,
+      "avg": 10.2,
+      "sr": 66.0,
+      "hs": "45",
+      "f50": "0/0",
+      "w": 789,
+      "econ": 4.1,
+      "best": "7/36"
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Shreyas Iyer",
@@ -753,7 +1095,9 @@
       "econ": 0.0,
       "best": "-"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "M1",
+    "setName": "Marquee Set 1"
   },
   {
     "name": "Nicholas Pooran",
@@ -795,7 +1139,9 @@
       "econ": 5.4,
       "best": "4/48"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "M1",
+    "setName": "Marquee Set 1"
   },
   {
     "name": "Andre Russell",
@@ -837,7 +1183,9 @@
       "w": 131,
       "econ": 6.8,
       "best": "4/35"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Yashasvi Jaiswal",
@@ -879,7 +1227,9 @@
       "econ": 0.0,
       "best": "-"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "M1",
+    "setName": "Marquee Set 1"
   },
   {
     "name": "Kieron Pollard",
@@ -921,7 +1271,9 @@
       "w": 97,
       "econ": 6.4,
       "best": "4/15"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Dwayne Bravo",
@@ -963,7 +1315,9 @@
       "w": 363,
       "econ": 5.4,
       "best": "6/43"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Shubman Gill",
@@ -1005,7 +1359,9 @@
       "econ": 0.0,
       "best": "-"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "M1",
+    "setName": "Marquee Set 1"
   },
   {
     "name": "Rohit Sharma",
@@ -1047,7 +1403,9 @@
       "econ": 5.3,
       "best": "2/27"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "M1",
+    "setName": "Marquee Set 1"
   },
   {
     "name": "Adam Gilchrist",
@@ -1089,7 +1447,53 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
+  },
+  {
+    "name": "Shoaib Akhtar",
+    "role": "BOWL",
+    "country": "Pakistan",
+    "iplTeam": "KKR",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 1600,
+    "rating": 94,
+    "jersey": 14,
+    "look": "PACE_BAND",
+    "style": "RHB • Rawalpindi Express 161.3",
+    "matches": 3,
+    "runs": 2,
+    "avg": 2.0,
+    "sr": 40.0,
+    "wickets": 5,
+    "econ": 7.7,
+    "ipl": {
+      "m": 3,
+      "r": 2,
+      "avg": 2.0,
+      "sr": 40.0,
+      "hs": "2",
+      "f50": "0/0",
+      "w": 5,
+      "econ": 7.7,
+      "best": "4/11"
+    },
+    "intl": {
+      "m": 224,
+      "r": 965,
+      "avg": 9.8,
+      "sr": 74.0,
+      "hs": "47",
+      "f50": "0/0",
+      "w": 444,
+      "econ": 4.1,
+      "best": "6/11"
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Virender Sehwag",
@@ -1131,7 +1535,9 @@
       "w": 136,
       "econ": 4.9,
       "best": "5/104"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Yuvraj Singh",
@@ -1173,7 +1579,97 @@
       "w": 148,
       "econ": 5.1,
       "best": "5/31"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
+  },
+  {
+    "name": "Matthew Hayden",
+    "role": "BAT",
+    "country": "Australia",
+    "iplTeam": "CSK",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 1500,
+    "rating": 94,
+    "jersey": 28,
+    "look": "SHADES_CAP",
+    "style": "LHB • Mongoose Bat Power",
+    "matches": 32,
+    "runs": 1107,
+    "avg": 36.9,
+    "sr": 137.5,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 32,
+      "r": 1107,
+      "avg": 36.9,
+      "sr": 137.5,
+      "hs": "93",
+      "f50": "0/8",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 273,
+      "r": 15066,
+      "avg": 47.4,
+      "sr": 71.0,
+      "hs": "380",
+      "f50": "40/68",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
+  },
+  {
+    "name": "Sanath Jayasuriya",
+    "role": "AR",
+    "country": "Sri Lanka",
+    "iplTeam": "MI",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 200,
+    "price": 1500,
+    "rating": 94,
+    "jersey": 7,
+    "look": "CLASSIC_CAP",
+    "style": "LHB • Powerplay Revolution",
+    "matches": 30,
+    "runs": 768,
+    "avg": 27.4,
+    "sr": 144.4,
+    "wickets": 13,
+    "econ": 7.9,
+    "ipl": {
+      "m": 30,
+      "r": 768,
+      "avg": 27.4,
+      "sr": 144.4,
+      "hs": "114*",
+      "f50": "1/4",
+      "w": 13,
+      "econ": 7.9,
+      "best": "2/17"
+    },
+    "intl": {
+      "m": 586,
+      "r": 21032,
+      "avg": 35.1,
+      "sr": 88.0,
+      "hs": "340",
+      "f50": "42/103",
+      "w": 440,
+      "econ": 4.4,
+      "best": "6/29"
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Travis Head",
@@ -1215,7 +1711,9 @@
       "econ": 5.1,
       "best": "4/10"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "M1",
+    "setName": "Marquee Set 1"
   },
   {
     "name": "Sunil Narine",
@@ -1257,7 +1755,9 @@
       "econ": 4.6,
       "best": "6/27"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "M2",
+    "setName": "Marquee Set 2"
   },
   {
     "name": "Pat Cummins",
@@ -1299,7 +1799,9 @@
       "econ": 4.3,
       "best": "6/23"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "M2",
+    "setName": "Marquee Set 2"
   },
   {
     "name": "Ravindra Jadeja",
@@ -1341,7 +1843,9 @@
       "econ": 4.1,
       "best": "7/42"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "M2",
+    "setName": "Marquee Set 2"
   },
   {
     "name": "Hardik Pandya",
@@ -1383,7 +1887,9 @@
       "econ": 5.9,
       "best": "5/28"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "M2",
+    "setName": "Marquee Set 2"
   },
   {
     "name": "Jos Buttler",
@@ -1425,7 +1931,9 @@
       "econ": 0.0,
       "best": "-"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "M2",
+    "setName": "Marquee Set 2"
   },
   {
     "name": "Gautam Gambhir",
@@ -1467,7 +1975,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Shikhar Dhawan",
@@ -1509,7 +2019,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Anil Kumble",
@@ -1551,7 +2063,9 @@
       "w": 956,
       "econ": 3.1,
       "best": "10/74"
-    }
+    },
+    "set": "SP1",
+    "setName": "Capped Spinners"
   },
   {
     "name": "Ravichandran Ashwin",
@@ -1593,7 +2107,9 @@
       "w": 765,
       "econ": 3.4,
       "best": "7/59"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Kumar Sangakkara",
@@ -1635,7 +2151,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
   },
   {
     "name": "Cameron Green",
@@ -1677,7 +2195,9 @@
       "econ": 5.3,
       "best": "5/27"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "M2",
+    "setName": "Marquee Set 2"
   },
   {
     "name": "Arshdeep Singh",
@@ -1719,7 +2239,9 @@
       "econ": 7.8,
       "best": "4/9"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "M2",
+    "setName": "Marquee Set 2"
   },
   {
     "name": "Ruturaj Gaikwad",
@@ -1761,7 +2283,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "M2",
+    "setName": "Marquee Set 2"
   },
   {
     "name": "Yuzvendra Chahal",
@@ -1803,7 +2327,9 @@
       "econ": 6.4,
       "best": "6/25"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "M2",
+    "setName": "Marquee Set 2"
   },
   {
     "name": "Axar Patel",
@@ -1845,7 +2371,9 @@
       "w": 205,
       "econ": 5.7,
       "best": "6/21"
-    }
+    },
+    "set": "M2",
+    "setName": "Marquee Set 2"
   },
   {
     "name": "KL Rahul",
@@ -1887,7 +2415,97 @@
       "econ": 0.0,
       "best": "-"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "M2",
+    "setName": "Marquee Set 2"
+  },
+  {
+    "name": "Shahid Afridi",
+    "role": "AR",
+    "country": "Pakistan",
+    "iplTeam": "SRH",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1400,
+    "rating": 92,
+    "jersey": 10,
+    "look": "BEARD_BAND",
+    "style": "RHB • Boom Boom 37-Ball Ton",
+    "matches": 10,
+    "runs": 81,
+    "avg": 10.1,
+    "sr": 176.1,
+    "wickets": 9,
+    "econ": 7.5,
+    "ipl": {
+      "m": 10,
+      "r": 81,
+      "avg": 10.1,
+      "sr": 176.1,
+      "hs": "33",
+      "f50": "0/0",
+      "w": 9,
+      "econ": 7.5,
+      "best": "3/20"
+    },
+    "intl": {
+      "m": 524,
+      "r": 11196,
+      "avg": 24.4,
+      "sr": 118.5,
+      "hs": "156",
+      "f50": "11/51",
+      "w": 541,
+      "econ": 4.6,
+      "best": "7/12"
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
+  },
+  {
+    "name": "Andrew Flintoff",
+    "role": "AR",
+    "country": "England",
+    "iplTeam": "CSK",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1350,
+    "rating": 92,
+    "jersey": 11,
+    "look": "PACE_BAND",
+    "style": "RHB • Freddie Ashes Hero",
+    "matches": 3,
+    "runs": 62,
+    "avg": 31.0,
+    "sr": 116.9,
+    "wickets": 2,
+    "econ": 9.5,
+    "ipl": {
+      "m": 3,
+      "r": 62,
+      "avg": 31.0,
+      "sr": 116.9,
+      "hs": "24",
+      "f50": "0/0",
+      "w": 2,
+      "econ": 9.5,
+      "best": "1/11"
+    },
+    "intl": {
+      "m": 227,
+      "r": 7315,
+      "avg": 31.8,
+      "sr": 74.0,
+      "hs": "167",
+      "f50": "8/44",
+      "w": 400,
+      "econ": 3.8,
+      "best": "5/19"
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Brendon McCullum",
@@ -1929,7 +2547,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
   },
   {
     "name": "Faf du Plessis",
@@ -1971,7 +2591,9 @@
       "w": 2,
       "econ": 5.5,
       "best": "1/8"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Michael Hussey",
@@ -2013,7 +2635,9 @@
       "w": 2,
       "econ": 5.2,
       "best": "1/22"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Rahul Dravid",
@@ -2055,7 +2679,53 @@
       "w": 5,
       "econ": 4.9,
       "best": "3/43"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
+  },
+  {
+    "name": "Shaun Pollock",
+    "role": "AR",
+    "country": "South Africa",
+    "iplTeam": "MI",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1300,
+    "rating": 92,
+    "jersey": 7,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • RAF Metronome & Hitter",
+    "matches": 13,
+    "runs": 147,
+    "avg": 18.4,
+    "sr": 132.4,
+    "wickets": 11,
+    "econ": 6.5,
+    "ipl": {
+      "m": 13,
+      "r": 147,
+      "avg": 18.4,
+      "sr": 132.4,
+      "hs": "33",
+      "f50": "0/0",
+      "w": 11,
+      "econ": 6.5,
+      "best": "3/12"
+    },
+    "intl": {
+      "m": 423,
+      "r": 7386,
+      "avg": 29.2,
+      "sr": 70.0,
+      "hs": "130",
+      "f50": "3/31",
+      "w": 829,
+      "econ": 3.2,
+      "best": "7/87"
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Harbhajan Singh",
@@ -2097,7 +2767,9 @@
       "w": 711,
       "econ": 3.6,
       "best": "8/84"
-    }
+    },
+    "set": "SP1",
+    "setName": "Capped Spinners"
   },
   {
     "name": "Sanju Samson",
@@ -2139,7 +2811,9 @@
       "econ": 0.0,
       "best": "-"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "M2",
+    "setName": "Marquee Set 2"
   },
   {
     "name": "Ben Stokes",
@@ -2181,7 +2855,9 @@
       "w": 325,
       "econ": 4.6,
       "best": "6/22"
-    }
+    },
+    "set": "M2",
+    "setName": "Marquee Set 2"
   },
   {
     "name": "Abhishek Sharma",
@@ -2223,7 +2899,9 @@
       "w": 18,
       "econ": 6.6,
       "best": "2/31"
-    }
+    },
+    "set": "M2",
+    "setName": "Marquee Set 2"
   },
   {
     "name": "Kuldeep Yadav",
@@ -2265,7 +2943,9 @@
       "w": 145,
       "econ": 6.3,
       "best": "6/24"
-    }
+    },
+    "set": "M2",
+    "setName": "Marquee Set 2"
   },
   {
     "name": "Brett Lee",
@@ -2307,7 +2987,53 @@
       "w": 718,
       "econ": 4.1,
       "best": "5/22"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
+  },
+  {
+    "name": "Daniel Vettori",
+    "role": "AR",
+    "country": "New Zealand",
+    "iplTeam": "RCB",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1250,
+    "rating": 91,
+    "jersey": 11,
+    "look": "CLASSIC_CAP",
+    "style": "LHB • SLA Maestro Captain",
+    "matches": 34,
+    "runs": 121,
+    "avg": 13.4,
+    "sr": 107.1,
+    "wickets": 28,
+    "econ": 6.8,
+    "ipl": {
+      "m": 34,
+      "r": 121,
+      "avg": 13.4,
+      "sr": 107.1,
+      "hs": "29",
+      "f50": "0/0",
+      "w": 28,
+      "econ": 6.8,
+      "best": "3/19"
+    },
+    "intl": {
+      "m": 442,
+      "r": 6989,
+      "avg": 24.4,
+      "sr": 68.0,
+      "hs": "140",
+      "f50": "6/31",
+      "w": 705,
+      "econ": 3.4,
+      "best": "7/87"
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Josh Hazlewood",
@@ -2349,7 +3075,9 @@
       "w": 73,
       "econ": 6.2,
       "best": "5/28"
-    }
+    },
+    "set": "M2",
+    "setName": "Marquee Set 2"
   },
   {
     "name": "Sourav Ganguly",
@@ -2391,7 +3119,141 @@
       "w": 132,
       "econ": 4.9,
       "best": "5/16"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
+  },
+  {
+    "name": "Tillakaratne Dilshan",
+    "role": "AR",
+    "country": "Sri Lanka",
+    "iplTeam": "RCB",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1250,
+    "rating": 91,
+    "jersey": 23,
+    "look": "BEARD_CAP",
+    "style": "RHB • Dilscoop Innovator",
+    "matches": 52,
+    "runs": 1153,
+    "avg": 26.8,
+    "sr": 114.5,
+    "wickets": 5,
+    "econ": 6.9,
+    "ipl": {
+      "m": 52,
+      "r": 1153,
+      "avg": 26.8,
+      "sr": 114.5,
+      "hs": "76*",
+      "f50": "0/9",
+      "w": 5,
+      "econ": 6.9,
+      "best": "2/4"
+    },
+    "intl": {
+      "m": 497,
+      "r": 17671,
+      "avg": 39.2,
+      "sr": 82.0,
+      "hs": "193",
+      "f50": "39/83",
+      "w": 154,
+      "econ": 4.7,
+      "best": "4/4"
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
+  },
+  {
+    "name": "Chaminda Vaas",
+    "role": "BOWL",
+    "country": "Sri Lanka",
+    "iplTeam": "SRH",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1200,
+    "rating": 91,
+    "jersey": 22,
+    "look": "CLASSIC_CAP",
+    "style": "LHB • LAF Swing Wizard",
+    "matches": 13,
+    "runs": 81,
+    "avg": 10.1,
+    "sr": 110.9,
+    "wickets": 18,
+    "econ": 7.5,
+    "ipl": {
+      "m": 13,
+      "r": 81,
+      "avg": 10.1,
+      "sr": 110.9,
+      "hs": "16",
+      "f50": "0/0",
+      "w": 18,
+      "econ": 7.5,
+      "best": "3/21"
+    },
+    "intl": {
+      "m": 439,
+      "r": 5144,
+      "avg": 19.2,
+      "sr": 58.0,
+      "hs": "100*",
+      "f50": "1/14",
+      "w": 761,
+      "econ": 3.6,
+      "best": "8/19"
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
+  },
+  {
+    "name": "Herschelle Gibbs",
+    "role": "BAT",
+    "country": "South Africa",
+    "iplTeam": "SRH",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1200,
+    "rating": 91,
+    "jersey": 0,
+    "look": "SHADES_CAP",
+    "style": "RHB • 6 Sixes in an Over Icon",
+    "matches": 36,
+    "runs": 886,
+    "avg": 27.7,
+    "sr": 109.8,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 36,
+      "r": 886,
+      "avg": 27.7,
+      "sr": 109.8,
+      "hs": "69*",
+      "f50": "0/6",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 361,
+      "r": 14661,
+      "avg": 38.2,
+      "sr": 79.0,
+      "hs": "228",
+      "f50": "35/66",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Kevin Pietersen",
@@ -2433,7 +3295,9 @@
       "w": 18,
       "econ": 4.8,
       "best": "2/22"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Mahela Jayawardene",
@@ -2475,7 +3339,97 @@
       "w": 14,
       "econ": 4.9,
       "best": "2/56"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
+  },
+  {
+    "name": "Ross Taylor",
+    "role": "BAT",
+    "country": "New Zealand",
+    "iplTeam": "RCB",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1200,
+    "rating": 91,
+    "jersey": 3,
+    "look": "BEARD_CAP",
+    "style": "RHB • Slog-Sweep Giant",
+    "matches": 55,
+    "runs": 1017,
+    "avg": 25.4,
+    "sr": 123.7,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 55,
+      "r": 1017,
+      "avg": 25.4,
+      "sr": 123.7,
+      "hs": "81*",
+      "f50": "0/3",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 450,
+      "r": 18199,
+      "avg": 43.4,
+      "sr": 72.0,
+      "hs": "290",
+      "f50": "40/93",
+      "w": 3,
+      "econ": 5.0,
+      "best": "2/4"
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
+  },
+  {
+    "name": "VVS Laxman",
+    "role": "BAT",
+    "country": "India",
+    "iplTeam": "SRH",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1200,
+    "rating": 91,
+    "jersey": 281,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • Very Very Special (281*)",
+    "matches": 20,
+    "runs": 282,
+    "avg": 15.7,
+    "sr": 105.6,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 20,
+      "r": 282,
+      "avg": 15.7,
+      "sr": 105.6,
+      "hs": "52",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 220,
+      "r": 11119,
+      "avg": 42.3,
+      "sr": 58.0,
+      "hs": "281",
+      "f50": "23/66",
+      "w": 2,
+      "econ": 4.6,
+      "best": "1/2"
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Varun Chakravarthy",
@@ -2517,7 +3471,9 @@
       "w": 138,
       "econ": 5.9,
       "best": "6/25"
-    }
+    },
+    "set": "SP1",
+    "setName": "Capped Spinners"
   },
   {
     "name": "Zaheer Khan",
@@ -2559,7 +3515,9 @@
       "w": 610,
       "econ": 4.1,
       "best": "7/87"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Imran Tahir",
@@ -2601,7 +3559,9 @@
       "w": 293,
       "econ": 4.9,
       "best": "7/45"
-    }
+    },
+    "set": "SP1",
+    "setName": "Capped Spinners"
   },
   {
     "name": "Mitchell Johnson",
@@ -2643,7 +3603,9 @@
       "w": 590,
       "econ": 4.3,
       "best": "8/61"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Kagiso Rabada",
@@ -2685,7 +3647,9 @@
       "w": 195,
       "econ": 6.6,
       "best": "6/22"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Mohammed Shami",
@@ -2727,7 +3691,9 @@
       "w": 211,
       "econ": 6.6,
       "best": "6/21"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Matheesha Pathirana",
@@ -2769,7 +3735,9 @@
       "econ": 7.4,
       "best": "4/24"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Rinku Singh",
@@ -2811,7 +3779,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Jofra Archer",
@@ -2853,7 +3823,9 @@
       "w": 86,
       "econ": 6.0,
       "best": "5/28"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Trent Boult",
@@ -2895,7 +3867,9 @@
       "econ": 4.6,
       "best": "7/34"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Mitchell Starc",
@@ -2937,7 +3911,53 @@
       "econ": 4.7,
       "best": "6/28"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
+  },
+  {
+    "name": "Eoin Morgan",
+    "role": "BAT",
+    "country": "England",
+    "iplTeam": "KKR",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1150,
+    "rating": 90,
+    "jersey": 16,
+    "look": "CLASSIC_CAP",
+    "style": "LHB • 2019 WC Captain",
+    "matches": 83,
+    "runs": 1405,
+    "avg": 22.7,
+    "sr": 122.6,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 83,
+      "r": 1405,
+      "avg": 22.7,
+      "sr": 122.6,
+      "hs": "68*",
+      "f50": "0/5",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 379,
+      "r": 10859,
+      "avg": 37.4,
+      "sr": 95.0,
+      "hs": "148",
+      "f50": "16/64",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Dinesh Karthik",
@@ -2979,7 +3999,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
   },
   {
     "name": "Morne Morkel",
@@ -3021,7 +4043,9 @@
       "w": 544,
       "econ": 4.1,
       "best": "6/23"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Shaun Marsh",
@@ -3063,7 +4087,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Yusuf Pathan",
@@ -3105,7 +4131,9 @@
       "w": 46,
       "econ": 5.8,
       "best": "3/49"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Sai Sudharsan",
@@ -3147,7 +4175,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "MS Dhoni",
@@ -3189,7 +4219,9 @@
       "econ": 4.7,
       "best": "1/14"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
   },
   {
     "name": "Kane Williamson",
@@ -3231,7 +4263,9 @@
       "w": 68,
       "econ": 5.2,
       "best": "4/22"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Mohammed Siraj",
@@ -3273,7 +4307,53 @@
       "w": 155,
       "econ": 6.7,
       "best": "6/24"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
+  },
+  {
+    "name": "Martin Guptill",
+    "role": "BAT",
+    "country": "New Zealand",
+    "iplTeam": "SRH",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1150,
+    "rating": 89,
+    "jersey": 31,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • 237* World Cup Icon",
+    "matches": 13,
+    "runs": 270,
+    "avg": 22.5,
+    "sr": 137.8,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 13,
+      "r": 270,
+      "avg": 22.5,
+      "sr": 137.8,
+      "hs": "50*",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 367,
+      "r": 13463,
+      "avg": 38.6,
+      "sr": 88.0,
+      "hs": "237*",
+      "f50": "23/69",
+      "w": 8,
+      "econ": 5.1,
+      "best": "2/6"
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Phil Salt",
@@ -3315,7 +4395,141 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
+  },
+  {
+    "name": "Aaron Finch",
+    "role": "BAT",
+    "country": "Australia",
+    "iplTeam": "RCB",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1100,
+    "rating": 89,
+    "jersey": 5,
+    "look": "BEARD_CAP",
+    "style": "RHB • T20 WC Winning Captain",
+    "matches": 92,
+    "runs": 2091,
+    "avg": 25.2,
+    "sr": 128.2,
+    "wickets": 1,
+    "econ": 8.0,
+    "ipl": {
+      "m": 92,
+      "r": 2091,
+      "avg": 25.2,
+      "sr": 128.2,
+      "hs": "88*",
+      "f50": "0/15",
+      "w": 1,
+      "econ": 8.0,
+      "best": "1/8"
+    },
+    "intl": {
+      "m": 254,
+      "r": 8804,
+      "avg": 36.8,
+      "sr": 102.0,
+      "hs": "172",
+      "f50": "19/51",
+      "w": 4,
+      "econ": 5.5,
+      "best": "1/2"
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
+  },
+  {
+    "name": "Ashish Nehra",
+    "role": "BOWL",
+    "country": "India",
+    "iplTeam": "GT",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1100,
+    "rating": 89,
+    "jersey": 64,
+    "look": "PACE_BAND",
+    "style": "RHB • LAF Swing Veteran",
+    "matches": 88,
+    "runs": 41,
+    "avg": 5.9,
+    "sr": 80.0,
+    "wickets": 106,
+    "econ": 7.8,
+    "ipl": {
+      "m": 88,
+      "r": 41,
+      "avg": 5.9,
+      "sr": 80.0,
+      "hs": "22*",
+      "f50": "0/0",
+      "w": 106,
+      "econ": 7.8,
+      "best": "4/10"
+    },
+    "intl": {
+      "m": 164,
+      "r": 246,
+      "avg": 6.4,
+      "sr": 58.0,
+      "hs": "24",
+      "f50": "0/0",
+      "w": 235,
+      "econ": 4.9,
+      "best": "6/23"
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
+  },
+  {
+    "name": "Makhaya Ntini",
+    "role": "BOWL",
+    "country": "South Africa",
+    "iplTeam": "CSK",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 150,
+    "price": 1100,
+    "rating": 89,
+    "jersey": 16,
+    "look": "PACE_BAND",
+    "style": "RHB • RAF Tireless Speed",
+    "matches": 9,
+    "runs": 11,
+    "avg": 5.5,
+    "sr": 61.1,
+    "wickets": 7,
+    "econ": 8.0,
+    "ipl": {
+      "m": 9,
+      "r": 11,
+      "avg": 5.5,
+      "sr": 61.1,
+      "hs": "11",
+      "f50": "0/0",
+      "w": 7,
+      "econ": 8.0,
+      "best": "4/21"
+    },
+    "intl": {
+      "m": 284,
+      "r": 909,
+      "avg": 8.4,
+      "sr": 56.0,
+      "hs": "42*",
+      "f50": "0/0",
+      "w": 662,
+      "econ": 3.7,
+      "best": "7/37"
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Rajat Patidar",
@@ -3357,7 +4571,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Albie Morkel",
@@ -3399,7 +4615,9 @@
       "w": 78,
       "econ": 6.0,
       "best": "4/29"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Irfan Pathan",
@@ -3441,7 +4659,9 @@
       "w": 301,
       "econ": 4.6,
       "best": "7/59"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Robin Uthappa",
@@ -3483,7 +4703,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
   },
   {
     "name": "Ambati Rayudu",
@@ -3525,7 +4747,9 @@
       "w": 3,
       "econ": 5.3,
       "best": "1/5"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Amit Mishra",
@@ -3567,7 +4791,9 @@
       "w": 156,
       "econ": 4.2,
       "best": "6/48"
-    }
+    },
+    "set": "SP1",
+    "setName": "Capped Spinners"
   },
   {
     "name": "Piyush Chawla",
@@ -3609,7 +4835,9 @@
       "w": 43,
       "econ": 5.1,
       "best": "4/23"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Tilak Varma",
@@ -3651,7 +4879,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Babar Azam",
@@ -3693,7 +4923,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Steve Smith",
@@ -3735,7 +4967,9 @@
       "w": 51,
       "econ": 5.3,
       "best": "3/16"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Riyan Parag",
@@ -3777,7 +5011,9 @@
       "w": 11,
       "econ": 6.7,
       "best": "2/32"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Shivam Dube",
@@ -3819,7 +5055,9 @@
       "w": 8,
       "econ": 7.2,
       "best": "2/32"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Marcus Stoinis",
@@ -3861,7 +5099,9 @@
       "w": 71,
       "econ": 7.4,
       "best": "5/29"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Bhuvneshwar Kumar",
@@ -3903,7 +5143,53 @@
       "econ": 5.1,
       "best": "5/4"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
+  },
+  {
+    "name": "RP Singh",
+    "role": "BOWL",
+    "country": "India",
+    "iplTeam": "SRH",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 100,
+    "price": 1000,
+    "rating": 88,
+    "jersey": 9,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • LAF 2009 Purple Cap",
+    "matches": 82,
+    "runs": 52,
+    "avg": 5.2,
+    "sr": 70.0,
+    "wickets": 90,
+    "econ": 7.9,
+    "ipl": {
+      "m": 82,
+      "r": 52,
+      "avg": 5.2,
+      "sr": 70.0,
+      "hs": "10*",
+      "f50": "0/0",
+      "w": 90,
+      "econ": 7.9,
+      "best": "4/22"
+    },
+    "intl": {
+      "m": 82,
+      "r": 225,
+      "avg": 8.2,
+      "sr": 56.0,
+      "hs": "30",
+      "f50": "0/0",
+      "w": 124,
+      "econ": 4.9,
+      "best": "5/59"
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Tristan Stubbs",
@@ -3945,7 +5231,141 @@
       "w": 5,
       "econ": 6.3,
       "best": "2/32"
-    }
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
+  },
+  {
+    "name": "Doug Bollinger",
+    "role": "BOWL",
+    "country": "Australia",
+    "iplTeam": "CSK",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 100,
+    "price": 950,
+    "rating": 88,
+    "jersey": 4,
+    "look": "CLASSIC_CAP",
+    "style": "LHB • LAF CSK 2010 Hero",
+    "matches": 27,
+    "runs": 21,
+    "avg": 7.0,
+    "sr": 90.0,
+    "wickets": 37,
+    "econ": 7.2,
+    "ipl": {
+      "m": 27,
+      "r": 21,
+      "avg": 7.0,
+      "sr": 90.0,
+      "hs": "16*",
+      "f50": "0/0",
+      "w": 37,
+      "econ": 7.2,
+      "best": "4/13"
+    },
+    "intl": {
+      "m": 60,
+      "r": 128,
+      "avg": 9.8,
+      "sr": 62.0,
+      "hs": "21",
+      "f50": "0/0",
+      "w": 121,
+      "econ": 4.0,
+      "best": "5/35"
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
+  },
+  {
+    "name": "Mitchell McClenaghan",
+    "role": "BOWL",
+    "country": "New Zealand",
+    "iplTeam": "MI",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 100,
+    "price": 950,
+    "rating": 88,
+    "jersey": 81,
+    "look": "PACE_BAND",
+    "style": "LHB • LAF MI Champion Bowler",
+    "matches": 56,
+    "runs": 85,
+    "avg": 8.5,
+    "sr": 115.0,
+    "wickets": 71,
+    "econ": 8.5,
+    "ipl": {
+      "m": 56,
+      "r": 85,
+      "avg": 8.5,
+      "sr": 115.0,
+      "hs": "20",
+      "f50": "0/0",
+      "w": 71,
+      "econ": 8.5,
+      "best": "4/21"
+    },
+    "intl": {
+      "m": 77,
+      "r": 122,
+      "avg": 8.7,
+      "sr": 88.0,
+      "hs": "34*",
+      "f50": "0/0",
+      "w": 112,
+      "econ": 6.1,
+      "best": "5/58"
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
+  },
+  {
+    "name": "Praveen Kumar",
+    "role": "BOWL",
+    "country": "India",
+    "iplTeam": "RCB",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 100,
+    "price": 950,
+    "rating": 88,
+    "jersey": 8,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • RAF Banana Swing",
+    "matches": 119,
+    "runs": 340,
+    "avg": 9.4,
+    "sr": 108.0,
+    "wickets": 90,
+    "econ": 7.7,
+    "ipl": {
+      "m": 119,
+      "r": 340,
+      "avg": 9.4,
+      "sr": 108.0,
+      "hs": "34",
+      "f50": "0/0",
+      "w": 90,
+      "econ": 7.7,
+      "best": "3/18"
+    },
+    "intl": {
+      "m": 84,
+      "r": 640,
+      "avg": 14.2,
+      "sr": 68.0,
+      "hs": "54",
+      "f50": "0/1",
+      "w": 112,
+      "econ": 4.6,
+      "best": "5/106"
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Umesh Yadav",
@@ -3987,7 +5407,9 @@
       "w": 288,
       "econ": 4.5,
       "best": "6/88"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Murali Vijay",
@@ -4029,7 +5451,53 @@
       "w": 1,
       "econ": 4.9,
       "best": "1/12"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
+  },
+  {
+    "name": "Pragyan Ojha",
+    "role": "BOWL",
+    "country": "India",
+    "iplTeam": "MI",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 100,
+    "price": 900,
+    "rating": 88,
+    "jersey": 30,
+    "look": "CLASSIC_CAP",
+    "style": "LHB • SLA 2010 Purple Cap",
+    "matches": 92,
+    "runs": 16,
+    "avg": 3.2,
+    "sr": 58.0,
+    "wickets": 89,
+    "econ": 7.4,
+    "ipl": {
+      "m": 92,
+      "r": 16,
+      "avg": 3.2,
+      "sr": 58.0,
+      "hs": "4*",
+      "f50": "0/0",
+      "w": 89,
+      "econ": 7.4,
+      "best": "3/11"
+    },
+    "intl": {
+      "m": 48,
+      "r": 145,
+      "avg": 11.2,
+      "sr": 46.0,
+      "hs": "18*",
+      "f50": "0/0",
+      "w": 144,
+      "econ": 3.6,
+      "best": "6/47"
+    },
+    "set": "SP1",
+    "setName": "Capped Spinners"
   },
   {
     "name": "Wriddhiman Saha",
@@ -4071,7 +5539,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
   },
   {
     "name": "Shaheen Shah Afridi",
@@ -4113,7 +5583,9 @@
       "w": 335,
       "econ": 5.3,
       "best": "6/35"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Joe Root",
@@ -4155,7 +5627,9 @@
       "w": 96,
       "econ": 4.9,
       "best": "5/8"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Liam Livingstone",
@@ -4197,7 +5671,9 @@
       "w": 18,
       "econ": 6.9,
       "best": "2/31"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Ishan Kishan",
@@ -4239,7 +5715,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
   },
   {
     "name": "Noor Ahmad",
@@ -4281,7 +5759,53 @@
       "w": 56,
       "econ": 6.2,
       "best": "4/29"
-    }
+    },
+    "set": "SP1",
+    "setName": "Capped Spinners"
+  },
+  {
+    "name": "Lakshmipathy Balaji",
+    "role": "BOWL",
+    "country": "India",
+    "iplTeam": "CSK",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 100,
+    "price": 900,
+    "rating": 87,
+    "jersey": 55,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • RAF CSK Hat-Trick Star",
+    "matches": 73,
+    "runs": 36,
+    "avg": 6.0,
+    "sr": 74.0,
+    "wickets": 76,
+    "econ": 8.0,
+    "ipl": {
+      "m": 73,
+      "r": 36,
+      "avg": 6.0,
+      "sr": 74.0,
+      "hs": "15",
+      "f50": "0/0",
+      "w": 76,
+      "econ": 8.0,
+      "best": "5/24"
+    },
+    "intl": {
+      "m": 43,
+      "r": 171,
+      "avg": 8.5,
+      "sr": 66.0,
+      "hs": "31",
+      "f50": "0/0",
+      "w": 71,
+      "econ": 5.1,
+      "best": "5/76"
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Sreesanth",
@@ -4323,7 +5847,9 @@
       "w": 169,
       "econ": 4.6,
       "best": "6/55"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Harshal Patel",
@@ -4365,7 +5891,9 @@
       "w": 225,
       "econ": 6.8,
       "best": "6/20"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Ravi Bishnoi",
@@ -4407,7 +5935,9 @@
       "w": 105,
       "econ": 6.1,
       "best": "6/27"
-    }
+    },
+    "set": "SP1",
+    "setName": "Capped Spinners"
   },
   {
     "name": "Marco Jansen",
@@ -4449,7 +5979,9 @@
       "w": 45,
       "econ": 7.1,
       "best": "4/30"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Mitchell Marsh",
@@ -4491,7 +6023,9 @@
       "w": 61,
       "econ": 6.6,
       "best": "4/29"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Wanindu Hasaranga",
@@ -4533,7 +6067,9 @@
       "w": 58,
       "econ": 6.3,
       "best": "4/29"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Quinton de Kock",
@@ -4575,7 +6111,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
   },
   {
     "name": "Dhruv Jurel",
@@ -4617,7 +6155,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
   },
   {
     "name": "Mayank Yadav",
@@ -4659,7 +6199,9 @@
       "w": 20,
       "econ": 5.6,
       "best": "2/31"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Shimron Hetmyer",
@@ -4701,7 +6243,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "T Natarajan",
@@ -4743,7 +6287,9 @@
       "w": 111,
       "econ": 6.9,
       "best": "6/26"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Avesh Khan",
@@ -4785,7 +6331,9 @@
       "w": 123,
       "econ": 6.9,
       "best": "6/26"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Prasidh Krishna",
@@ -4827,7 +6375,9 @@
       "w": 96,
       "econ": 6.8,
       "best": "6/27"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Josh Inglis",
@@ -4869,7 +6419,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
   },
   {
     "name": "Parthiv Patel",
@@ -4911,7 +6463,53 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
+  },
+  {
+    "name": "Subramaniam Badrinath",
+    "role": "BAT",
+    "country": "India",
+    "iplTeam": "CSK",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 75,
+    "price": 800,
+    "rating": 86,
+    "jersey": 33,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • CSK Crisis Anchor",
+    "matches": 95,
+    "runs": 1441,
+    "avg": 30.7,
+    "sr": 118.9,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 95,
+      "r": 1441,
+      "avg": 30.7,
+      "sr": 118.9,
+      "hs": "71*",
+      "f50": "0/11",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 10,
+      "r": 146,
+      "avg": 18.2,
+      "sr": 66.0,
+      "hs": "54",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Venkatesh Iyer",
@@ -4953,7 +6551,53 @@
       "w": 5,
       "econ": 7.1,
       "best": "2/32"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
+  },
+  {
+    "name": "Devon Conway",
+    "role": "WK",
+    "country": "New Zealand",
+    "iplTeam": "CSK",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 150,
+    "price": 625,
+    "rating": 86,
+    "jersey": 88,
+    "look": "CLASSIC_CAP",
+    "style": "LHB • WK Classical Opener",
+    "matches": 23,
+    "runs": 924,
+    "avg": 48.6,
+    "sr": 141.3,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 23,
+      "r": 924,
+      "avg": 48.6,
+      "sr": 141.3,
+      "hs": "92*",
+      "f50": "0/9",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 115,
+      "r": 4650,
+      "avg": 42.3,
+      "sr": 86.0,
+      "hs": "200",
+      "f50": "10/24",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
   },
   {
     "name": "Nitish Kumar Reddy",
@@ -4995,7 +6639,9 @@
       "w": 10,
       "econ": 6.9,
       "best": "2/32"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Shashank Singh",
@@ -5037,7 +6683,9 @@
       "w": 1,
       "econ": 7.0,
       "best": "2/32"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Will Jacks",
@@ -5079,7 +6727,9 @@
       "w": 11,
       "econ": 6.6,
       "best": "2/32"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Harshit Rana",
@@ -5121,7 +6771,9 @@
       "w": 51,
       "econ": 6.9,
       "best": "4/30"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Adam Zampa",
@@ -5163,7 +6815,9 @@
       "w": 295,
       "econ": 5.9,
       "best": "5/35"
-    }
+    },
+    "set": "SP1",
+    "setName": "Capped Spinners"
   },
   {
     "name": "Adil Rashid",
@@ -5205,7 +6859,9 @@
       "w": 402,
       "econ": 5.6,
       "best": "5/27"
-    }
+    },
+    "set": "SP1",
+    "setName": "Capped Spinners"
   },
   {
     "name": "Aiden Markram",
@@ -5247,7 +6903,9 @@
       "w": 6,
       "econ": 6.4,
       "best": "2/32"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "David Miller",
@@ -5289,7 +6947,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Mohammad Rizwan",
@@ -5331,7 +6991,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
   },
   {
     "name": "Shakib Al Hasan",
@@ -5373,7 +7035,9 @@
       "w": 712,
       "econ": 4.4,
       "best": "7/36"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Jitesh Sharma",
@@ -5415,7 +7079,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
   },
   {
     "name": "Deepak Chahar",
@@ -5457,7 +7123,9 @@
       "w": 97,
       "econ": 6.2,
       "best": "6/27"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Mustafizur Rahman",
@@ -5499,7 +7167,53 @@
       "w": 77,
       "econ": 6.3,
       "best": "5/28"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
+  },
+  {
+    "name": "Manoj Tiwary",
+    "role": "BAT",
+    "country": "India",
+    "iplTeam": "KKR",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 75,
+    "price": 750,
+    "rating": 85,
+    "jersey": 45,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • 2012 Final Winning Hit",
+    "matches": 98,
+    "runs": 1695,
+    "avg": 28.7,
+    "sr": 116.9,
+    "wickets": 1,
+    "econ": 9.0,
+    "ipl": {
+      "m": 98,
+      "r": 1695,
+      "avg": 28.7,
+      "sr": 116.9,
+      "hs": "75*",
+      "f50": "0/7",
+      "w": 1,
+      "econ": 9.0,
+      "best": "1/10"
+    },
+    "intl": {
+      "m": 15,
+      "r": 302,
+      "avg": 25.2,
+      "sr": 74.0,
+      "hs": "104*",
+      "f50": "1/1",
+      "w": 5,
+      "econ": 5.5,
+      "best": "4/61"
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Krunal Pandya",
@@ -5541,7 +7255,9 @@
       "w": 96,
       "econ": 5.7,
       "best": "6/27"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Prabhsimran Singh",
@@ -5583,7 +7299,9 @@
       "econ": 0.0,
       "best": "-"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
   },
   {
     "name": "Sandeep Sharma",
@@ -5625,7 +7343,9 @@
       "w": 173,
       "econ": 6.2,
       "best": "6/23"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Tim David",
@@ -5667,7 +7387,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Sam Curran",
@@ -5709,7 +7431,9 @@
       "w": 73,
       "econ": 7.5,
       "best": "5/28"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Anrich Nortje",
@@ -5751,7 +7475,9 @@
       "w": 75,
       "econ": 6.9,
       "best": "5/28"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Daryl Mitchell",
@@ -5793,7 +7519,9 @@
       "w": 28,
       "econ": 5.8,
       "best": "3/25"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Glenn Phillips",
@@ -5835,7 +7563,9 @@
       "w": 6,
       "econ": 6.2,
       "best": "2/32"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Harry Brook",
@@ -5877,7 +7607,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Jonny Bairstow",
@@ -5919,7 +7651,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
   },
   {
     "name": "Lockie Ferguson",
@@ -5961,7 +7695,9 @@
       "w": 58,
       "econ": 6.9,
       "best": "4/29"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Mark Wood",
@@ -6003,7 +7739,9 @@
       "w": 248,
       "econ": 5.3,
       "best": "5/34"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Matt Henry",
@@ -6045,7 +7783,9 @@
       "w": 292,
       "econ": 4.9,
       "best": "7/23"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Mitchell Santner",
@@ -6087,7 +7827,97 @@
       "w": 30,
       "econ": 5.5,
       "best": "3/31"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
+  },
+  {
+    "name": "Cheteshwar Pujara",
+    "role": "BAT",
+    "country": "India",
+    "iplTeam": "CSK",
+    "category": "CURRENT",
+    "legend": true,
+    "base": 100,
+    "price": 150,
+    "rating": 85,
+    "jersey": 25,
+    "look": "BEARD_CAP",
+    "style": "RHB • Test Fortress",
+    "matches": 30,
+    "runs": 390,
+    "avg": 20.5,
+    "sr": 99.7,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 30,
+      "r": 390,
+      "avg": 20.5,
+      "sr": 99.7,
+      "hs": "51",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 108,
+      "r": 7246,
+      "avg": 43.2,
+      "sr": 44.5,
+      "hs": "206*",
+      "f50": "19/35",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
+  },
+  {
+    "name": "Rajat Bhatia",
+    "role": "AR",
+    "country": "India",
+    "iplTeam": "KKR",
+    "category": "LEGEND",
+    "legend": true,
+    "base": 75,
+    "price": 700,
+    "rating": 84,
+    "jersey": 22,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • RAM Cutter Specialist",
+    "matches": 95,
+    "runs": 342,
+    "avg": 11.8,
+    "sr": 120.4,
+    "wickets": 71,
+    "econ": 7.4,
+    "ipl": {
+      "m": 95,
+      "r": 342,
+      "avg": 11.8,
+      "sr": 120.4,
+      "hs": "29",
+      "f50": "0/0",
+      "w": 71,
+      "econ": 7.4,
+      "best": "4/15"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Khaleel Ahmed",
@@ -6129,7 +7959,9 @@
       "w": 93,
       "econ": 6.9,
       "best": "6/27"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Maheesh Theekshana",
@@ -6171,7 +8003,9 @@
       "w": 36,
       "econ": 6.0,
       "best": "3/30"
-    }
+    },
+    "set": "SP1",
+    "setName": "Capped Spinners"
   },
   {
     "name": "Nitish Rana",
@@ -6213,7 +8047,9 @@
       "w": 12,
       "econ": 6.3,
       "best": "2/32"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Rahul Tewatia",
@@ -6255,7 +8091,9 @@
       "w": 40,
       "econ": 6.2,
       "best": "3/30"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Washington Sundar",
@@ -6297,7 +8135,141 @@
       "w": 46,
       "econ": 5.9,
       "best": "4/30"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
+  },
+  {
+    "name": "Fazalhaq Farooqi",
+    "role": "BOWL",
+    "country": "Afghanistan",
+    "iplTeam": "RR",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 150,
+    "price": 200,
+    "rating": 84,
+    "jersey": 5,
+    "look": "BEARD_CAP",
+    "style": "RHB • LAF Powerplay Swing",
+    "matches": 12,
+    "runs": 8,
+    "avg": 4.0,
+    "sr": 80.0,
+    "wickets": 10,
+    "econ": 9.1,
+    "ipl": {
+      "m": 12,
+      "r": 8,
+      "avg": 4.0,
+      "sr": 80.0,
+      "hs": "4*",
+      "f50": "0/0",
+      "w": 10,
+      "econ": 9.1,
+      "best": "2/26"
+    },
+    "intl": {
+      "m": 86,
+      "r": 85,
+      "avg": 7.1,
+      "sr": 65.0,
+      "hs": "14",
+      "f50": "0/0",
+      "w": 118,
+      "econ": 5.8,
+      "best": "5/9"
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
+  },
+  {
+    "name": "Gus Atkinson",
+    "role": "BOWL",
+    "country": "England",
+    "iplTeam": "KKR",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 150,
+    "price": 200,
+    "rating": 84,
+    "jersey": 37,
+    "look": "PACE_BAND",
+    "style": "RHB • RAF Steep Pace & Bounce",
+    "matches": 32,
+    "runs": 480,
+    "avg": 18.5,
+    "sr": 92.0,
+    "wickets": 78,
+    "econ": 4.2,
+    "ipl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 32,
+      "r": 480,
+      "avg": 18.5,
+      "sr": 92.0,
+      "hs": "118",
+      "f50": "1/1",
+      "w": 78,
+      "econ": 4.2,
+      "best": "7/45"
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
+  },
+  {
+    "name": "Naveen-ul-Haq",
+    "role": "BOWL",
+    "country": "Afghanistan",
+    "iplTeam": "LSG",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 150,
+    "price": 200,
+    "rating": 84,
+    "jersey": 78,
+    "look": "BEARD_CAP",
+    "style": "RHB • RAF Death Variations",
+    "matches": 18,
+    "runs": 16,
+    "avg": 8.0,
+    "sr": 100.0,
+    "wickets": 25,
+    "econ": 8.9,
+    "ipl": {
+      "m": 18,
+      "r": 16,
+      "avg": 8.0,
+      "sr": 100.0,
+      "hs": "10",
+      "f50": "0/0",
+      "w": 25,
+      "econ": 8.9,
+      "best": "4/38"
+    },
+    "intl": {
+      "m": 63,
+      "r": 145,
+      "avg": 10.4,
+      "sr": 95.0,
+      "hs": "26",
+      "f50": "0/0",
+      "w": 89,
+      "econ": 6.4,
+      "best": "4/20"
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Rachin Ravindra",
@@ -6339,7 +8311,141 @@
       "w": 7,
       "econ": 6.2,
       "best": "2/32"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
+  },
+  {
+    "name": "Rahmanullah Gurbaz",
+    "role": "WK",
+    "country": "Afghanistan",
+    "iplTeam": "KKR",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 150,
+    "price": 200,
+    "rating": 84,
+    "jersey": 21,
+    "look": "BEARD_KEEP",
+    "style": "RHB • WK Fearless Opener",
+    "matches": 14,
+    "runs": 289,
+    "avg": 22.2,
+    "sr": 133.8,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 14,
+      "r": 289,
+      "avg": 22.2,
+      "sr": 133.8,
+      "hs": "81",
+      "f50": "0/2",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 118,
+      "r": 3680,
+      "avg": 32.8,
+      "sr": 108.5,
+      "hs": "151",
+      "f50": "9/16",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
+  },
+  {
+    "name": "Rassie van der Dussen",
+    "role": "BAT",
+    "country": "South Africa",
+    "iplTeam": "RR",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 150,
+    "price": 200,
+    "rating": 84,
+    "jersey": 72,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • ODI/T20 Accumulator",
+    "matches": 3,
+    "runs": 22,
+    "avg": 11.0,
+    "sr": 91.7,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 3,
+      "r": 22,
+      "avg": 11.0,
+      "sr": 91.7,
+      "hs": "12",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 132,
+      "r": 4380,
+      "avg": 43.8,
+      "sr": 94.2,
+      "hs": "134",
+      "f50": "6/27",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
+  },
+  {
+    "name": "Pathum Nissanka",
+    "role": "BAT",
+    "country": "Sri Lanka",
+    "iplTeam": "GT",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 100,
+    "price": 150,
+    "rating": 84,
+    "jersey": 18,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • Classical Opener",
+    "matches": 135,
+    "runs": 4650,
+    "avg": 38.4,
+    "sr": 96.5,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 135,
+      "r": 4650,
+      "avg": 38.4,
+      "sr": 96.5,
+      "hs": "210*",
+      "f50": "8/26",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Sikandar Raza",
@@ -6381,7 +8487,9 @@
       "w": 176,
       "econ": 5.3,
       "best": "5/44"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Ryan Rickelton",
@@ -6423,7 +8531,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
   },
   {
     "name": "Mukesh Kumar",
@@ -6465,7 +8575,9 @@
       "w": 36,
       "econ": 7.3,
       "best": "3/30"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Jason Holder",
@@ -6507,7 +8619,9 @@
       "w": 67,
       "econ": 6.9,
       "best": "5/29"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Yash Dayal",
@@ -6549,7 +8663,9 @@
       "w": 41,
       "econ": 7.1,
       "best": "3/30"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Allah Ghazanfar",
@@ -6591,7 +8707,9 @@
       "w": 22,
       "econ": 5.4,
       "best": "3/31"
-    }
+    },
+    "set": "SP1",
+    "setName": "Capped Spinners"
   },
   {
     "name": "Nehal Wadhera",
@@ -6633,7 +8751,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Ayush Badoni",
@@ -6675,7 +8795,9 @@
       "w": 2,
       "econ": 6.2,
       "best": "2/32"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Priyansh Arya",
@@ -6717,7 +8839,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Azmatullah Omarzai",
@@ -6759,7 +8883,9 @@
       "w": 17,
       "econ": 6.7,
       "best": "2/32"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Gerald Coetzee",
@@ -6801,7 +8927,9 @@
       "w": 52,
       "econ": 5.9,
       "best": "4/44"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Dewald Brevis",
@@ -6843,7 +8971,9 @@
       "w": 1,
       "econ": 6.6,
       "best": "2/32"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Ben Duckett",
@@ -6885,7 +9015,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
   },
   {
     "name": "Finn Allen",
@@ -6927,7 +9059,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
   },
   {
     "name": "Jake Fraser-McGurk",
@@ -6969,7 +9103,53 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
+  },
+  {
+    "name": "Mujeeb Ur Rahman",
+    "role": "BOWL",
+    "country": "Afghanistan",
+    "iplTeam": "KKR",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 150,
+    "price": 200,
+    "rating": 83,
+    "jersey": 88,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • Mystery Powerplay Spin",
+    "matches": 19,
+    "runs": 14,
+    "avg": 4.7,
+    "sr": 87.5,
+    "wickets": 19,
+    "econ": 8.2,
+    "ipl": {
+      "m": 19,
+      "r": 14,
+      "avg": 4.7,
+      "sr": 87.5,
+      "hs": "11*",
+      "f50": "0/0",
+      "w": 19,
+      "econ": 8.2,
+      "best": "3/27"
+    },
+    "intl": {
+      "m": 128,
+      "r": 320,
+      "avg": 10.5,
+      "sr": 84.0,
+      "hs": "64",
+      "f50": "0/1",
+      "w": 168,
+      "econ": 4.9,
+      "best": "5/50"
+    },
+    "set": "SP1",
+    "setName": "Capped Spinners"
   },
   {
     "name": "Nathan Ellis",
@@ -7011,7 +9191,9 @@
       "w": 30,
       "econ": 6.6,
       "best": "3/31"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Sai Kishore",
@@ -7053,7 +9235,9 @@
       "w": 25,
       "econ": 6.1,
       "best": "3/31"
-    }
+    },
+    "set": "SP1",
+    "setName": "Capped Spinners"
   },
   {
     "name": "Ajinkya Rahane",
@@ -7095,7 +9279,185 @@
       "w": 1,
       "econ": 4.1,
       "best": "2/32"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
+  },
+  {
+    "name": "Charith Asalanka",
+    "role": "BAT",
+    "country": "Sri Lanka",
+    "iplTeam": "MI",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 100,
+    "price": 150,
+    "rating": 83,
+    "jersey": 72,
+    "look": "BEARD_CAP",
+    "style": "LHB • Captain Middle-Order",
+    "matches": 124,
+    "runs": 3620,
+    "avg": 36.2,
+    "sr": 95.8,
+    "wickets": 18,
+    "econ": 5.4,
+    "ipl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 124,
+      "r": 3620,
+      "avg": 36.2,
+      "sr": 95.8,
+      "hs": "110",
+      "f50": "4/22",
+      "w": 18,
+      "econ": 5.4,
+      "best": "4/18"
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
+  },
+  {
+    "name": "Ibrahim Zadran",
+    "role": "BAT",
+    "country": "Afghanistan",
+    "iplTeam": "GT",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 100,
+    "price": 150,
+    "rating": 83,
+    "jersey": 18,
+    "look": "BEARD_CAP",
+    "style": "RHB • Classical Opener",
+    "matches": 92,
+    "runs": 3180,
+    "avg": 40.8,
+    "sr": 88.2,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 92,
+      "r": 3180,
+      "avg": 40.8,
+      "sr": 88.2,
+      "hs": "177",
+      "f50": "7/17",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
+  },
+  {
+    "name": "Jamie Smith",
+    "role": "WK",
+    "country": "England",
+    "iplTeam": "RCB",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 100,
+    "price": 150,
+    "rating": 83,
+    "jersey": 39,
+    "look": "HELMET_KEEP",
+    "style": "RHB • WK Power Striker",
+    "matches": 28,
+    "runs": 1140,
+    "avg": 42.2,
+    "sr": 98.4,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 28,
+      "r": 1140,
+      "avg": 42.2,
+      "sr": 98.4,
+      "hs": "111",
+      "f50": "2/7",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
+  },
+  {
+    "name": "Kusal Mendis",
+    "role": "WK",
+    "country": "Sri Lanka",
+    "iplTeam": "DC",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 100,
+    "price": 150,
+    "rating": 83,
+    "jersey": 13,
+    "look": "BEARD_KEEP",
+    "style": "RHB • WK Strokeplayer",
+    "matches": 282,
+    "runs": 10340,
+    "avg": 34.5,
+    "sr": 88.2,
+    "wickets": 2,
+    "econ": 5.2,
+    "ipl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 282,
+      "r": 10340,
+      "avg": 34.5,
+      "sr": 88.2,
+      "hs": "245",
+      "f50": "14/61",
+      "w": 2,
+      "econ": 5.2,
+      "best": "1/14"
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
   },
   {
     "name": "Shai Hope",
@@ -7137,7 +9499,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
   },
   {
     "name": "Keshav Maharaj",
@@ -7179,7 +9543,9 @@
       "w": 284,
       "econ": 3.8,
       "best": "9/129"
-    }
+    },
+    "set": "SP1",
+    "setName": "Capped Spinners"
   },
   {
     "name": "Prashant Veer",
@@ -7221,7 +9587,9 @@
       "w": 20,
       "econ": 5.9,
       "best": "2/31"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Tushar Deshpande",
@@ -7263,7 +9631,9 @@
       "w": 53,
       "econ": 7.5,
       "best": "4/30"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Naman Dhir",
@@ -7305,7 +9675,9 @@
       "w": 5,
       "econ": 6.6,
       "best": "2/32"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Abdul Samad",
@@ -7347,7 +9719,9 @@
       "w": 2,
       "econ": 7.4,
       "best": "2/32"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Mohsin Khan",
@@ -7389,7 +9763,9 @@
       "w": 34,
       "econ": 6.6,
       "best": "3/31"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Ramandeep Singh",
@@ -7431,7 +9807,9 @@
       "w": 7,
       "econ": 6.9,
       "best": "2/32"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Ashutosh Sharma",
@@ -7473,7 +9851,53 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
+  },
+  {
+    "name": "Spencer Johnson",
+    "role": "BOWL",
+    "country": "Australia",
+    "iplTeam": "GT",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 150,
+    "price": 300,
+    "rating": 82,
+    "jersey": 44,
+    "look": "PACE_BAND",
+    "style": "LHB • LAF 150 kmph Express",
+    "matches": 5,
+    "runs": 6,
+    "avg": 6.0,
+    "sr": 100.0,
+    "wickets": 4,
+    "econ": 9.4,
+    "ipl": {
+      "m": 5,
+      "r": 6,
+      "avg": 6.0,
+      "sr": 100.0,
+      "hs": "5*",
+      "f50": "0/0",
+      "w": 4,
+      "econ": 9.4,
+      "best": "2/25"
+    },
+    "intl": {
+      "m": 16,
+      "r": 28,
+      "avg": 9.3,
+      "sr": 95.0,
+      "hs": "12",
+      "f50": "0/0",
+      "w": 22,
+      "econ": 6.8,
+      "best": "5/26"
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Jacob Bethell",
@@ -7515,7 +9939,9 @@
       "w": 8,
       "econ": 6.2,
       "best": "2/32"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Alzarri Joseph",
@@ -7557,7 +9983,97 @@
       "w": 274,
       "econ": 5.0,
       "best": "6/40"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
+  },
+  {
+    "name": "Jhye Richardson",
+    "role": "BOWL",
+    "country": "Australia",
+    "iplTeam": "DC",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 150,
+    "price": 200,
+    "rating": 82,
+    "jersey": 60,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • RAF Outswing Pace",
+    "matches": 3,
+    "runs": 15,
+    "avg": 15.0,
+    "sr": 107.1,
+    "wickets": 3,
+    "econ": 10.6,
+    "ipl": {
+      "m": 3,
+      "r": 15,
+      "avg": 15.0,
+      "sr": 107.1,
+      "hs": "15",
+      "f50": "0/0",
+      "w": 3,
+      "econ": 10.6,
+      "best": "2/25"
+    },
+    "intl": {
+      "m": 40,
+      "r": 280,
+      "avg": 14.0,
+      "sr": 88.0,
+      "hs": "35",
+      "f50": "0/0",
+      "w": 64,
+      "econ": 5.4,
+      "best": "5/49"
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
+  },
+  {
+    "name": "Rilee Rossouw",
+    "role": "BAT",
+    "country": "South Africa",
+    "iplTeam": "PBKS",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 150,
+    "price": 200,
+    "rating": 82,
+    "jersey": 32,
+    "look": "BEARD_CAP",
+    "style": "LHB • Power Left-Hander",
+    "matches": 22,
+    "runs": 473,
+    "avg": 23.6,
+    "sr": 156.6,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 22,
+      "r": 473,
+      "avg": 23.6,
+      "sr": 156.6,
+      "hs": "82*",
+      "f50": "0/3",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 65,
+      "r": 2015,
+      "avg": 34.2,
+      "sr": 118.5,
+      "hs": "132",
+      "f50": "5/9",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Shardul Thakur",
@@ -7599,7 +10115,9 @@
       "w": 118,
       "econ": 7.2,
       "best": "6/26"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Alex Carey",
@@ -7641,7 +10159,185 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
+  },
+  {
+    "name": "Jason Behrendorff",
+    "role": "BOWL",
+    "country": "Australia",
+    "iplTeam": "MI",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 100,
+    "price": 150,
+    "rating": 82,
+    "jersey": 5,
+    "look": "CLASSIC_CAP",
+    "style": "LHB • LAF New-Ball Swing",
+    "matches": 17,
+    "runs": 10,
+    "avg": 5.0,
+    "sr": 90.0,
+    "wickets": 19,
+    "econ": 8.9,
+    "ipl": {
+      "m": 17,
+      "r": 10,
+      "avg": 5.0,
+      "sr": 90.0,
+      "hs": "5",
+      "f50": "0/0",
+      "w": 19,
+      "econ": 8.9,
+      "best": "3/23"
+    },
+    "intl": {
+      "m": 29,
+      "r": 34,
+      "avg": 8.5,
+      "sr": 78.0,
+      "hs": "11*",
+      "f50": "0/0",
+      "w": 34,
+      "econ": 5.9,
+      "best": "5/44"
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
+  },
+  {
+    "name": "Kyle Mayers",
+    "role": "AR",
+    "country": "West Indies",
+    "iplTeam": "LSG",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 100,
+    "price": 150,
+    "rating": 82,
+    "jersey": 71,
+    "look": "BEARD_CAP",
+    "style": "LHB • Swing & Power Opener",
+    "matches": 13,
+    "runs": 379,
+    "avg": 29.2,
+    "sr": 144.1,
+    "wickets": 0,
+    "econ": 9.8,
+    "ipl": {
+      "m": 13,
+      "r": 379,
+      "avg": 29.2,
+      "sr": 144.1,
+      "hs": "73",
+      "f50": "0/4",
+      "w": 0,
+      "econ": 9.8,
+      "best": "-"
+    },
+    "intl": {
+      "m": 94,
+      "r": 2740,
+      "avg": 29.8,
+      "sr": 106.0,
+      "hs": "210*",
+      "f50": "5/11",
+      "w": 55,
+      "econ": 4.9,
+      "best": "5/18"
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
+  },
+  {
+    "name": "Matthew Short",
+    "role": "AR",
+    "country": "Australia",
+    "iplTeam": "PBKS",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 100,
+    "price": 150,
+    "rating": 82,
+    "jersey": 5,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • Off-Spin Power Opener",
+    "matches": 6,
+    "runs": 117,
+    "avg": 19.5,
+    "sr": 127.2,
+    "wickets": 0,
+    "econ": 8.0,
+    "ipl": {
+      "m": 6,
+      "r": 117,
+      "avg": 19.5,
+      "sr": 127.2,
+      "hs": "36",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 8.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 32,
+      "r": 740,
+      "avg": 25.5,
+      "sr": 135.4,
+      "hs": "78",
+      "f50": "0/4",
+      "w": 11,
+      "econ": 6.4,
+      "best": "5/22"
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
+  },
+  {
+    "name": "Michael Bracewell",
+    "role": "AR",
+    "country": "New Zealand",
+    "iplTeam": "RCB",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 100,
+    "price": 150,
+    "rating": 82,
+    "jersey": 4,
+    "look": "BEARD_CAP",
+    "style": "LHB • Off-Spin Finisher",
+    "matches": 5,
+    "runs": 58,
+    "avg": 19.3,
+    "sr": 123.4,
+    "wickets": 6,
+    "econ": 8.6,
+    "ipl": {
+      "m": 5,
+      "r": 58,
+      "avg": 19.3,
+      "sr": 123.4,
+      "hs": "26",
+      "f50": "0/0",
+      "w": 6,
+      "econ": 8.6,
+      "best": "2/13"
+    },
+    "intl": {
+      "m": 74,
+      "r": 1480,
+      "avg": 29.6,
+      "sr": 112.0,
+      "hs": "140*",
+      "f50": "2/6",
+      "w": 62,
+      "econ": 5.3,
+      "best": "4/26"
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Romario Shepherd",
@@ -7683,7 +10379,9 @@
       "w": 15,
       "econ": 7.5,
       "best": "2/32"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Rovman Powell",
@@ -7725,7 +10423,53 @@
       "w": 1,
       "econ": 7.4,
       "best": "2/32"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
+  },
+  {
+    "name": "Taskin Ahmed",
+    "role": "BOWL",
+    "country": "Bangladesh",
+    "iplTeam": "LSG",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 100,
+    "price": 150,
+    "rating": 82,
+    "jersey": 3,
+    "look": "PACE_BAND",
+    "style": "LHB • RAF Hit-the-Deck Pace",
+    "matches": 168,
+    "runs": 580,
+    "avg": 9.8,
+    "sr": 78.0,
+    "wickets": 246,
+    "econ": 5.4,
+    "ipl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 168,
+      "r": 580,
+      "avg": 9.8,
+      "sr": 78.0,
+      "hs": "75",
+      "f50": "0/1",
+      "w": 246,
+      "econ": 5.4,
+      "best": "6/64"
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Vaibhav Suryavanshi",
@@ -7767,7 +10511,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Brydon Carse",
@@ -7809,7 +10555,9 @@
       "w": 25,
       "econ": 6.6,
       "best": "3/31"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Tabraiz Shamsi",
@@ -7851,7 +10599,9 @@
       "w": 162,
       "econ": 6.2,
       "best": "5/24"
-    }
+    },
+    "set": "SP1",
+    "setName": "Capped Spinners"
   },
   {
     "name": "Kartik Sharma",
@@ -7893,7 +10643,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
   },
   {
     "name": "Rasikh Salam",
@@ -7935,7 +10687,9 @@
       "w": 13,
       "econ": 7.3,
       "best": "2/32"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Abishek Porel",
@@ -7977,7 +10731,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
   },
   {
     "name": "Shahrukh Khan",
@@ -8019,7 +10775,9 @@
       "w": 1,
       "econ": 5.9,
       "best": "2/32"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Angkrish Raghuvanshi",
@@ -8061,7 +10819,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Nandre Burger",
@@ -8103,7 +10863,9 @@
       "w": 12,
       "econ": 6.7,
       "best": "2/32"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Sherfane Rutherford",
@@ -8145,7 +10907,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Shahbaz Ahmed",
@@ -8187,7 +10951,9 @@
       "w": 18,
       "econ": 7.1,
       "best": "2/31"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Devdutt Padikkal",
@@ -8229,7 +10995,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Lungi Ngidi",
@@ -8271,7 +11039,9 @@
       "w": 21,
       "econ": 6.5,
       "best": "2/31"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Vaibhav Arora",
@@ -8313,7 +11083,9 @@
       "w": 18,
       "econ": 7.0,
       "best": "2/31"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Akeal Hosein",
@@ -8355,7 +11127,9 @@
       "w": 13,
       "econ": 5.9,
       "best": "2/32"
-    }
+    },
+    "set": "SP1",
+    "setName": "Capped Spinners"
   },
   {
     "name": "Harpreet Brar",
@@ -8397,7 +11171,9 @@
       "econ": 0.0,
       "best": "-"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Jamie Overton",
@@ -8439,7 +11215,185 @@
       "w": 16,
       "econ": 6.8,
       "best": "2/32"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
+  },
+  {
+    "name": "Mayank Agarwal",
+    "role": "BAT",
+    "country": "India",
+    "iplTeam": "SRH",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 100,
+    "price": 150,
+    "rating": 81,
+    "jersey": 16,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • Clean Top-Order",
+    "matches": 127,
+    "runs": 2661,
+    "avg": 22.7,
+    "sr": 133.0,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 127,
+      "r": 2661,
+      "avg": 22.7,
+      "sr": 133.0,
+      "hs": "106",
+      "f50": "1/13",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 26,
+      "r": 1574,
+      "avg": 38.4,
+      "sr": 58.0,
+      "hs": "243",
+      "f50": "4/6",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
+  },
+  {
+    "name": "Ish Sodhi",
+    "role": "BOWL",
+    "country": "New Zealand",
+    "iplTeam": "RR",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 100,
+    "price": 100,
+    "rating": 81,
+    "jersey": 61,
+    "look": "TURBAN",
+    "style": "RHB • Leg-Spin Googly",
+    "matches": 8,
+    "runs": 7,
+    "avg": 7.0,
+    "sr": 70.0,
+    "wickets": 9,
+    "econ": 6.7,
+    "ipl": {
+      "m": 8,
+      "r": 7,
+      "avg": 7.0,
+      "sr": 70.0,
+      "hs": "6*",
+      "f50": "0/0",
+      "w": 9,
+      "econ": 6.7,
+      "best": "3/26"
+    },
+    "intl": {
+      "m": 205,
+      "r": 1020,
+      "avg": 13.4,
+      "sr": 82.0,
+      "hs": "65",
+      "f50": "0/3",
+      "w": 265,
+      "econ": 5.9,
+      "best": "6/39"
+    },
+    "set": "SP1",
+    "setName": "Capped Spinners"
+  },
+  {
+    "name": "Litton Das",
+    "role": "WK",
+    "country": "Bangladesh",
+    "iplTeam": "KKR",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 75,
+    "price": 100,
+    "rating": 81,
+    "jersey": 16,
+    "look": "BEARD_KEEP",
+    "style": "RHB • WK Stylish Opener",
+    "matches": 1,
+    "runs": 4,
+    "avg": 4.0,
+    "sr": 100.0,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 1,
+      "r": 4,
+      "avg": 4.0,
+      "sr": 100.0,
+      "hs": "4",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 236,
+      "r": 7680,
+      "avg": 30.8,
+      "sr": 88.4,
+      "hs": "176",
+      "f50": "10/42",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
+  },
+  {
+    "name": "Sarfaraz Khan",
+    "role": "BAT",
+    "country": "India",
+    "iplTeam": "CSK",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 75,
+    "price": 100,
+    "rating": 81,
+    "jersey": 97,
+    "look": "BEARD_CAP",
+    "style": "RHB • Sweep & Spin Specialist",
+    "matches": 50,
+    "runs": 585,
+    "avg": 22.5,
+    "sr": 130.6,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 50,
+      "r": 585,
+      "avg": 22.5,
+      "sr": 130.6,
+      "hs": "67",
+      "f50": "0/1",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 8,
+      "r": 420,
+      "avg": 38.2,
+      "sr": 78.0,
+      "hs": "150",
+      "f50": "1/3",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Kamindu Mendis",
@@ -8481,7 +11435,9 @@
       "w": 7,
       "econ": 5.9,
       "best": "2/32"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Prithvi Shaw",
@@ -8523,7 +11479,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Rahul Tripathi",
@@ -8565,7 +11523,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "BA1",
+    "setName": "Capped Batters"
   },
   {
     "name": "Auqib Nabi",
@@ -8607,7 +11567,9 @@
       "w": 13,
       "econ": 6.2,
       "best": "2/32"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Ben Dwarshuis",
@@ -8649,7 +11611,9 @@
       "w": 18,
       "econ": 6.6,
       "best": "2/31"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Mitchell Owen",
@@ -8691,7 +11655,9 @@
       "w": 8,
       "econ": 6.9,
       "best": "2/32"
-    }
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
   },
   {
     "name": "Suyash Sharma",
@@ -8733,7 +11699,9 @@
       "w": 16,
       "econ": 6.5,
       "best": "2/32"
-    }
+    },
+    "set": "SP1",
+    "setName": "Capped Spinners"
   },
   {
     "name": "Kyle Jamieson",
@@ -8775,7 +11743,9 @@
       "w": 10,
       "econ": 7.1,
       "best": "2/32"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Jaydev Unadkat",
@@ -8817,7 +11787,9 @@
       "w": 85,
       "econ": 6.9,
       "best": "5/28"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Nuwan Thushara",
@@ -8859,7 +11831,97 @@
       "w": 12,
       "econ": 6.9,
       "best": "2/32"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
+  },
+  {
+    "name": "Liam Dawson",
+    "role": "AR",
+    "country": "England",
+    "iplTeam": "SRH",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 100,
+    "price": 150,
+    "rating": 80,
+    "jersey": 83,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • SLA Crafty All-Rounder",
+    "matches": 26,
+    "runs": 240,
+    "avg": 16.0,
+    "sr": 88.0,
+    "wickets": 24,
+    "econ": 4.9,
+    "ipl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 26,
+      "r": 240,
+      "avg": 16.0,
+      "sr": 88.0,
+      "hs": "66*",
+      "f50": "0/1",
+      "w": 24,
+      "econ": 4.9,
+      "best": "2/24"
+    },
+    "set": "AL1",
+    "setName": "Capped All-Rounders"
+  },
+  {
+    "name": "Sam Billings",
+    "role": "WK",
+    "country": "England",
+    "iplTeam": "KKR",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 100,
+    "price": 150,
+    "rating": 80,
+    "jersey": 7,
+    "look": "HELMET_KEEP",
+    "style": "RHB • WK Agile Finisher",
+    "matches": 30,
+    "runs": 503,
+    "avg": 19.3,
+    "sr": 129.6,
+    "wickets": 0,
+    "econ": 0.0,
+    "ipl": {
+      "m": 30,
+      "r": 503,
+      "avg": 19.3,
+      "sr": 129.6,
+      "hs": "56",
+      "f50": "0/3",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "intl": {
+      "m": 72,
+      "r": 1350,
+      "avg": 26.5,
+      "sr": 98.0,
+      "hs": "118",
+      "f50": "1/7",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
   },
   {
     "name": "Tim Seifert",
@@ -8901,7 +11963,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
   },
   {
     "name": "Akash Deep",
@@ -8943,7 +12007,9 @@
       "w": 9,
       "econ": 7.3,
       "best": "2/32"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Xavier Bartlett",
@@ -8985,7 +12051,9 @@
       "w": 15,
       "econ": 6.3,
       "best": "2/32"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Ishant Sharma",
@@ -9027,7 +12095,9 @@
       "w": 79,
       "econ": 6.4,
       "best": "5/28"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Matthew Breetzke",
@@ -9069,7 +12139,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "WK1",
+    "setName": "Capped Wicketkeepers"
   },
   {
     "name": "Reece Topley",
@@ -9111,7 +12183,9 @@
       "w": 9,
       "econ": 7.2,
       "best": "2/32"
-    }
+    },
+    "set": "FA1",
+    "setName": "Capped Fast Bowlers"
   },
   {
     "name": "Digvesh Rathi",
@@ -9153,7 +12227,9 @@
       "w": 15,
       "econ": 6.2,
       "best": "2/32"
-    }
+    },
+    "set": "SP1",
+    "setName": "Capped Spinners"
   },
   {
     "name": "Anshul Kamboj",
@@ -9195,7 +12271,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Cooper Connolly",
@@ -9237,7 +12315,9 @@
       "w": 7,
       "econ": 6.1,
       "best": "2/32"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Jack Edwards",
@@ -9279,7 +12359,9 @@
       "w": 11,
       "econ": 6.6,
       "best": "2/32"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Jacob Duffy",
@@ -9321,7 +12403,9 @@
       "w": 13,
       "econ": 6.5,
       "best": "2/32"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Tom Banton",
@@ -9363,7 +12447,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Vijaykumar Vyshak",
@@ -9405,7 +12491,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Yash Thakur",
@@ -9447,7 +12535,9 @@
       "w": 20,
       "econ": 7.4,
       "best": "2/31"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Kwena Maphaka",
@@ -9489,7 +12579,9 @@
       "w": 9,
       "econ": 7.0,
       "best": "2/32"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Akash Madhwal",
@@ -9531,7 +12623,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Eshan Malinga",
@@ -9573,7 +12667,9 @@
       "w": 10,
       "econ": 6.6,
       "best": "2/32"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Donovan Ferreira",
@@ -9615,7 +12711,9 @@
       "w": 1,
       "econ": 6.4,
       "best": "2/32"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Mahedi Hasan",
@@ -9657,7 +12755,9 @@
       "w": 64,
       "econ": 5.8,
       "best": "4/71"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Corbin Bosch",
@@ -9699,7 +12799,9 @@
       "w": 9,
       "econ": 6.6,
       "best": "2/32"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Manish Pandey",
@@ -9741,7 +12843,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Umran Malik",
@@ -9783,7 +12887,9 @@
       "w": 25,
       "econ": 7.3,
       "best": "3/31"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Vipraj Nigam",
@@ -9825,7 +12931,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Arshad Khan",
@@ -9867,7 +12975,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Ayush Mhatre",
@@ -9909,7 +13019,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Lhuan-dre Pretorius",
@@ -9951,7 +13063,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Mukesh Choudhary",
@@ -9993,7 +13107,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Jordan Cox",
@@ -10035,7 +13151,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Kuldeep Sen",
@@ -10077,7 +13195,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Luke Wood",
@@ -10119,7 +13239,9 @@
       "w": 11,
       "econ": 6.9,
       "best": "2/32"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Mayank Markande",
@@ -10161,7 +13283,9 @@
       "w": 31,
       "econ": 6.6,
       "best": "3/31"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Karun Nair",
@@ -10203,7 +13327,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Mangesh Yadav",
@@ -10245,7 +13371,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Shreyas Gopal",
@@ -10287,7 +13415,9 @@
       "w": 44,
       "econ": 6.3,
       "best": "4/30"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Urvil Patel",
@@ -10329,7 +13459,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Sameer Rizvi",
@@ -10371,7 +13503,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Shubham Dubey",
@@ -10413,7 +13547,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "M Siddharth",
@@ -10455,7 +13591,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Shivam Mavi",
@@ -10497,7 +13635,53 @@
       "w": 25,
       "econ": 6.8,
       "best": "3/31"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
+  },
+  {
+    "name": "Tanush Kotian",
+    "role": "AR",
+    "country": "India",
+    "iplTeam": "RR",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 30,
+    "price": 50,
+    "rating": 77,
+    "jersey": 14,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • Off-Spin Batting AR",
+    "matches": 4,
+    "runs": 42,
+    "avg": 21.0,
+    "sr": 110.0,
+    "wickets": 3,
+    "econ": 7.9,
+    "ipl": {
+      "m": 4,
+      "r": 42,
+      "avg": 21.0,
+      "sr": 110.0,
+      "hs": "24",
+      "f50": "0/0",
+      "w": 3,
+      "econ": 7.9,
+      "best": "1/18"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Zeeshan Ansari",
@@ -10539,7 +13723,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Aniket Verma",
@@ -10581,7 +13767,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Suryansh Shedge",
@@ -10623,7 +13811,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Tejasvi Singh",
@@ -10665,7 +13855,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Mukul Choudhary",
@@ -10707,7 +13899,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Gurnoor Brar",
@@ -10749,7 +13943,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Naman Tiwari",
@@ -10791,7 +13987,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Vishnu Vinod",
@@ -10833,7 +14031,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Robin Minz",
@@ -10875,7 +14075,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Swapnil Singh",
@@ -10917,7 +14119,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Anukul Roy",
@@ -10959,7 +14163,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Yudhvir Singh",
@@ -11001,7 +14207,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Anuj Rawat",
@@ -11043,7 +14251,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Ashwani Kumar",
@@ -11085,7 +14295,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Harsh Dubey",
@@ -11127,7 +14339,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Kartik Tyagi",
@@ -11169,7 +14383,9 @@
       "w": 13,
       "econ": 7.3,
       "best": "2/32"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Prince Yadav",
@@ -11211,7 +14427,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Akshat Raghuwanshi",
@@ -11253,7 +14471,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Gurjapneet Singh",
@@ -11295,7 +14515,9 @@
       "econ": 0.0,
       "best": "-"
     },
-    "category": "CURRENT"
+    "category": "CURRENT",
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Salil Arora",
@@ -11337,7 +14559,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Kumar Kushagra",
@@ -11379,7 +14603,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Arjun Tendulkar",
@@ -11421,7 +14647,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Manav Suthar",
@@ -11463,7 +14691,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Musheer Khan",
@@ -11505,7 +14735,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Nishant Sindhu",
@@ -11547,7 +14779,53 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
+  },
+  {
+    "name": "Naveen Kumar",
+    "role": "BOWL",
+    "country": "India",
+    "iplTeam": "DC",
+    "category": "CURRENT",
+    "legend": false,
+    "base": 30,
+    "price": 30,
+    "rating": 74,
+    "jersey": 41,
+    "look": "CLASSIC_CAP",
+    "style": "RHB • RAF Domestic Seam",
+    "matches": 6,
+    "runs": 8,
+    "avg": 4.0,
+    "sr": 80.0,
+    "wickets": 7,
+    "econ": 8.6,
+    "ipl": {
+      "m": 6,
+      "r": 8,
+      "avg": 4.0,
+      "sr": 80.0,
+      "hs": "5",
+      "f50": "0/0",
+      "w": 7,
+      "econ": 8.6,
+      "best": "2/24"
+    },
+    "intl": {
+      "m": 0,
+      "r": 0,
+      "avg": 0.0,
+      "sr": 0.0,
+      "hs": "-",
+      "f50": "0/0",
+      "w": 0,
+      "econ": 0.0,
+      "best": "-"
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Shaik Rasheed",
@@ -11589,7 +14867,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Smaran Ravichandran",
@@ -11631,7 +14911,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Vicky Ostwal",
@@ -11673,7 +14955,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Vansh Bedi",
@@ -11715,7 +14999,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Abhinandan Singh",
@@ -11757,7 +15043,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Danish Malewar",
@@ -11799,7 +15087,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Kamlesh Nagarkoti",
@@ -11841,7 +15131,9 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   },
   {
     "name": "Ramakrishna Ghosh",
@@ -11883,6 +15175,8 @@
       "w": 0,
       "econ": 0.0,
       "best": "-"
-    }
+    },
+    "set": "UC1",
+    "setName": "Uncapped & Emerging"
   }
 ]

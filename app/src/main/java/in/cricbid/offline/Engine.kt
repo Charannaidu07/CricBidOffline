@@ -73,11 +73,42 @@ class Engine(val players: JSONArray) {
             MODE_LEGENDS_11,
             MODE_CUSTOM
         )
+
+        val SET_ORDER = listOf("M1", "M2", "BA1", "AL1", "WK1", "FA1", "SP1", "UC1")
+
+        val SET_TITLES = mapOf(
+            "M1" to "Marquee Set 1",
+            "M2" to "Marquee Set 2",
+            "BA1" to "Capped Batters",
+            "AL1" to "Capped All-Rounders",
+            "WK1" to "Capped Wicketkeepers",
+            "FA1" to "Capped Fast Bowlers",
+            "SP1" to "Capped Spinners",
+            "UC1" to "Uncapped & Emerging"
+        )
     }
 
     var state = JSONObject()
 
-    private fun buildTieredQueue(mode: String): JSONArray {
+    private fun effectiveSetFor(idx: Int, mode: String): String {
+        val p = players.getJSONObject(idx)
+        val rawSet = p.optString("set", "BA1")
+        if (mode == MODE_LEGENDS_11) {
+            val r = p.optInt("rating", 85)
+            if (r >= 95) return "M1"
+            if (rawSet == "M1" || rawSet == "M2" || rawSet == "UC1") {
+                return when (p.optString("role")) {
+                    "BAT" -> "BA1"
+                    "AR" -> "AL1"
+                    "WK" -> "WK1"
+                    else -> if (p.optString("style").lowercase().contains("spin") || p.optString("style").lowercase().contains("sla") || p.optString("style").lowercase().contains("googly")) "SP1" else "FA1"
+                }
+            }
+        }
+        return rawSet
+    }
+
+    private fun buildSetRandomQueue(mode: String): Pair<JSONArray, JSONArray> {
         val allIndices = (0 until players.length()).toList()
         val eligible = when (mode) {
             MODE_LEGENDS_11 -> allIndices.filter {
@@ -89,26 +120,28 @@ class Engine(val players: JSONArray) {
             }
         }
 
-        val tier1 = eligible.filter { players.getJSONObject(it).optInt("rating", 75) >= 89 }.shuffled()
-        val tier2 = eligible.filter { players.getJSONObject(it).optInt("rating", 75) in 82..88 }.shuffled()
-        val tier3 = eligible.filter { players.getJSONObject(it).optInt("rating", 75) < 82 }.shuffled()
+        val capPerSetForClassic = mapOf(
+            "M1" to 10, "M2" to 12, "BA1" to 18, "AL1" to 16, "WK1" to 10, "FA1" to 16, "SP1" to 10, "UC1" to 0
+        )
 
-        val ordered = when (mode) {
-            MODE_CLASSIC_11 -> {
-                // Curated high-quality pool balanced across WK, BAT, AR, BOWL for crisp 11-player auctions
-                val picked = mutableListOf<Int>()
-                val roles = listOf("WK", "BAT", "AR", "BOWL")
-                for (r in roles) {
-                    picked += (tier1 + tier2).filter {
-                        players.getJSONObject(it).optString("role") == r && it !in picked
-                    }.take(16)
-                }
-                val rem = (tier1 + tier2 + tier3).filter { it !in picked }
-                (picked + rem).take(minOf(90, eligible.size))
+        val qIndices = mutableListOf<Int>()
+        val qSets = mutableListOf<String>()
+
+        for (setCode in SET_ORDER) {
+            var group = eligible.filter { effectiveSetFor(it, mode) == setCode }
+            if (mode == MODE_CLASSIC_11) {
+                val cap = capPerSetForClassic[setCode] ?: 0
+                if (cap <= 0) continue
+                group = group.sortedByDescending { players.getJSONObject(it).optInt("rating", 75) }.take(cap)
             }
-            else -> tier1 + tier2 + tier3
+            // Randomize player order WITHIN each set like the original IPL auction!
+            val shuffledGroup = group.shuffled()
+            for (idx in shuffledGroup) {
+                qIndices.add(idx)
+                qSets.add(setCode)
+            }
         }
-        return JSONArray(ordered)
+        return JSONArray(qIndices) to JSONArray(qSets)
     }
 
     fun reset(
@@ -129,6 +162,7 @@ class Engine(val players: JSONArray) {
             else -> Triple(customMaxSquad, customMaxOverseas, customRtm)
         }
         val rtmCount = if (rtmOn) 3 else 0
+        val (q, qSets) = buildSetRandomQueue(mode)
 
         state = JSONObject()
             .put("code", code)
@@ -149,13 +183,53 @@ class Engine(val players: JSONArray) {
             .put("sales", JSONArray())
             .put("passed", JSONArray())
             .put("paused", false)
-            .put("queue", buildTieredQueue(mode))
+            .put("lastSet", "")
+            .put("queue", q)
+            .put("queueSets", qSets)
     }
 
     fun maxSquad(): Int = state.optInt("maxSquad", 25)
     fun maxOverseas(): Int = state.optInt("maxOverseas", 8)
     fun rtmEnabled(): Boolean = state.optBoolean("rtmEnabled", false)
     fun members(): JSONObject = state.optJSONObject("members") ?: JSONObject()
+
+    fun currentSetCode(): String {
+        val idx = state.optInt("index", 0)
+        val qSets = state.optJSONArray("queueSets")
+        if (qSets != null && idx in 0 until qSets.length()) {
+            return qSets.optString(idx, "M1")
+        }
+        return player()?.optString("set", "M1") ?: "M1"
+    }
+
+    fun currentSetTitle(): String {
+        val sc = currentSetCode()
+        return SET_TITLES[sc] ?: player()?.optString("setName", sc) ?: sc
+    }
+
+    fun countInSet(setCode: String): Int {
+        val qSets = state.optJSONArray("queueSets") ?: return 0
+        var c = 0
+        for (i in 0 until qSets.length()) {
+            if (qSets.optString(i) == setCode) c++
+        }
+        return c
+    }
+
+    fun positionInSet(): Pair<Int, Int> {
+        val idx = state.optInt("index", 0)
+        val sc = currentSetCode()
+        val qSets = state.optJSONArray("queueSets") ?: return 1 to 1
+        var pos = 0
+        var total = 0
+        for (i in 0 until qSets.length()) {
+            if (qSets.optString(i) == sc) {
+                total++
+                if (i <= idx) pos++
+            }
+        }
+        return maxOf(1, pos) to maxOf(1, total)
+    }
 
     fun player(): JSONObject? {
         val idx = state.optJSONArray("queue")?.optInt(state.optInt("index"), -1) ?: -1
@@ -191,6 +265,7 @@ class Engine(val players: JSONArray) {
     fun start(): String? {
         if (state.optString("phase") != "LOBBY") return "Already started"
         if (members().length() < 2) return "Need at least two teams"
+        state.put("lastSet", "")
         next(false)
         return null
     }
@@ -198,12 +273,42 @@ class Engine(val players: JSONArray) {
     fun next(advance: Boolean = true) {
         if (advance) state.put("index", state.getInt("index") + 1)
         val p = player()
-        state.put("phase", if (p == null) "DONE" else "LIVE")
-            .put("price", p?.optInt("base") ?: 0)
+        if (p == null) {
+            state.put("phase", "DONE").put("paused", false)
+            return
+        }
+        val nextSet = currentSetCode()
+        val prevSet = state.optString("lastSet", "")
+        state.put("price", p.optInt("base"))
             .put("leader", "")
-            .put("left", state.getInt("seconds"))
             .put("passed", JSONArray())
             .remove("rtmTeamId")
+
+        if (nextSet != prevSet) {
+            state.put("lastSet", nextSet)
+                .put("phase", "SET_INTRO")
+                .put("left", 4)
+        } else {
+            state.put("phase", "LIVE")
+                .put("left", state.getInt("seconds"))
+        }
+    }
+
+    fun beginLiveFromSetIntro() {
+        if (state.optString("phase") == "SET_INTRO") {
+            state.put("phase", "LIVE").put("left", state.getInt("seconds"))
+        }
+    }
+
+    fun skipToNextSet() {
+        val qSets = state.optJSONArray("queueSets") ?: return
+        val curSet = currentSetCode()
+        var idx = state.optInt("index", 0)
+        while (idx < qSets.length() && qSets.optString(idx) == curSet) {
+            idx++
+        }
+        state.put("index", idx)
+        next(false)
     }
 
     fun nextIncrement(currentPrice: Int, hasLeader: Boolean): Int {
@@ -267,7 +372,6 @@ class Engine(val players: JSONArray) {
         val p = player() ?: return
         val price = state.getInt("price")
 
-        // Check if RTM applies before finalizing sale
         if (rtmEnabled() && leaderId.isNotEmpty()) {
             val prevTeam = p.optString("iplTeam", "")
             val rtmCandidate = members().keys().asSequence().firstOrNull { mid ->
@@ -308,7 +412,6 @@ class Engine(val players: JSONArray) {
                     finalizeSale(winnerId, curPrice, usedRtm = false)
                     return null
                 }
-                // RTM requested! Check if original winner can afford at least one step raise
                 val winnerObj = members().optJSONObject(winnerId)
                 val minRaise = curPrice + nextIncrement(curPrice, true)
                 if (winnerObj != null && canSignPlayer(winnerObj, p, minRaise) == null) {
@@ -336,7 +439,6 @@ class Engine(val players: JSONArray) {
                 if (rtmObj != null && canSignPlayer(rtmObj, p, newPrice) == null) {
                     state.put("rtmPrice", newPrice).put("phase", "RTM_FINAL").put("left", 10)
                 } else {
-                    // RTM team cannot afford raised price -> winner wins immediately
                     finalizeSale(winnerId, newPrice, usedRtm = false)
                 }
                 return null
@@ -392,6 +494,7 @@ class Engine(val players: JSONArray) {
                 .put("role", p.getString("role"))
                 .put("country", country)
                 .put("rtm", usedRtm)
+                .put("set", currentSetCode())
                 .put("playerId", state.getJSONArray("queue").getInt(state.getInt("index")))
         )
         state.put("phase", "RESULT").put("left", 3)
@@ -410,10 +513,11 @@ class Engine(val players: JSONArray) {
     fun tick(): Boolean {
         if (state.optBoolean("paused")) return false
         val phase = state.optString("phase")
-        if (phase !in listOf("LIVE", "RESULT", "RTM_ASK", "RTM_COUNTER", "RTM_FINAL")) return false
+        if (phase !in listOf("SET_INTRO", "LIVE", "RESULT", "RTM_ASK", "RTM_COUNTER", "RTM_FINAL")) return false
         state.put("left", state.getInt("left") - 1)
         if (state.getInt("left") <= 0) {
             when (phase) {
+                "SET_INTRO" -> beginLiveFromSetIntro()
                 "LIVE" -> sell()
                 "RTM_ASK" -> finalizeSale(state.optString("rtmWinnerId"), state.optInt("rtmPrice"), usedRtm = false)
                 "RTM_COUNTER" -> {
@@ -436,9 +540,14 @@ class Engine(val players: JSONArray) {
             val s = sales.getJSONObject(i)
             latest[s.getInt("playerId")] = s.getString("team")
         }
-        val q = latest.filterValues { it == "UNSOLD" }.keys.toList()
-        if (q.isNotEmpty()) {
-            state.put("queue", JSONArray(q)).put("index", 0)
+        val unsoldIds = latest.filterValues { it == "UNSOLD" }.keys.shuffled()
+        if (unsoldIds.isNotEmpty()) {
+            val qSets = JSONArray()
+            unsoldIds.forEach { qSets.put(players.getJSONObject(it).optString("set", "UC1")) }
+            state.put("queue", JSONArray(unsoldIds))
+                .put("queueSets", qSets)
+                .put("lastSet", "")
+                .put("index", 0)
             next(false)
         }
     }

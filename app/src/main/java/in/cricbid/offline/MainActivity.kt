@@ -289,6 +289,7 @@ class MainActivity : Activity() {
 
         val totalPlayers = engine.players.length()
         val legendCount = (0 until totalPlayers).count { engine.players.getJSONObject(it).optBoolean("legend", false) }
+        val cachedPhotos = PhotoCache.cachedCount(this, engine.players)
 
         val hero = card(UiTheme.BG_CARD, UiTheme.GOLD, 20).apply {
             background = UiTheme.gradientCard(
@@ -310,7 +311,7 @@ class MainActivity : Activity() {
         listOf(
             totalPlayers.toString() to "Total Players",
             legendCount.toString() to "Legends & Icons",
-            "5 Modes" to "RTM / Classic"
+            "8 Sets" to "Random Draw"
         ).forEachIndexed { idx, (big, sub) ->
             val box = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
@@ -364,6 +365,9 @@ class MainActivity : Activity() {
         })
         exploreCard.addView(actionButton("IPL 2026 Squads & Current Purses", UiTheme.BG_CARD_ALT, UiTheme.TEXT_PRIMARY, UiTheme.PURPLE) {
             showIplSquads()
+        })
+        exploreCard.addView(actionButton("Download Real Player Photos ($cachedPhotos/$totalPlayers cached)", UiTheme.BG_CARD_ALT, UiTheme.GOLD_LIGHT, UiTheme.GOLD) {
+            startPhotoPreload()
         })
         exploreCard.addView(actionButton("Open Bluetooth Settings", UiTheme.BG_SURFACE, UiTheme.TEXT_SECONDARY, UiTheme.BORDER_SUBTLE) {
             startActivity(Intent(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS))
@@ -475,10 +479,19 @@ class MainActivity : Activity() {
         header.addView(searchBox)
 
         var activeFilter = "ALL"
+        var activeSet = "ALL"
         val filterRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
+            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                bottomMargin = dp(8)
+            }
+        }
+        val setScroll = HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
             layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
         }
+        val setRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        setScroll.addView(setRow)
         val listContainer = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
 
         fun refreshList() {
@@ -492,8 +505,9 @@ class MainActivity : Activity() {
                     "ALL" -> {}
                     else -> if (p.optString("role") != activeFilter) continue
                 }
+                if (activeSet != "ALL" && p.optString("set") != activeSet) continue
                 if (q.isNotEmpty()) {
-                    val hay = "${p.optString("name")} ${p.optString("iplTeam")} ${p.optString("country")} ${p.optString("style")}".lowercase(Locale.US)
+                    val hay = "${p.optString("name")} ${p.optString("iplTeam")} ${p.optString("country")} ${p.optString("style")} ${p.optString("setName")}".lowercase(Locale.US)
                     if (!hay.contains(q)) continue
                 }
                 matched.add(p)
@@ -509,6 +523,31 @@ class MainActivity : Activity() {
                     setPadding(0, dp(10), 0, dp(10))
                 })
             }
+        }
+
+        val setChips = mutableMapOf<String, TextView>()
+        val setOptions = listOf("ALL") + Engine.SET_ORDER
+        setOptions.forEachIndexed { idx, sc ->
+            val title = if (sc == "ALL") "ALL SETS" else "$sc"
+            val sChip = pill(title, if (sc == activeSet) UiTheme.GOLD else UiTheme.BG_SURFACE, if (sc == activeSet) Color.BLACK else UiTheme.TEXT_MUTED).apply {
+                textSize = 10.5f
+                setPadding(dp(10), dp(6), dp(10), dp(6))
+                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                    if (idx < setOptions.size - 1) rightMargin = dp(6)
+                }
+                UiTheme.attachHoverAndPress(this)
+                setOnClickListener {
+                    activeSet = sc
+                    setChips.forEach { (k, v) ->
+                        val sel = k == activeSet
+                        v.background = UiTheme.roundedCard(if (sel) UiTheme.GOLD else UiTheme.BG_SURFACE, UiTheme.BORDER_SUBTLE, 1, 16, this@MainActivity)
+                        v.setTextColor(if (sel) Color.BLACK else UiTheme.TEXT_MUTED)
+                    }
+                    refreshList()
+                }
+            }
+            setChips[sc] = sChip
+            setRow.addView(sChip)
         }
 
         val chips = mutableMapOf<String, TextView>()
@@ -541,6 +580,7 @@ class MainActivity : Activity() {
             filterRow.addView(chip)
         }
         header.addView(filterRow)
+        header.addView(setScroll)
         root.addView(header)
         root.addView(listContainer)
 
@@ -598,6 +638,13 @@ class MainActivity : Activity() {
         }
         if (iplTeam.isNotEmpty() && meta != null) {
             metaRow.addView(pill(iplTeam, meta.primaryColor, if (iplTeam == "CSK") Color.BLACK else Color.WHITE).apply {
+                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+                    .apply { rightMargin = dp(6) }
+            })
+        }
+        val setCode = p.optString("set", "")
+        if (setCode.isNotEmpty()) {
+            metaRow.addView(pill(setCode, UiTheme.BG_SURFACE, UiTheme.CYAN).apply {
                 layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT)
                     .apply { rightMargin = dp(6) }
             })
@@ -827,27 +874,27 @@ class MainActivity : Activity() {
                         Engine.MODE_MEGA_RTM -> {
                             budgetInput.setText("125")
                             budgetInput.isEnabled = true
-                            ruleSummary.text = "Rules: Max 25 Players • Max 8 Overseas • 3 RTM Cards/Team • Current Pool (234)"
+                            ruleSummary.text = "Sets M1→UC1 (Random Draw) • Max 25 • 8 Overseas • 3 RTM/Team • 263 Players"
                         }
                         Engine.MODE_MEGA_NO_RTM -> {
                             budgetInput.setText("125")
                             budgetInput.isEnabled = true
-                            ruleSummary.text = "Rules: Max 25 Players • Max 8 Overseas • No RTM • Current Pool (234)"
+                            ruleSummary.text = "Sets M1→UC1 (Random Draw) • Max 25 • 8 Overseas • No RTM • 263 Players"
                         }
                         Engine.MODE_MINI -> {
                             budgetInput.setText("64")
                             budgetInput.isEnabled = false
-                            ruleSummary.text = "Rules: Real IPL 2026 Pre-Auction Team Purses (KKR ₹64.3Cr .. MI ₹2.75Cr) • Max 25 • 8 Overseas"
+                            ruleSummary.text = "Sets M1→UC1 (Random Draw) • IPL 2026 Team Purses • Max 25 • 8 Overseas"
                         }
                         Engine.MODE_CLASSIC_11 -> {
                             budgetInput.setText("100")
                             budgetInput.isEnabled = true
-                            ruleSummary.text = "Rules: Playing XI Battle • Max 11 Players • Max 4 Overseas • Curated 90 Current Stars"
+                            ruleSummary.text = "Sets M1→SP1 (Random Draw) • Max 11 Players • Max 4 Overseas • Curated Stars"
                         }
                         Engine.MODE_LEGENDS_11 -> {
                             budgetInput.setText("100")
                             budgetInput.isEnabled = true
-                            ruleSummary.text = "Rules: All-Time Legends XI • Max 11 Players • Max 4 Overseas • 79 Icons & Legends"
+                            ruleSummary.text = "Legends Sets (Random Draw) • Max 11 Players • Max 4 Overseas • 113 Icons"
                         }
                         else -> {
                             budgetInput.isEnabled = true
@@ -1074,6 +1121,14 @@ class MainActivity : Activity() {
 
         when (phase) {
             "LOBBY" -> renderLobby()
+            "SET_INTRO" -> {
+                val sc = engine.currentSetCode()
+                if (currentScreenTag == "AUCTION_SET_$sc" && liveRing != null) {
+                    liveRing?.update(s.optInt("left", 0), 4, s.optBoolean("paused"))
+                } else {
+                    renderSetIntro()
+                }
+            }
             "LIVE" -> {
                 if (currentScreenTag == "AUCTION_LIVE" && lastLivePlayerIdx == idx && liveRing != null) {
                     updateLiveStageInPlace()
@@ -1108,6 +1163,87 @@ class MainActivity : Activity() {
         box.addView(actionButton("Reconnect to Host", UiTheme.CYAN, Color.BLACK) { connect() })
         box.addView(actionButton("Cancel & Exit", UiTheme.BG_SURFACE, UiTheme.CRIMSON, UiTheme.CRIMSON) { showHome() })
         root.addView(box)
+    }
+
+    private fun startPhotoPreload() {
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(18), dp(20), dp(18))
+            setBackgroundColor(UiTheme.BG_SURFACE)
+        }
+        val title = label("DOWNLOADING REAL PLAYER PHOTOS", 16f, UiTheme.GOLD, bold = true)
+        val progressTxt = label("Connecting to Wikipedia Commons (0/${engine.players.length()})...", 13f, UiTheme.TEXT_SECONDARY).apply {
+            setPadding(0, dp(8), 0, dp(8))
+        }
+        val bar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
+            max = engine.players.length()
+            progress = 0
+        }
+        box.addView(title)
+        box.addView(progressTxt)
+        box.addView(bar)
+
+        val dlg = AlertDialog.Builder(this)
+            .setView(box)
+            .setNegativeButton("Hide (Continues in Background)", null)
+            .show()
+
+        PhotoCache.preloadAll(
+            this,
+            engine.players,
+            onProgress = { done, total, hits ->
+                bar.progress = done
+                progressTxt.text = "Checked $done/$total players • $hits real photos cached offline"
+            },
+            onComplete = { hits ->
+                if (dlg.isShowing) dlg.dismiss()
+                toast("Cached $hits real player photos for offline use!")
+                if (currentScreenTag == "HOME") showHome()
+            }
+        )
+    }
+
+    private fun renderSetIntro() {
+        val s = engine.state
+        val sc = engine.currentSetCode()
+        val setTitle = engine.currentSetTitle()
+        val setCount = engine.countInSet(sc)
+
+        val (root, celebration) = newStage("AUCTION_SET_$sc", withCelebration = true)
+        celebration?.burst(intArrayOf(UiTheme.GOLD, UiTheme.CYAN, UiTheme.EMERALD, Color.WHITE))
+
+        val banner = card(UiTheme.BG_CARD, UiTheme.GOLD, 20).apply {
+            background = UiTheme.gradientCard(
+                intArrayOf(0xFF1F2A4A.toInt(), 0xFF0E1629.toInt()),
+                UiTheme.GOLD, 2, 20, this@MainActivity
+            )
+            setPadding(dp(20), dp(28), dp(20), dp(28))
+            gravity = Gravity.CENTER_HORIZONTAL
+        }
+
+        banner.addView(pill("OFFICIAL AUCTION SET • $sc", 0x44F5B700, UiTheme.GOLD_LIGHT))
+        banner.addView(space(14))
+        banner.addView(label(setTitle.uppercase(Locale.US), 26f, UiTheme.TEXT_PRIMARY, bold = true, center = true))
+        banner.addView(label("$setCount Players in Set • Random Draw Order", 14f, UiTheme.CYAN, bold = true, center = true).apply {
+            setPadding(0, dp(6), 0, dp(16))
+        })
+
+        val ring = CountdownRingView(this).apply {
+            layoutParams = LinearLayout.LayoutParams(dp(84), dp(84))
+            update(s.optInt("left", 4), 4, s.optBoolean("paused"))
+        }.also { liveRing = it }
+        banner.addView(ring)
+
+        if (host) {
+            banner.addView(space(16))
+            banner.addView(actionButton("Draw First Player Now", UiTheme.EMERALD, Color.BLACK) {
+                engine.beginLiveFromSetIntro()
+                publish()
+            })
+        }
+
+        UiTheme.animateEnter(banner, 0)
+        root.addView(banner)
     }
 
     private fun renderLobby() {
@@ -1198,7 +1334,8 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         }
-        topLeft.addView(label("${s.optString("mode")} • ${idx + 1}/$queueLen", 11.5f, UiTheme.GOLD, bold = true))
+        val (posSet, totSet) = engine.positionInSet()
+        topLeft.addView(label("SET ${engine.currentSetCode()} ($posSet/$totSet) • ${engine.currentSetTitle()}", 11.5f, UiTheme.GOLD, bold = true))
         topLeft.addView(
             label(
                 formatMySummary(me),
@@ -1353,6 +1490,10 @@ class MainActivity : Activity() {
                 }.also { livePauseBtn = it }
             )
             hostBar.addView(hRow)
+            hostBar.addView(actionButton("Skip to Next Set", UiTheme.BG_CARD_ALT, UiTheme.CYAN, UiTheme.CYAN) {
+                engine.skipToNextSet()
+                publish()
+            })
             hostBar.addView(actionButton("Finish Auction & Crown Winner", UiTheme.BG_SURFACE, UiTheme.PURPLE, UiTheme.PURPLE) {
                 AlertDialog.Builder(this)
                     .setTitle("Finish Auction Early?")
