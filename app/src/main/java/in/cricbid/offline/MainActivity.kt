@@ -10,10 +10,12 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.os.*
 import android.text.Editable
+import android.text.InputType
 import android.text.TextWatcher
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowInsets
 import android.view.WindowManager
 import android.view.animation.OvershootInterpolator
 import android.widget.*
@@ -133,11 +135,28 @@ class MainActivity : Activity() {
         )
         val scroll = ScrollView(this).apply {
             isFillViewport = true
+            clipToPadding = false
             overScrollMode = View.OVER_SCROLL_ALWAYS
         }
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(18), dp(16), dp(28))
+            setPadding(dp(16), dp(36), dp(16), dp(28))
+        }
+        scroll.setOnApplyWindowInsetsListener { _, insets ->
+            @Suppress("DEPRECATION")
+            val topPad = if (Build.VERSION.SDK_INT >= 30) {
+                insets.getInsets(WindowInsets.Type.systemBars()).top
+            } else {
+                insets.systemWindowInsetTop
+            }
+            @Suppress("DEPRECATION")
+            val botPad = if (Build.VERSION.SDK_INT >= 30) {
+                insets.getInsets(WindowInsets.Type.systemBars()).bottom
+            } else {
+                insets.systemWindowInsetBottom
+            }
+            root.setPadding(dp(16), topPad + dp(14), dp(16), botPad + dp(24))
+            insets
         }
         scroll.addView(root)
         outer.addView(scroll, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
@@ -874,7 +893,9 @@ class MainActivity : Activity() {
         form.addView(teamSpin)
 
         form.addView(label("4-Digit Room Code", 12f, UiTheme.TEXT_SECONDARY, bold = true))
-        val codeInput = field("e.g. 4821", if (create) (1000..9999).random().toString() else "")
+        val codeInput = field(if (create) "4-digit room code" else "Enter 4-digit code shown on Host", if (create) (1000..9999).random().toString() else "").apply {
+            inputType = InputType.TYPE_CLASS_NUMBER
+        }
         form.addView(codeInput)
 
         var modeSpin: Spinner? = null
@@ -1120,7 +1141,15 @@ class MainActivity : Activity() {
                     engine.state = msg.getJSONObject("state")
                     render()
                 }
-                "error" -> toast(msg.optString("message"))
+                "error" -> {
+                    val errMsg = msg.optString("message")
+                    status = errMsg
+                    liveStatusView?.apply {
+                        text = errMsg
+                        setTextColor(UiTheme.CRIMSON)
+                    }
+                    toast(errMsg)
+                }
             }
         }
     }
@@ -1223,12 +1252,58 @@ class MainActivity : Activity() {
         box.addView(label("Room $code • Team $team", 14f, UiTheme.GOLD_LIGHT, center = true).apply {
             setPadding(0, dp(6), 0, dp(6))
         })
-        box.addView(label(status.ifEmpty { "Waiting for Bluetooth handshake..." }, 13f, UiTheme.TEXT_MUTED, center = true).apply {
-            setPadding(0, 0, 0, dp(12))
-        }.also { liveStatusView = it })
+        val isErr = status.contains("Wrong", true) || status.contains("unavailable", true) ||
+            status.contains("failed", true) || status.contains("already", true)
+        box.addView(
+            label(
+                status.ifEmpty { "Waiting for Bluetooth handshake..." },
+                13.5f,
+                if (isErr) UiTheme.CRIMSON else UiTheme.TEXT_MUTED,
+                bold = isErr,
+                center = true
+            ).apply {
+                setPadding(0, 0, 0, dp(14))
+            }.also { liveStatusView = it }
+        )
+        box.addView(actionButton("Edit Room Code / Team & Reconnect", UiTheme.GOLD, Color.BLACK) {
+            showEditJoinDialog()
+        })
         box.addView(actionButton("Reconnect to Host", UiTheme.CYAN, Color.BLACK) { connect() })
         box.addView(actionButton("Cancel & Exit", UiTheme.BG_SURFACE, UiTheme.CRIMSON, UiTheme.CRIMSON) { showHome() })
         root.addView(box)
+    }
+
+    private fun showEditJoinDialog() {
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(18), dp(18), dp(18), dp(18))
+            setBackgroundColor(UiTheme.BG_SURFACE)
+        }
+        box.addView(label("UPDATE ROOM CODE / TEAM", 17f, UiTheme.GOLD, bold = true))
+        box.addView(space(8))
+        box.addView(label("4-Digit Room Code (from Host's screen)", 12f, UiTheme.TEXT_SECONDARY, bold = true))
+        val cInput = field("Enter 4-digit code", code).apply { inputType = InputType.TYPE_CLASS_NUMBER }
+        box.addView(cInput)
+        box.addView(label("Select Franchise", 12f, UiTheme.TEXT_SECONDARY, bold = true))
+        val tSpin = spinner(engine.teams.map { "$it — ${engine.teamMeta[it]!!.fullName}" }, engine.teams.indexOf(team).coerceAtLeast(0))
+        box.addView(tSpin)
+
+        AlertDialog.Builder(this)
+            .setView(box)
+            .setPositiveButton("Reconnect Now") { _, _ ->
+                val newCode = cInput.text.toString().trim()
+                if (newCode.length != 4) {
+                    toast("Enter a valid 4-digit code")
+                    return@setPositiveButton
+                }
+                code = newCode
+                team = engine.teams[tSpin.selectedItemPosition]
+                status = "Reconnecting to Room $code as $team..."
+                connect()
+                renderWaitingForHost()
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
     }
 
     private fun startPhotoPreload() {
