@@ -37,7 +37,7 @@ class MainActivity : Activity() {
     private var team = "CSK"
     private var code = ""
     private var remote: BluetoothDevice? = null
-    private lateinit var id: String
+    private lateinit var myId: String
     private val prefs by lazy { getSharedPreferences("cricbid", MODE_PRIVATE) }
 
     // Screen tracking to avoid rebuilding Live Auction UI every 1s tick
@@ -71,7 +71,7 @@ class MainActivity : Activity() {
         window.navigationBarColor = UiTheme.BG_DEEP
 
         engine = Engine(JSONArray(assets.open("players.json").bufferedReader().use { it.readText() }))
-        id = prefs.getString("id", null) ?: UUID.randomUUID().toString().also {
+        myId = prefs.getString("id", null) ?: UUID.randomUUID().toString().also {
             prefs.edit().putString("id", it).apply()
         }
 
@@ -781,7 +781,7 @@ class MainActivity : Activity() {
                     }
                     val chosenMode = modeSpin!!.selectedItem.toString()
                     engine.reset(b * 100, s, chosenMode, code)
-                    engine.join(id, name, team)
+                    engine.join(myId, name, team)
                     host = true
                     active = true
                     lastLivePlayerIdx = -1
@@ -851,7 +851,7 @@ class MainActivity : Activity() {
             d,
             JSONObject()
                 .put("type", "join")
-                .put("id", id)
+                .put("id", myId)
                 .put("name", name)
                 .put("team", team)
                 .put("code", code)
@@ -868,7 +868,7 @@ class MainActivity : Activity() {
                     return
                 }
                 val who = msg.getString("id")
-                if (who == id || transport?.peers?.any { it !== peer && it.id == who } == true) {
+                if (who == myId || transport?.peers?.any { it !== peer && it.id == who } == true) {
                     sendError(peer, "Identity already connected")
                     return
                 }
@@ -917,10 +917,10 @@ class MainActivity : Activity() {
         val s = engine.state
         if (host) {
             if (type == "bid") {
-                val err = engine.bid(id, s.getInt("price"), s.getInt("index"))
+                val err = engine.bid(myId, s.getInt("price"), s.getInt("index"))
                 if (err != null) toast(err) else publish()
             } else {
-                engine.pass(id)
+                engine.pass(myId)
                 publish()
             }
         } else {
@@ -1043,7 +1043,7 @@ class MainActivity : Activity() {
         val (root, _) = newStage("AUCTION_LIVE")
         val queueLen = s.optJSONArray("queue")?.length() ?: 1
         val members = engine.members()
-        val me = members.optJSONObject(id)
+        val me = members.optJSONObject(myId)
 
         // Top Broadcast Strip
         val topBar = LinearLayout(this).apply {
@@ -1253,7 +1253,7 @@ class MainActivity : Activity() {
         val leaderId = s.optString("leader", "")
         val paused = s.optBoolean("paused")
         val members = engine.members()
-        val me = members.optJSONObject(id)
+        val me = members.optJSONObject(myId)
 
         liveRing?.update(s.optInt("left", 0), s.optInt("seconds", 15), paused)
         liveStatusView?.text = status
@@ -1278,7 +1278,7 @@ class MainActivity : Activity() {
             } else if (leaderObj != null) {
                 val lTeam = leaderObj.optString("team")
                 text = "Leading: $lTeam (${leaderObj.optString("name")})"
-                setTextColor(if (leaderId == id) UiTheme.EMERALD else UiTheme.CYAN)
+                setTextColor(if (leaderId == myId) UiTheme.EMERALD else UiTheme.CYAN)
             } else {
                 text = "No bids yet • Opening at base price"
                 setTextColor(UiTheme.TEXT_MUTED)
@@ -1288,8 +1288,8 @@ class MainActivity : Activity() {
         val hasLeader = leaderId.isNotEmpty()
         val nextPrice = price + engine.nextIncrement(price, hasLeader)
         val passedArr = s.optJSONArray("passed")
-        val iPassed = passedArr != null && (0 until passedArr.length()).any { passedArr.optString(it) == id }
-        val iLead = leaderId == id
+        val iPassed = passedArr != null && (0 until passedArr.length()).any { passedArr.optString(it) == myId }
+        val iLead = leaderId == myId
 
         liveBidBtn?.apply {
             when {
@@ -1332,15 +1332,15 @@ class MainActivity : Activity() {
         standings.forEach { st ->
             val tMeta = engine.teamMeta[st.teamCode]
             val pColor = tMeta?.primaryColor ?: UiTheme.CYAN
-            val connected = st.memberId == id || !host || transport?.peers?.any { it.id == st.memberId } == true
+            val connected = st.memberId == myId || !host || transport?.peers?.any { it.id == st.memberId } == true
 
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
                 setPadding(dp(12), dp(10), dp(12), dp(10))
                 background = UiTheme.roundedCard(
-                    if (st.memberId == id) UiTheme.BG_CARD_ALT else UiTheme.BG_CARD,
-                    if (st.memberId == id) pColor else UiTheme.BORDER_SUBTLE,
+                    if (st.memberId == myId) UiTheme.BG_CARD_ALT else UiTheme.BG_CARD,
+                    if (st.memberId == myId) pColor else UiTheme.BORDER_SUBTLE,
                     1,
                     14,
                     this@MainActivity
