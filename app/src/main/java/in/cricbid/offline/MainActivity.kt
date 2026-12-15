@@ -39,6 +39,9 @@ class MainActivity : Activity() {
     private var team = "CSK"
     private var code = ""
     private var remote: BluetoothDevice? = null
+    private var availableJoinTeams: List<String>? = null
+    private var joinedRoomMode = ""
+    private var joinedRoomSquadSize = 25
     private lateinit var myId: String
     private val prefs by lazy { getSharedPreferences("cricbid", MODE_PRIVATE) }
 
@@ -984,13 +987,24 @@ class MainActivity : Activity() {
         val nameInput = field("Enter your name", prefs.getString("name", "") ?: "")
         form.addView(nameInput)
 
-        form.addView(label("Select Franchise", 12f, UiTheme.TEXT_SECONDARY, bold = true))
-        val teamLabels = engine.teams.map { t ->
-            val m = engine.teamMeta[t]!!
-            "$t — ${m.fullName} (2026 Purse: ${money(m.preAuctionPurseLakhs)})"
+        var teamSpin: Spinner? = null
+        if (create) {
+            form.addView(label("Select Franchise", 12f, UiTheme.TEXT_SECONDARY, bold = true))
+            val teamLabels = engine.teams.map { t ->
+                val m = engine.teamMeta[t]!!
+                "$t — ${m.fullName} (2026 Purse: ${money(m.preAuctionPurseLakhs)})"
+            }
+            teamSpin = spinner(teamLabels, engine.teams.indexOf(team).coerceAtLeast(0))
+            form.addView(teamSpin)
+        } else {
+            form.addView(
+                label(
+                    "Franchise Picker: Once connected to Host, only unpicked franchises will be shown (teams already claimed by Host or other friends are hidden).",
+                    11.5f,
+                    UiTheme.CYAN
+                ).apply { setPadding(dp(2), dp(2), dp(2), dp(10)) }
+            )
         }
-        val teamSpin = spinner(teamLabels, engine.teams.indexOf(team).coerceAtLeast(0))
-        form.addView(teamSpin)
 
         form.addView(label("4-Digit Room Code", 12f, UiTheme.TEXT_SECONDARY, bold = true))
         val codeInput = field(
@@ -1063,31 +1077,31 @@ class MainActivity : Activity() {
                         Engine.MODE_MEGA_RTM -> {
                             budgetInput.setText("125")
                             budgetInput.isEnabled = true
-                            ruleSummary.text = "Sets M1→UC1 (Random Draw) • Max 25 • 8 Overseas • 3 RTM/Team"
+                            ruleSummary.text = "Sets M1→UC1 (Random Draw) • Max 25 • 8 OVS • 3 RTM • ${Engine.roleBoundsFor(25).summaryText()}"
                         }
                         Engine.MODE_MEGA_NO_RTM -> {
                             budgetInput.setText("125")
                             budgetInput.isEnabled = true
-                            ruleSummary.text = "Sets M1→UC1 (Random Draw) • Max 25 • 8 Overseas • No RTM"
+                            ruleSummary.text = "Sets M1→UC1 (Random Draw) • Max 25 • 8 OVS • No RTM • ${Engine.roleBoundsFor(25).summaryText()}"
                         }
                         Engine.MODE_MINI -> {
                             budgetInput.setText("64")
                             budgetInput.isEnabled = false
-                            ruleSummary.text = "Sets M1→UC1 (Random Draw) • IPL 2026 Team Purses • Max 25 • 8 Overseas"
+                            ruleSummary.text = "Sets M1→UC1 (Random Draw) • IPL 2026 Purses • Max 25 • 8 OVS • ${Engine.roleBoundsFor(25).summaryText()}"
                         }
                         Engine.MODE_CLASSIC_11 -> {
                             budgetInput.setText("100")
                             budgetInput.isEnabled = true
-                            ruleSummary.text = "Sets M1→SP1 (Random Draw) • Max 11 Players • Max 4 Overseas"
+                            ruleSummary.text = "Sets M1→SP1 (Random Draw) • Max 11 • 4 OVS • ${Engine.roleBoundsFor(11).summaryText()}"
                         }
                         Engine.MODE_LEGENDS_11 -> {
                             budgetInput.setText("100")
                             budgetInput.isEnabled = true
-                            ruleSummary.text = "Legends Sets (Random Draw) • Max 11 Players • Max 4 Overseas"
+                            ruleSummary.text = "Legends Sets (Random Draw) • Max 11 • 4 OVS • ${Engine.roleBoundsFor(11).summaryText()}"
                         }
                         else -> {
                             budgetInput.isEnabled = true
-                            ruleSummary.text = "Rules: Configure custom squad size, overseas cap, purse & RTM below."
+                            ruleSummary.text = "Custom: 25-squad (${Engine.roleBoundsFor(25).summaryText()}) or 11-squad (${Engine.roleBoundsFor(11).summaryText()})."
                         }
                     }
                 }
@@ -1104,7 +1118,6 @@ class MainActivity : Activity() {
                 Color.BLACK
             ) {
                 name = nameInput.text.toString().trim()
-                team = engine.teams[teamSpin.selectedItemPosition]
                 code = codeInput.text.toString().trim()
                 if (name.isEmpty() || code.length != 4) {
                     toast("Enter your name and a 4-digit room code")
@@ -1112,6 +1125,7 @@ class MainActivity : Activity() {
                 }
                 prefs.edit().putString("name", name).apply()
                 if (create) {
+                    team = engine.teams[teamSpin!!.selectedItemPosition]
                     val b = budgetInput?.text.toString().toIntOrNull()
                     val s = secondsInput?.text.toString().toIntOrNull()
                     if (b == null || b !in 1..1000 || s == null || s !in 5..120) {
@@ -1160,6 +1174,9 @@ class MainActivity : Activity() {
                 remote = devices[i]
                 host = false
                 active = true
+                availableJoinTeams = null
+                joinedRoomMode = ""
+                team = ""
                 engine.state = JSONObject()
                 lastLivePlayerIdx = -1
                 connect()
@@ -1202,22 +1219,58 @@ class MainActivity : Activity() {
     private fun connect() {
         startTransport()
         val d = remote ?: return
-        transport?.connect(
-            d,
+        val alreadyJoined = engine.state.has("members") && engine.members().has(myId) && team.isNotEmpty()
+        val hello = if (alreadyJoined) {
             JSONObject()
                 .put("type", "join")
                 .put("id", myId)
                 .put("name", name)
                 .put("team", team)
                 .put("code", code)
-                .toString()
-        )
+        } else {
+            availableJoinTeams = null
+            JSONObject()
+                .put("type", "probe")
+                .put("id", myId)
+                .put("name", name)
+                .put("code", code)
+        }
+        transport?.connect(d, hello.toString())
+    }
+
+    private fun buildTeamsPayload(): String {
+        return JSONObject()
+            .put("type", "teams")
+            .put("available", JSONArray(engine.availableTeams()))
+            .put("mode", engine.state.optString("mode"))
+            .put("maxSquad", engine.maxSquad())
+            .toString()
     }
 
     private fun receive(peer: Transport.Peer, msg: JSONObject) {
         val type = msg.optString("type")
         if (host) {
-            if (type == "join") {
+            if (type == "probe") {
+                if (msg.optString("code") != engine.state.optString("code")) {
+                    sendError(peer, "Wrong room code (Host is ${engine.state.optString("code")})")
+                    return
+                }
+                val who = msg.optString("id")
+                if (who.isNotEmpty() && engine.members().has(who)) {
+                    if (transport?.peers?.any { it !== peer && it.id == who } == true) {
+                        sendError(peer, "Identity already connected")
+                        return
+                    }
+                    peer.id = who
+                    publish()
+                    return
+                }
+                if (engine.state.optString("phase") != "LOBBY") {
+                    sendError(peer, "Auction already started")
+                    return
+                }
+                peer.send(buildTeamsPayload())
+            } else if (type == "join") {
                 if (msg.optString("code") != engine.state.optString("code")) {
                     sendError(peer, "Wrong room code (Host is ${engine.state.optString("code")})")
                     return
@@ -1230,6 +1283,9 @@ class MainActivity : Activity() {
                 val err = engine.join(who, msg.getString("name"), msg.getString("team"))
                 if (err != null) {
                     sendError(peer, err)
+                    if (err == "Team unavailable" && engine.state.optString("phase") == "LOBBY") {
+                        peer.send(buildTeamsPayload())
+                    }
                     return
                 }
                 peer.id = who
@@ -1253,7 +1309,18 @@ class MainActivity : Activity() {
             }
         } else {
             when (type) {
+                "teams" -> {
+                    val arr = msg.optJSONArray("available") ?: JSONArray()
+                    val avail = (0 until arr.length()).map { arr.optString(it) }.filter { it.isNotEmpty() }
+                    availableJoinTeams = avail
+                    joinedRoomMode = msg.optString("mode", "")
+                    joinedRoomSquadSize = msg.optInt("maxSquad", 25)
+                    if (team !in avail) team = avail.firstOrNull() ?: ""
+                    status = if (avail.isEmpty()) "All 10 franchises are already taken" else "Connected! Pick an available franchise below."
+                    if (!engine.state.has("members")) renderWaitingForHost()
+                }
                 "state" -> {
+                    availableJoinTeams = null
                     engine.state = msg.getJSONObject("state")
                     render()
                 }
@@ -1278,6 +1345,10 @@ class MainActivity : Activity() {
         engine.state.put("rev", engine.state.optInt("rev") + 1)
         prefs.edit().putString("save", engine.state.toString()).apply()
         transport?.broadcast(JSONObject().put("type", "state").put("state", engine.state).toString())
+        if (host && engine.state.optString("phase") == "LOBBY") {
+            val payload = buildTeamsPayload()
+            transport?.peers?.filter { it.id.isEmpty() }?.forEach { it.send(payload) }
+        }
         render()
     }
 
@@ -1363,9 +1434,74 @@ class MainActivity : Activity() {
 
     private fun renderWaitingForHost() {
         val (root, _) = newStage("WAITING")
+        val avail = availableJoinTeams
+        if (avail != null) {
+            val pickBox = card(UiTheme.BG_CARD, UiTheme.EMERALD, 18)
+            pickBox.addView(label("PICK AVAILABLE FRANCHISE", 20f, UiTheme.TEXT_PRIMARY, bold = true, center = true))
+            val infoLine = if (joinedRoomMode.isNotEmpty()) {
+                "Room $code • $joinedRoomMode\n${Engine.roleBoundsFor(joinedRoomSquadSize).summaryText()}"
+            } else {
+                "Room $code • Already-taken franchises are hidden"
+            }
+            pickBox.addView(label(infoLine, 12.5f, UiTheme.GOLD_LIGHT, bold = true, center = true).apply {
+                setPadding(0, dp(6), 0, dp(8))
+            })
+            val takenCount = engine.teams.size - avail.size
+            pickBox.addView(
+                label(
+                    "${avail.size} Available ($takenCount Already Claimed) • Tap a team to join",
+                    12f,
+                    UiTheme.CYAN,
+                    center = true
+                ).apply { setPadding(0, 0, 0, dp(10)) }
+            )
+            val isErr = status.contains("Wrong", true) || status.contains("unavailable", true) ||
+                status.contains("failed", true) || status.contains("taken", true) || status.contains("disconnected", true)
+            pickBox.addView(
+                label(status, 12f, if (isErr) UiTheme.CRIMSON else UiTheme.TEXT_SECONDARY, bold = isErr, center = true)
+                    .apply { setPadding(0, 0, 0, dp(10)) }
+                    .also { liveStatusView = it }
+            )
+            if (avail.isEmpty()) {
+                pickBox.addView(label("All 10 franchises are taken in this room.", 14f, UiTheme.CRIMSON, bold = true, center = true).apply {
+                    setPadding(0, dp(8), 0, dp(14))
+                })
+            } else {
+                avail.forEach { tCode ->
+                    val meta = engine.teamMeta[tCode]!!
+                    val fg = if (tCode == "CSK") Color.BLACK else Color.WHITE
+                    val purseLabel = if (joinedRoomMode == Engine.MODE_MINI) {
+                        " • Purse ${money(meta.preAuctionPurseLakhs)}"
+                    } else ""
+                    pickBox.addView(actionButton("$tCode — ${meta.fullName}$purseLabel", meta.primaryColor, fg) {
+                        team = tCode
+                        status = "Joining Room $code as $tCode..."
+                        liveStatusView?.text = status
+                        transport?.peers?.firstOrNull()?.send(
+                            JSONObject()
+                                .put("type", "join")
+                                .put("id", myId)
+                                .put("name", name)
+                                .put("team", tCode)
+                                .put("code", code)
+                                .toString()
+                        )
+                    })
+                }
+            }
+            pickBox.addView(space(4))
+            pickBox.addView(actionButton("Edit Room Code", UiTheme.BG_CARD_ALT, UiTheme.TEXT_PRIMARY, UiTheme.BORDER_SUBTLE) {
+                showEditJoinDialog()
+            })
+            pickBox.addView(actionButton("Cancel & Exit", UiTheme.BG_SURFACE, UiTheme.CRIMSON, UiTheme.CRIMSON) { showHome() })
+            root.addView(pickBox)
+            return
+        }
+
         val box = card(UiTheme.BG_CARD, UiTheme.CYAN, 18)
         box.addView(label("CONNECTING TO HOST", 20f, UiTheme.TEXT_PRIMARY, bold = true, center = true))
-        box.addView(label("Target Room: $code  •  Team: $team", 14f, UiTheme.GOLD_LIGHT, bold = true, center = true).apply {
+        val subLine = if (team.isNotEmpty()) "Target Room: $code  •  Team: $team" else "Target Room: $code  •  Checking available franchises..."
+        box.addView(label(subLine, 13.5f, UiTheme.GOLD_LIGHT, bold = true, center = true).apply {
             setPadding(0, dp(6), 0, dp(6))
         })
         val isErr = status.contains("Wrong", true) || status.contains("unavailable", true) ||
@@ -1381,7 +1517,7 @@ class MainActivity : Activity() {
                 setPadding(0, 0, 0, dp(14))
             }.also { liveStatusView = it }
         )
-        box.addView(actionButton("Edit Room Code / Team & Reconnect", UiTheme.GOLD, Color.BLACK) {
+        box.addView(actionButton("Edit Room Code & Reconnect", UiTheme.GOLD, Color.BLACK) {
             showEditJoinDialog()
         })
         box.addView(actionButton("Retry Bluetooth Connection", UiTheme.CYAN, Color.BLACK) { connect() })
@@ -1398,26 +1534,24 @@ class MainActivity : Activity() {
             setPadding(dp(18), dp(18), dp(18), dp(18))
             setBackgroundColor(UiTheme.BG_SURFACE)
         }
-        box.addView(label("UPDATE ROOM CODE / TEAM", 17f, UiTheme.GOLD, bold = true))
+        box.addView(label("UPDATE ROOM CODE", 17f, UiTheme.GOLD, bold = true))
         box.addView(space(8))
         box.addView(label("4-Digit Room Code (from Host's screen)", 12f, UiTheme.TEXT_SECONDARY, bold = true))
         val cInput = field("Enter 4-digit code", code).apply { inputType = InputType.TYPE_CLASS_NUMBER }
         box.addView(cInput)
-        box.addView(label("Select Franchise", 12f, UiTheme.TEXT_SECONDARY, bold = true))
-        val tSpin = spinner(engine.teams.map { "$it — ${engine.teamMeta[it]!!.fullName}" }, engine.teams.indexOf(team).coerceAtLeast(0))
-        box.addView(tSpin)
 
         AlertDialog.Builder(this)
             .setView(box)
-            .setPositiveButton("Reconnect Now") { _, _ ->
+            .setPositiveButton("Connect & Load Available Teams") { _, _ ->
                 val newCode = cInput.text.toString().trim()
                 if (newCode.length != 4) {
                     toast("Enter a valid 4-digit code")
                     return@setPositiveButton
                 }
                 code = newCode
-                team = engine.teams[tSpin.selectedItemPosition]
-                status = "Connecting to Room $code as $team..."
+                team = ""
+                availableJoinTeams = null
+                status = "Connecting to Room $code..."
                 connect()
                 renderWaitingForHost()
             }
@@ -1537,8 +1671,8 @@ class MainActivity : Activity() {
         val rtmText = if (engine.rtmEnabled()) "RTM: 3 Cards/Team" else "No RTM"
         header.addView(
             label(
-                "Squad ${engine.maxSquad()} • Max ${engine.maxOverseas()} Overseas • $rtmText • Pool: ${s.optJSONArray("queue")?.length() ?: 0}",
-                12.5f,
+                "Squad ${engine.maxSquad()} • Max ${engine.maxOverseas()} Overseas • $rtmText • Pool: ${s.optJSONArray("queue")?.length() ?: 0}\nRole Balance: ${engine.roleBounds().summaryText()}",
+                12f,
                 UiTheme.TEXT_SECONDARY
             )
         )
@@ -2361,7 +2495,7 @@ class MainActivity : Activity() {
             hero.addView(metrics)
             hero.addView(
                 label(
-                    "Scoring: Top 11 Playing XI Rating (max 4 OVS) + Bench Depth + Role Balance (+25 each for WK, 3 BAT, 2 AR, 3 BOWL)",
+                    "Scoring: Top 11 Playing XI Rating (max 4 OVS) + Bench Depth + Role Balance (+25 each for ${engine.roleBounds().summaryText()})",
                     11f,
                     UiTheme.TEXT_MUTED,
                     center = true
