@@ -635,6 +635,12 @@ class CountdownRingView(context: Context) : View(context) {
             currentSeconds <= 6 -> UiTheme.GOLD
             else -> UiTheme.EMERALD
         }
+        val glowAlpha = if (!paused && currentSeconds <= 3) 95 else 50
+        arcPaint.strokeCap = Paint.Cap.ROUND
+        arcPaint.strokeWidth = stroke * 1.45f
+        arcPaint.color = Color.argb(glowAlpha, Color.red(ringColor), Color.green(ringColor), Color.blue(ringColor))
+        canvas.drawArc(arcRect, -90f, 360f * frac, false, arcPaint)
+
         arcPaint.strokeWidth = stroke
         arcPaint.color = ringColor
         canvas.drawArc(arcRect, -90f, 360f * frac, false, arcPaint)
@@ -817,8 +823,13 @@ class PurseBarView(context: Context, private val barColor: Int = UiTheme.EMERALD
         rect.set(0f, 0f, w, h)
         canvas.drawRoundRect(rect, r, r, trackPaint)
         if (fraction > 0.01f) {
-            rect.set(0f, 0f, w * fraction, h)
+            val fw = w * fraction
+            rect.set(0f, 0f, fw, h)
             canvas.drawRoundRect(rect, r, r, fillPaint)
+            rect.set(0f, 0f, fw, h * 0.45f)
+            trackPaint.color = 0x33FFFFFF
+            canvas.drawRoundRect(rect, r, r, trackPaint)
+            trackPaint.color = 0xFF0B1222.toInt()
         }
     }
 }

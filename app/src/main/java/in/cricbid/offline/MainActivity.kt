@@ -61,6 +61,7 @@ class MainActivity : Activity() {
     private var livePauseBtn: Button? = null
     private var liveStatusView: TextView? = null
     private var liveMyPurseView: TextView? = null
+    private var liveRoleBarView: TextView? = null
     private var liveTeamsContainer: LinearLayout? = null
     private var liveBidTickerRow: LinearLayout? = null
     private var liveJumpRow: LinearLayout? = null
@@ -372,7 +373,7 @@ class MainActivity : Activity() {
             }
         })
         brandCol.addView(label("CRICBID OFFLINE", 24f, UiTheme.TEXT_PRIMARY, bold = true))
-        brandCol.addView(label("Ratings stay secret until Final Verdict", 12f, UiTheme.CYAN, bold = true))
+        brandCol.addView(label("Team Avg/Total revealed after bids • Player ratings secret", 11.5f, UiTheme.CYAN, bold = true))
         brandRow.addView(brandCol)
         hero.addView(brandRow)
 
@@ -1069,6 +1070,16 @@ class MainActivity : Activity() {
             customBox.addView(customRtmCheck)
             form.addView(customBox)
 
+            customSquadSpin.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+                override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                    if (position == 1) {
+                        customOvsSpin.setSelection(1) // 11-player match supports max 4 overseas
+                    }
+                }
+
+                override fun onNothingSelected(parent: AdapterView<*>?) {}
+            }
+
             modeSpin.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
                 override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                     val m = Engine.ALL_MODES[position]
@@ -1621,6 +1632,14 @@ class MainActivity : Activity() {
         banner.addView(label("$setCount Players • Randomized Draw Order", 14f, UiTheme.CYAN, bold = true, center = true).apply {
             setPadding(0, dp(6), 0, dp(16))
         })
+        val skippedIntro = s.optInt("autoSkippedOvs", 0)
+        if (skippedIntro > 0) {
+            banner.addView(pill("SKIPPED $skippedIntro OVERSEAS (ALL OVS SLOTS FULL)", 0x3329B6F6, UiTheme.CYAN).apply {
+                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                    bottomMargin = dp(12)
+                }
+            })
+        }
 
         val ring = CountdownRingView(this).apply {
             layoutParams = LinearLayout.LayoutParams(dp(84), dp(84))
@@ -1641,6 +1660,16 @@ class MainActivity : Activity() {
 
         UiTheme.animateEnter(banner, 0)
         root.addView(banner)
+
+        val standingsBox = card(UiTheme.BG_CARD, UiTheme.BORDER_SUBTLE, 16)
+        standingsBox.addView(label("ALL FRANCHISES • TEAM RATINGS (POST-BID)", 11.5f, UiTheme.CYAN, bold = true).apply {
+            setPadding(0, 0, 0, dp(8))
+        })
+        val teamList = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        populateTeamCards(teamList)
+        standingsBox.addView(teamList)
+        UiTheme.animateEnter(standingsBox, 120)
+        root.addView(standingsBox)
     }
 
     private fun renderLobby() {
@@ -1763,6 +1792,7 @@ class MainActivity : Activity() {
         })
         topLeft.addView(setHeaderRow)
         topLeft.addView(label(formatMySummary(me), 12f, UiTheme.EMERALD, bold = true).also { liveMyPurseView = it })
+        topLeft.addView(label(formatMyRoleProgress(me), 10.5f, UiTheme.GOLD_LIGHT, bold = true).also { liveRoleBarView = it })
         topLeft.addView(label(status, 10.5f, UiTheme.TEXT_MUTED).also { liveStatusView = it })
         topBar.addView(topLeft)
 
@@ -1782,6 +1812,18 @@ class MainActivity : Activity() {
         }.also { liveRing = it }
         topBar.addView(ring)
         root.addView(topBar)
+
+        val autoSkipped = s.optInt("autoSkippedOvs", 0)
+        if (autoSkipped > 0) {
+            val skipCard = card(0x440D2238, UiTheme.CYAN, 14).apply {
+                setPadding(dp(12), dp(8), dp(12), dp(8))
+                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                    bottomMargin = dp(8)
+                }
+            }
+            skipCard.addView(label("Skipped $autoSkipped Overseas player(s) automatically — all franchises full on Overseas!", 11.5f, UiTheme.CYAN, bold = true, center = true))
+            root.addView(skipCard)
+        }
 
         // Spotlight Player Card (Ratings Hidden!)
         val iplTeam = p.optString("iplTeam", "CSK")
@@ -2009,6 +2051,27 @@ class MainActivity : Activity() {
         return "${me.optString("team")} ${money(me.optInt("purse"))} • ${sq?.length() ?: 0}/${engine.maxSquad()} ($ovs/${engine.maxOverseas()} OVS)$rtmSuffix"
     }
 
+    private fun formatMyRoleProgress(me: JSONObject?): String {
+        if (me == null) return ""
+        val sq = me.optJSONArray("squad")
+        var wk = 0
+        var bowl = 0
+        var ar = 0
+        var bat = 0
+        if (sq != null) {
+            for (i in 0 until sq.length()) {
+                when (sq.getJSONObject(i).optString("role", "BAT")) {
+                    "WK" -> wk++
+                    "BOWL" -> bowl++
+                    "AR" -> ar++
+                    else -> bat++
+                }
+            }
+        }
+        val b = engine.roleBounds()
+        return "Roles: WK $wk/${b.minWk} • BOWL $bowl/${b.minBowl} • AR $ar/${b.minAr} • BAT $bat"
+    }
+
     private fun updateLiveStageInPlace() {
         val s = engine.state
         val price = s.optInt("price", 0)
@@ -2021,6 +2084,7 @@ class MainActivity : Activity() {
         liveRing?.update(s.optInt("left", 0), s.optInt("seconds", 15), paused)
         liveStatusView?.text = status
         liveMyPurseView?.text = formatMySummary(me)
+        liveRoleBarView?.text = formatMyRoleProgress(me)
 
         livePriceView?.let { tv ->
             tv.text = money(price)
@@ -2180,6 +2244,18 @@ class MainActivity : Activity() {
         topBar.addView(ring)
         root.addView(topBar)
 
+        val autoSkipped = s.optInt("autoSkippedOvs", 0)
+        if (autoSkipped > 0) {
+            val skipCard = card(0x440D2238, UiTheme.CYAN, 14).apply {
+                setPadding(dp(12), dp(8), dp(12), dp(8))
+                layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+                    bottomMargin = dp(8)
+                }
+            }
+            skipCard.addView(label("Skipped $autoSkipped Overseas player(s) automatically — all franchises full on Overseas!", 11.5f, UiTheme.CYAN, bold = true, center = true))
+            root.addView(skipCard)
+        }
+
         val rtmCard = card(UiTheme.BG_CARD_ALT, UiTheme.GOLD, 18)
         rtmCard.addView(
             avatarFor(p, shimmer = true, showRating = false).apply {
@@ -2285,14 +2361,24 @@ class MainActivity : Activity() {
             val aiTag = if (st.isAi) " [AI]" else ""
             mid.addView(label("${st.ownerName}$aiTag${if (!connected) " (offline)" else ""}", 14f, UiTheme.TEXT_PRIMARY, bold = true))
             val rtmInfo = if (engine.rtmEnabled()) " • RTM:${st.rtmLeft}" else ""
-            val scoreSuffix = if (showRatings) " • ${st.powerScore} pts" else ""
             mid.addView(
                 label(
-                    "Sq ${st.squadSize}/${engine.maxSquad()} (${st.overseasCount}/${engine.maxOverseas()} OVS)$rtmInfo$scoreSuffix",
+                    "Sq ${st.squadSize}/${engine.maxSquad()} (${st.overseasCount}/${engine.maxOverseas()} OVS)$rtmInfo",
                     11f,
                     UiTheme.TEXT_MUTED
                 )
             )
+            if (st.squadSize > 0) {
+                val avgTxt = "%.1f".format(Locale.US, st.squadAvgRating)
+                val ratingLine = if (showRatings) {
+                    "Total ★${st.squadRatingSum} • Avg ★$avgTxt • Power ${st.powerScore} pts"
+                } else {
+                    "Team Total ★${st.squadRatingSum} • Avg ★$avgTxt"
+                }
+                mid.addView(label(ratingLine, 11f, UiTheme.GOLD_LIGHT, bold = true).apply {
+                    setPadding(0, dp(2), 0, 0)
+                })
+            }
             val startPurse = if (engine.state.optString("mode") == Engine.MODE_MINI) {
                 tMeta?.preAuctionPurseLakhs ?: 6400
             } else {
@@ -2325,9 +2411,11 @@ class MainActivity : Activity() {
         }
         box.addView(label("${meta?.fullName ?: st.teamCode} (${st.ownerName})", 18f, UiTheme.TEXT_PRIMARY, bold = true))
         val subTxt = if (showRatings) {
-            "Purse Left: ${money(st.purseLeft)}  •  Power Score: ${st.powerScore}  •  XI Avg: ${"%.1f".format(Locale.US, st.xiAvgRating)}"
+            "Purse Left: ${money(st.purseLeft)}  •  Power: ${st.powerScore}  •  Total ★${st.squadRatingSum}  •  Avg ★${"%.1f".format(Locale.US, st.squadAvgRating)}"
+        } else if (st.squadSize > 0) {
+            "Purse: ${money(st.purseLeft)}  •  Total ★${st.squadRatingSum}  •  Avg ★${"%.1f".format(Locale.US, st.squadAvgRating)}  •  Player ratings hidden"
         } else {
-            "Purse Left: ${money(st.purseLeft)}  •  Squad: ${st.squadSize}/${engine.maxSquad()}  •  Ratings hidden until Finals"
+            "Purse Left: ${money(st.purseLeft)}  •  Squad: 0/${engine.maxSquad()}  •  Player ratings hidden"
         }
         box.addView(label(subTxt, 12f, UiTheme.GOLD_LIGHT).apply { setPadding(0, dp(4), 0, dp(6)) })
 
@@ -2442,6 +2530,16 @@ class MainActivity : Activity() {
         }
 
         root.addView(banner)
+
+        val standingsBox = card(UiTheme.BG_CARD, UiTheme.BORDER_SUBTLE, 16)
+        standingsBox.addView(label("ALL FRANCHISES • TEAM RATINGS (POST-BID)", 11.5f, UiTheme.CYAN, bold = true).apply {
+            setPadding(0, 0, 0, dp(8))
+        })
+        val teamList = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        populateTeamCards(teamList)
+        standingsBox.addView(teamList)
+        UiTheme.animateEnter(standingsBox, 120)
+        root.addView(standingsBox)
     }
 
     // ==================== END-OF-AUCTION RATINGS REVEAL & WINNER ====================

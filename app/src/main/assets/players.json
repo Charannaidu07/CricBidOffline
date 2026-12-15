@@ -2426,7 +2426,7 @@
     "iplTeam": "CSK",
     "base": 200,
     "price": 1800,
-    "rating": 92,
+    "rating": 97,
     "style": "RHB • Opener (C)",
     "matches": 66,
     "runs": 2380,
@@ -4626,7 +4626,7 @@
     "iplTeam": "CSK",
     "base": 100,
     "price": 400,
-    "rating": 90,
+    "rating": 100,
     "style": "RHB • WK Finisher",
     "matches": 264,
     "runs": 5243,
@@ -4659,7 +4659,7 @@
       "econ": 4.7,
       "best": "1/14"
     },
-    "category": "CURRENT",
+    "category": "LEGEND",
     "set": "WK1",
     "setName": "Capped Wicketkeepers"
   },

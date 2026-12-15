@@ -24,6 +24,7 @@ data class TeamStanding(
     val rtmLeft: Int,
     val purseLeft: Int,
     val totalSpent: Int,
+    val squadRatingSum: Int,
     val xiRatingSum: Int,
     val xiAvgRating: Double,
     val squadAvgRating: Double,
@@ -78,7 +79,7 @@ data class RoleBounds(
     }
 
     fun summaryText(): String =
-        "$minWk–$maxWk WK • $minBowl–$maxBowl BOWL • $minAr–$maxAr AR • Rem BAT ($minBat–$maxBat)"
+        "$minWk–$maxWk WK • $minBowl–$maxBowl BOWL • $minAr–$maxAr AR • Rem Anyone"
 }
 
 class Engine(val players: JSONArray) {
@@ -133,15 +134,15 @@ class Engine(val players: JSONArray) {
                 minWk = 1, maxWk = 2,
                 minBowl = 3, maxBowl = 5,
                 minAr = 2, maxAr = 3,
-                minBat = maxOf(1, sqLimit - (2 + 5 + 3)),
-                maxBat = maxOf(1, sqLimit - (1 + 3 + 2))
+                minBat = 0,
+                maxBat = maxOf(0, sqLimit - (1 + 3 + 2))
             )
             sqLimit == 25 -> RoleBounds(
                 squadSize = 25,
                 minWk = 2, maxWk = 4,
                 minBowl = 7, maxBowl = 10,
                 minAr = 4, maxAr = 7,
-                minBat = 25 - (4 + 10 + 7),
+                minBat = 0,
                 maxBat = 25 - (2 + 7 + 4)
             )
             else -> {
@@ -151,9 +152,7 @@ class Engine(val players: JSONArray) {
                 val maxBowl = maxOf(minBowl + 2, (sqLimit * 0.40).roundToInt())
                 val minAr = maxOf(2, (sqLimit * 0.16).roundToInt())
                 val maxAr = maxOf(minAr + 1, (sqLimit * 0.28).roundToInt())
-                val minBat = maxOf(1, sqLimit - (maxWk + maxBowl + maxAr))
-                val maxBat = maxOf(minBat, sqLimit - (minWk + minBowl + minAr))
-                RoleBounds(sqLimit, minWk, maxWk, minBat, maxBat, minAr, maxAr, minBowl, maxBowl)
+                RoleBounds(sqLimit, minWk, maxWk, 0, maxOf(0, sqLimit - (minWk + minBowl + minAr)), minAr, maxAr, minBowl, maxBowl)
             }
         }
     }
@@ -228,7 +227,7 @@ class Engine(val players: JSONArray) {
             MODE_MINI -> Triple(25, 8, false)
             MODE_CLASSIC_11 -> Triple(11, 4, false)
             MODE_LEGENDS_11 -> Triple(11, 4, false)
-            else -> Triple(customMaxSquad, customMaxOverseas, customRtm)
+            else -> Triple(customMaxSquad, if (customMaxSquad <= 11) minOf(customMaxOverseas, 4) else customMaxOverseas, customRtm)
         }
         val rtmCount = if (rtmOn) 3 else 0
         val (q, qSets) = buildSetRandomQueue(mode)
@@ -314,11 +313,13 @@ class Engine(val players: JSONArray) {
         val startPos = if (phase == "LOBBY" || phase == "SET_INTRO") curIdx else curIdx + 1
         val curSet = currentSetCode()
 
+        val hideOvs = allTeamsOverseasFull()
         val grouped = linkedMapOf<String, MutableList<JSONObject>>()
         for (i in startPos until q.length()) {
             val pIdx = q.optInt(i, -1)
             if (pIdx !in 0 until players.length()) continue
             val pObj = players.getJSONObject(pIdx)
+            if (hideOvs && pObj.optString("country", "India") != "India") continue
             val sc = if (qSets != null && i in 0 until qSets.length()) qSets.optString(i, "M1") else pObj.optString("set", "M1")
             grouped.getOrPut(sc) { mutableListOf() }.add(pObj)
         }
@@ -382,8 +383,46 @@ class Engine(val players: JSONArray) {
         return null
     }
 
+    fun allTeamsOverseasFull(): Boolean {
+        val ovsLimit = maxOverseas()
+        val sqLimit = maxSquad()
+        val mObj = members()
+        val keys = mObj.keys()
+        if (!keys.hasNext()) return false
+        while (keys.hasNext()) {
+            val m = mObj.getJSONObject(keys.next())
+            val sq = m.getJSONArray("squad")
+            if (sq.length() < sqLimit && overseasCount(sq) < ovsLimit) return false
+        }
+        return true
+    }
+
     fun next(advance: Boolean = true) {
-        if (advance) state.put("index", state.getInt("index") + 1)
+        val q = state.optJSONArray("queue") ?: JSONArray()
+        var idx = state.optInt("index", 0)
+        if (advance) idx++
+
+        var skippedOvs = 0
+        if (allTeamsOverseasFull()) {
+            while (idx < q.length()) {
+                val pIdx = q.optInt(idx, -1)
+                if (pIdx !in 0 until players.length()) break
+                val cand = players.getJSONObject(pIdx)
+                if (cand.optString("country", "India") != "India") {
+                    skippedOvs++
+                    idx++
+                } else {
+                    break
+                }
+            }
+        }
+        state.put("index", idx)
+        if (skippedOvs > 0) {
+            state.put("autoSkippedOvs", skippedOvs)
+        } else {
+            state.remove("autoSkippedOvs")
+        }
+
         val p = player()
         if (p == null) {
             state.put("phase", "DONE").put("paused", false)
@@ -466,16 +505,11 @@ class Engine(val players: JSONArray) {
         val bounds = roleBoundsFor(sqLimit)
         val role = p.optString("role", "BAT")
         val counts = roleCountsOf(squad)
-        val newRoleCount = (counts[role] ?: 0) + 1
-        val maxRole = bounds.maxFor(role)
-        if (newRoleCount > maxRole) {
-            return "Max $maxRole $role allowed for $sqLimit-squad (${bounds.minFor(role)}–$maxRole)"
-        }
+        counts[role] = (counts[role] ?: 0) + 1
 
-        // Reserve enough remaining slots to satisfy mandatory minimums of every role
-        counts[role] = newRoleCount
+        // Reserve remaining slots for mandatory minimums (WK, BOWL, AR); remaining slots may be filled by anyone
         val slotsLeftAfter = sqLimit - (squad.length() + 1)
-        val missingByRole = listOf("WK", "BOWL", "AR", "BAT").mapNotNull { r ->
+        val missingByRole = listOf("WK", "BOWL", "AR").mapNotNull { r ->
             val need = bounds.minFor(r) - (counts[r] ?: 0)
             if (need > 0) r to need else null
         }
@@ -813,16 +847,14 @@ class Engine(val players: JSONArray) {
         val wk = st.roleCounts["WK"] ?: 0
         val bowl = st.roleCounts["BOWL"] ?: 0
         val ar = st.roleCounts["AR"] ?: 0
-        val bat = st.roleCounts["BAT"] ?: 0
-        if (wk < b.minWk) notes.add("Needs ${b.minWk - wk} more WK (${b.minWk}–${b.maxWk})")
-        if (bowl < b.minBowl) notes.add("Needs ${b.minBowl - bowl} more Bowler(s) (${b.minBowl}–${b.maxBowl})")
-        if (ar < b.minAr) notes.add("Needs ${b.minAr - ar} more All-Rounder(s) (${b.minAr}–${b.maxAr})")
-        if (bat < b.minBat) notes.add("Needs ${b.minBat - bat} more Batter(s) (${b.minBat}–${b.maxBat})")
-        if (notes.isEmpty()) notes.add("Role Balance Unlocked (+100 PTS) • ${b.summaryText()}")
+        if (wk < b.minWk) notes.add("Need ${b.minWk - wk} more WK (target ${b.minWk}–${b.maxWk})")
+        if (bowl < b.minBowl) notes.add("Need ${b.minBowl - bowl} more Bowler(s) (target ${b.minBowl}–${b.maxBowl})")
+        if (ar < b.minAr) notes.add("Need ${b.minAr - ar} more All-Rounder(s) (target ${b.minAr}–${b.maxAr})")
+        if (notes.isEmpty()) notes.add("Core Mins Met • Remaining: Anyone (${b.summaryText()})")
         if (st.squadSize < minOf(11, maxSquad())) {
-            notes.add("Playing XI incomplete (${st.squadSize}/11)")
+            notes.add("Playing XI ${st.squadSize}/11")
         } else if (st.squadSize < maxSquad()) {
-            notes.add("Squad ${st.squadSize}/${maxSquad()} • Target: ${b.summaryText()}")
+            notes.add("Squad ${st.squadSize}/${maxSquad()}")
         }
         return notes
     }
@@ -884,9 +916,10 @@ class Engine(val players: JSONArray) {
                 if (canAddToXi(p, enforceMax = false)) addToXi(p)
             }
 
+            val squadSum = items.sumOf { it.optInt("rating", 75) }
             val xiSum = xi.sumOf { it.optInt("rating", 75) }
             val xiAvg = if (xi.isNotEmpty()) xiSum.toDouble() / xi.size else 0.0
-            val squadAvg = if (items.isNotEmpty()) items.sumOf { it.optInt("rating", 75) }.toDouble() / items.size else 0.0
+            val squadAvg = if (items.isNotEmpty()) squadSum.toDouble() / items.size else 0.0
 
             val xiNames = xi.map { it.optString("name") }.toSet()
             val bench = sortedByRating.filter { it.optString("name") !in xiNames }.take(6)
@@ -900,11 +933,17 @@ class Engine(val players: JSONArray) {
                 if (p.optString("country", "India") != "India") ovsTotal++
             }
 
+            val wkC = roleCounts["WK"] ?: 0
+            val bowlC = roleCounts["BOWL"] ?: 0
+            val arC = roleCounts["AR"] ?: 0
             var balanceBonus = 0
-            for (r in listOf("WK", "BOWL", "AR", "BAT")) {
-                val cnt = roleCounts[r] ?: 0
-                if (cnt >= squadBounds.minFor(r) && cnt <= squadBounds.maxFor(r)) balanceBonus += 25
-            }
+            if (wkC >= squadBounds.minWk) balanceBonus += 25
+            if (bowlC >= squadBounds.minBowl) balanceBonus += 25
+            if (arC >= squadBounds.minAr) balanceBonus += 25
+            if (wkC in squadBounds.minWk..squadBounds.maxWk &&
+                bowlC in squadBounds.minBowl..squadBounds.maxBowl &&
+                arC in squadBounds.minAr..squadBounds.maxAr
+            ) balanceBonus += 25
 
             val powerScore = xiSum + depthBonus + balanceBonus
             val topPlayer = sortedByRating.firstOrNull()
@@ -920,6 +959,7 @@ class Engine(val players: JSONArray) {
                     rtmLeft = m.optInt("rtmLeft", 0),
                     purseLeft = m.optInt("purse", 0),
                     totalSpent = totalSpent,
+                    squadRatingSum = squadSum,
                     xiRatingSum = xiSum,
                     xiAvgRating = xiAvg,
                     squadAvgRating = squadAvg,
