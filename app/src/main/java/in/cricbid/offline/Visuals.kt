@@ -18,17 +18,17 @@ import kotlin.math.sin
 import kotlin.random.Random
 
 object UiTheme {
-    const val BG_DEEP = 0xFF070B14.toInt()
-    const val BG_SURFACE = 0xFF0F172A.toInt()
-    const val BG_CARD = 0xFF151E32.toInt()
-    const val BG_CARD_ALT = 0xFF1D2942.toInt()
-    const val BORDER_SUBTLE = 0xFF2A3958.toInt()
-    const val GOLD = 0xFFF5B700.toInt()
-    const val GOLD_LIGHT = 0xFFFFE07D.toInt()
-    const val EMERALD = 0xFF00E676.toInt()
-    const val CRIMSON = 0xFFFF3B5C.toInt()
-    const val CYAN = 0xFF38BDF8.toInt()
-    const val PURPLE = 0xFFA855F7.toInt()
+    const val BG_DEEP = 0xFF05070E.toInt()
+    const val BG_SURFACE = 0xFF0B101E.toInt()
+    const val BG_CARD = 0xFF10182C.toInt()
+    const val BG_CARD_ALT = 0xFF18243E.toInt()
+    const val BORDER_SUBTLE = 0xFF263656.toInt()
+    const val GOLD = 0xFFFFB800.toInt()
+    const val GOLD_LIGHT = 0xFFFFE57F.toInt()
+    const val EMERALD = 0xFF10E88A.toInt()
+    const val CRIMSON = 0xFFFF4060.toInt()
+    const val CYAN = 0xFF29B6F6.toInt()
+    const val PURPLE = 0xFFB366FF.toInt()
     const val TEXT_PRIMARY = 0xFFF8FAFC.toInt()
     const val TEXT_SECONDARY = 0xFFCBD5E1.toInt()
     const val TEXT_MUTED = 0xFF94A3B8.toInt()
@@ -165,7 +165,8 @@ object UiTheme {
         "Afghanistan" -> "AFG" to intArrayOf(0xFF111111.toInt(), 0xFFBF0000.toInt(), 0xFF009900.toInt())
         "Sri Lanka" -> "SL" to intArrayOf(0xFF8D153A.toInt(), 0xFFFFBE29.toInt(), 0xFF00534E.toInt())
         "Bangladesh" -> "BAN" to intArrayOf(0xFF006A4E.toInt(), 0xFFF42A41.toInt(), 0xFF006A4E.toInt())
-        "Pakistan" -> "PAK" to intArrayOf(0xFFFFFFFF.toInt(), 0xFF01411C.toInt(), 0xFF01411C.toInt())
+        "Ireland" -> "IRE" to intArrayOf(0xFF169B62.toInt(), 0xFFFFFFFF.toInt(), 0xFFFF883E.toInt())
+        "Nepal" -> "NEP" to intArrayOf(0xFFDC143C.toInt(), 0xFF003893.toInt(), 0xFFFFFFFF.toInt())
         "Zimbabwe" -> "ZIM" to intArrayOf(0xFF006400.toInt(), 0xFFFFD200.toInt(), 0xFFD40000.toInt())
         else -> country.take(3).uppercase() to intArrayOf(0xFF38BDF8.toInt(), 0xFF1E293B.toInt(), 0xFF38BDF8.toInt())
     }
@@ -189,7 +190,8 @@ class PlayerAvatarView(
     private val animateShimmer: Boolean = false,
     private val jerseyNum: Int = 7,
     private val look: String = "CLASSIC_CAP",
-    private val isLegend: Boolean = false
+    private val isLegend: Boolean = false,
+    private val showRating: Boolean = true
 ) : View(context) {
 
     private var shimmerPhase = 0f
@@ -225,7 +227,7 @@ class PlayerAvatarView(
                 invalidate()
             }
         }
-        if (animateShimmer && (rating >= 85 || isLegend)) {
+        if (animateShimmer && (!showRating || rating >= 85 || isLegend)) {
             shimmerAnimator = ValueAnimator.ofFloat(-0.4f, 1.4f).apply {
                 duration = 2300L
                 repeatCount = ValueAnimator.INFINITE
@@ -505,7 +507,7 @@ class PlayerAvatarView(
             canvas.drawText("#$jerseyNum", padJ, h - padJ * 1.15f, textPaint)
         }
 
-        // Top-left Rating Shield Pill
+        // Top-left Rating Shield Pill (hidden during live bidding/sets)
         val pillW = w * 0.31f
         val pillH = h * 0.23f
         val pad = min(w, h) * 0.06f
@@ -514,16 +516,16 @@ class PlayerAvatarView(
 
         textPaint.textAlign = Paint.Align.CENTER
         textPaint.textSize = pillH * 0.56f
-        textPaint.color = tierColor
-        canvas.drawText(rating.toString(), pad + pillW * 0.5f, pad + pillH * 0.55f, textPaint)
+        textPaint.color = if (showRating) tierColor else UiTheme.TEXT_SECONDARY
+        canvas.drawText(if (showRating) rating.toString() else "?", pad + pillW * 0.5f, pad + pillH * 0.55f, textPaint)
 
         subPaint.textAlign = Paint.Align.CENTER
         subPaint.textSize = pillH * 0.30f
         subPaint.color = 0xFFE2E8F0.toInt()
         canvas.drawText(role, pad + pillW * 0.5f, pad + pillH * 0.88f, subPaint)
 
-        // Legend Crown Star Badge (top-right)
-        if (isLegend) {
+        // Legend Crown Star Badge (top-right, only when ratings shown)
+        if (isLegend && showRating) {
             silhouettePaint.color = 0xCC1E1504.toInt()
             val lw = w * 0.28f
             val lh = h * 0.12f
@@ -556,7 +558,7 @@ class PlayerAvatarView(
         canvas.drawText(flagCode, dotLeft + dotW + fH * 0.18f, fTop + fH * 0.72f, subPaint)
 
         // Animated Shimmer Sweep
-        if (animateShimmer && (rating >= 85 || isLegend)) {
+        if (animateShimmer && (!showRating || rating >= 85 || isLegend)) {
             val sx = w * shimmerPhase
             glowPaint.shader = LinearGradient(
                 sx - w * 0.22f, 0f, sx + w * 0.22f, h,
@@ -570,9 +572,11 @@ class PlayerAvatarView(
 
         canvas.restore()
 
-        // Outer tier border
+        // Outer border (team-colored during hidden-rating auction so tier isn't leaked)
         borderPaint.strokeWidth = strokeW
-        borderPaint.shader = LinearGradient(0f, 0f, w, h, tierColor, tierLight, Shader.TileMode.CLAMP)
+        val bCol1 = if (showRating) tierColor else teamPrimary
+        val bCol2 = if (showRating) tierLight else teamAccent
+        borderPaint.shader = LinearGradient(0f, 0f, w, h, bCol1, bCol2, Shader.TileMode.CLAMP)
         canvas.drawRoundRect(cardRect, radius, radius, borderPaint)
         borderPaint.shader = null
     }
